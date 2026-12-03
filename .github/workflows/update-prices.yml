@@ -30,7 +30,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for attempt in 1 2 3 4 5; do
             if [ -z "$(git status --porcelain)" ]; then echo "No changes."; exit 0; fi
-            git add -A gold-price data sitemap.xml
+            git add -A gold-price data news sitemap.xml
             git commit -m "chore: update prices and daily pages"
             if git push; then exit 0; fi
             echo "Push rejected (attempt $attempt). Resetting to latest main and re-rendering."
