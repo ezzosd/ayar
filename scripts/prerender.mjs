@@ -197,7 +197,7 @@ for (const [slug, { c, hist, days }] of Object.entries(built)) {
     const l2 = p ? (same ? ` لم يتغير سعر عيار 21 عن آخر سعر مسجل يوم ${arDate(prevD)}.` : ` تغيّر سعر عيار 21 عن آخر سعر مسجل يوم ${arDate(prevD)}: ${chgWords(k21(h), k21(p), c.dec, c.sym)}.`) : '';
     const hasHL = h.xauHi && h.xauLo;
     let move = `<h2>حركة اليوم</h2><table><tbody>
-<tr><td>أول سعر مسجل في اليوم (عيار 21)</td><td class="n">${fmt(h.open * 21 / 24, c.dec)} ${c.sym}</td></tr>
+${slug !== 'egypt' && i === 0 ? '' : `<tr><td>أول سعر مسجل في اليوم (عيار 21)</td><td class="n">${fmt(h.open * 21 / 24, c.dec)} ${c.sym}</td></tr>`}
 <tr><td>آخر سعر مسجل في اليوم (عيار 21)</td><td class="n">${fmt(k21(h), c.dec)} ${c.sym}</td></tr>`;
     if (hasHL) {
       const hi21 = h.xauHi / GRAM_PER_OZ * rate * 21 / 24, lo21 = h.xauLo / GRAM_PER_OZ * rate * 21 / 24;
@@ -221,7 +221,7 @@ for (const [slug, { c, hist, days }] of Object.entries(built)) {
     const url = `${base}/${d}/`;
     const body = `<h1>${h1}</h1>
 <p class="sub">آخر تحديث ${h.updated} بتوقيت القاهرة · الأسعار استرشادية محسوبة من سعر الأونصة العالمي وسعر الصرف، ولا تشمل المصنعية والدمغة والضرائب.</p>
-${off ? `<p class="note" style="border-right:3px solid #e9b949;padding-right:10px"><b>سعر الصرف الرسمي:</b> ${OFFICIAL_NOTE}</p>` : ''}
+${off ? `<p class="note" style="border-right:3px solid #e9b949;padding-right:10px"><b>تنبيه حول سعر الصرف:</b> ${OFFICIAL_NOTE}</p>` : ''}
 <p>${l1}${l2}</p>
 ${pricesTable(c, slug, h, p)}
 ${move}
@@ -245,7 +245,7 @@ ${parts.length ? week : ''}
   const list = days.slice().reverse().map(d => `<li><a href="/gold-price/${slug}/${d}/">${arDate(d)}</a> · عيار 21: ${fmt(k21(hist[d]), c.dec)} ${c.sym}</li>`).join('\n');
   const abody = `<h1>سعر الذهب في ${c.name} يومًا بيوم</h1>
 <p class="sub">أرشيف يومي لسعر جرام الذهب بعملة ${c.name} (${c.cur})، يبدأ من ${arDate(days[0])}.</p>
-${off ? `<p class="note" style="border-right:3px solid #e9b949;padding-right:10px"><b>سعر الصرف الرسمي:</b> ${OFFICIAL_NOTE}</p>` : ''}
+${off ? `<p class="note" style="border-right:3px solid #e9b949;padding-right:10px"><b>تنبيه حول سعر الصرف:</b> ${OFFICIAL_NOTE}</p>` : ''}
 ${pricesTable(c, slug, hist[days[days.length - 1]], null)}
 <ul class="days">${list}</ul>
 <a class="cta" href="/gold-price/${slug}/">سعر الذهب اليوم في ${c.name} (مباشر)</a> <a href="/news/">أخبار الذهب والعملات</a>`;
@@ -271,7 +271,7 @@ if (built.egypt) {
     headlines = old ? old[0] : '<!--ay-headlines--><p class="note">لا توجد عناوين حالية.</p><!--/ay-headlines-->';
   }
   const recent = edays.slice().reverse().slice(0, 30).map(d => `<li><a href="/gold-price/egypt/${d}/">سعر الذهب في مصر يوم ${arDate(d)}</a><div class="m">عيار 21: ${fmt(eh[d].g24 * 21 / 24, 2)} ج.م · عيار 24: ${fmt(eh[d].g24, 2)} ج.م</div></li>`).join('\n');
-  const markets = Object.entries(built).filter(([s]) => s !== 'egypt').map(([s, b]) => { const d = b.days[b.days.length - 1], h = b.hist[d]; return `<li><a href="/gold-price/${s}/${d}/">سعر الذهب في ${b.c.name} يوم ${arDate(d)}</a><div class="m">عيار 21: ${fmt(h.g24 * 21 / 24, b.c.dec)} ${b.c.sym}${OFFICIAL.has(s) ? ' · بسعر الصرف الرسمي المرجعي' : ''} · <a href="/gold-price/${s}/archive/">الأرشيف</a></div></li>`; }).join('\n');
+  const markets = Object.entries(built).filter(([s]) => s !== 'egypt').map(([s, b]) => { const d = b.days[b.days.length - 1], h = b.hist[d]; return `<li><a href="/gold-price/${s}/${d}/">سعر الذهب في ${b.c.name} يوم ${arDate(d)}</a><div class="m">عيار 21: ${fmt(h.g24 * 21 / 24, b.c.dec)} ${b.c.sym}${OFFICIAL.has(s) ? ' · بسعر الصرف المرجعي' : ''} · <a href="/gold-price/${s}/archive/">الأرشيف</a></div></li>`; }).join('\n');
   const nbody = `<h1>أخبار وأسعار الذهب والعملات</h1>
 <p class="sub">صفحة يومية لسعر الذهب في كل سوق من بيانات عيار نفسها، وعناوين من مصادر خارجية مع رابط كل خبر.</p>
 <h2>أسعار الذهب في مصر يومًا بيوم</h2>
