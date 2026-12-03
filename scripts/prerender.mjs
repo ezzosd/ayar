@@ -128,7 +128,7 @@ for (const d of Object.keys(hist)) {
 }
 writeIfChanged(histFile, JSON.stringify(hist, null, 1) + '\n');
 
-const css = `*{box-sizing:border-box}body{margin:0;background:#0a0b0f;color:#eef0f5;font-family:Cairo,system-ui,Arial,sans-serif;line-height:1.9}a{color:#e9b949;text-decoration:none}a:hover{text-decoration:underline}header{padding:14px 18px;border-bottom:1px solid #23262f;display:flex;gap:14px;align-items:center;flex-wrap:wrap}header b{font-size:20px;color:#e9b949}main{max-width:820px;margin:0 auto;padding:20px 16px 48px}h1{font-size:26px;line-height:1.5;margin:8px 0 4px}.sub{color:#9aa1b2;font-size:14px;margin:0 0 18px}table{width:100%;border-collapse:collapse;margin:14px 0;background:#13151c;border-radius:12px;overflow:hidden}th,td{padding:12px 14px;text-align:right;border-bottom:1px solid #23262f}th{background:#1a1d27;font-weight:700;color:#e9b949}td.n{font-variant-numeric:tabular-nums;font-weight:700}.cta{display:inline-block;margin:10px 0;padding:12px 20px;background:#e9b949;color:#3a2a06;border-radius:10px;font-weight:700}.nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0;font-size:14px}.note{color:#9aa1b2;font-size:13px}ul.days{columns:2;list-style:none;padding:0}ul.days li{padding:4px 0}ul.news{list-style:none;padding:0}ul.news li{padding:10px 0;border-bottom:1px solid #23262f}ul.news .m{color:#9aa1b2;font-size:13px}h2{font-size:20px;margin:26px 0 6px}@media(max-width:560px){ul.days{columns:1}h1{font-size:22px}}`;
+const css = `*{box-sizing:border-box}body{margin:0;background:#0a0b0f;color:#eef0f5;font-family:Cairo,system-ui,Arial,sans-serif;line-height:1.9}a{color:#e9b949;text-decoration:none}a:hover{text-decoration:underline}header{padding:14px 18px;border-bottom:1px solid #23262f;display:flex;gap:14px;align-items:center;flex-wrap:wrap}header b{font-size:20px;color:#e9b949}main{max-width:820px;margin:0 auto;padding:20px 16px 48px}h1{font-size:26px;line-height:1.5;margin:8px 0 4px}.sub{color:#9aa1b2;font-size:14px;margin:0 0 18px}table{width:100%;border-collapse:collapse;margin:14px 0;background:#13151c;border-radius:12px;overflow:hidden}th,td{padding:12px 14px;text-align:right;border-bottom:1px solid #23262f}th{background:#1a1d27;font-weight:700;color:#e9b949}td.n{font-variant-numeric:tabular-nums;font-weight:700}.cta{display:inline-block;margin:10px 0;padding:12px 20px;background:#e9b949;color:#3a2a06;border-radius:10px;font-weight:700}.nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0;font-size:14px}.note{color:#9aa1b2;font-size:13px}ul.days{columns:2;list-style:none;padding:0}ul.days li{padding:4px 0}ul.news{list-style:none;padding:0}ul.news li{padding:10px 0;border-bottom:1px solid #23262f}ul.news .m{color:#9aa1b2;font-size:13px}h2{font-size:20px;margin:26px 0 6px}@media(max-width:560px){header{flex-wrap:nowrap;gap:12px;padding:12px}header a{font-size:13px;white-space:nowrap}header b{font-size:18px}ul.days{columns:1}h1{font-size:22px}}`;
 
 function shell({ title, desc, canonical, body, ld }) {
   return `<!DOCTYPE html>
@@ -148,7 +148,7 @@ function shell({ title, desc, canonical, body, ld }) {
 <style>${css}</style>
 </head>
 <body>
-<header><b>عيار</b><a href="/">الرئيسية</a><a href="/gold-price/egypt/">سعر الذهب اليوم في مصر</a><a href="/gold-price/egypt/archive/">الأرشيف اليومي</a><a href="/news/">الأخبار</a></header>
+<header><b>عيار</b><a href="/">الرئيسية</a><a href="/gold-price/egypt/">الذهب في مصر</a><a href="/gold-price/egypt/archive/">الأرشيف</a><a href="/news/">الأخبار</a></header>
 <main>
 ${body}
 </main>
@@ -159,10 +159,10 @@ ${body}
 
 const days = Object.keys(hist).sort();
 const k21 = (h) => h.g24 * 21 / 24;
-const chgWords = (a, b, dec = 2) => {
+const chgWords = (a, b, dec = 2, unit = '') => {
   const diff = a - b;
   if (Math.abs(diff) < Math.pow(10, -dec) / 2) return 'دون تغيير';
-  return `${diff > 0 ? 'ارتفع' : 'انخفض'} ${fmt(Math.abs(diff), dec)} (${fmt(Math.abs(diff / b * 100), 2)}٪)`;
+  return `${diff > 0 ? 'ارتفع' : 'انخفض'} ${fmt(Math.abs(diff), dec)}${unit ? ' ' + unit : ''} <bdi dir="ltr">(${fmt(Math.abs(diff / b * 100), 2)}%)</bdi>`;
 };
 const KROWS = [['عيار 24', 24], ['عيار 22', 22], ['عيار 21 (الأكثر تداولاً)', 21], ['عيار 18', 18]];
 function pricesTable(h, p) {
@@ -183,7 +183,8 @@ if (ef) {
   days.forEach((d, i) => {
     const h = hist[d], prevD = days[i - 1], nextD = days[i + 1], p = prevD ? hist[prevD] : null;
     const l1 = `سجّل جرام الذهب عيار 21 في مصر ${fmt(k21(h), 2)} جنيهًا بتاريخ ${arDate(d)}، وعيار 24 ${fmt(h.g24, 2)} جنيهًا، وعيار 18 ${fmt(h.g24 * 18 / 24, 2)} جنيهًا.`;
-    const l2 = p ? ` ${chgWords(k21(h), k21(p)).startsWith('دون') ? 'لم يتغير' : 'تغيّر'} سعر عيار 21 عن آخر سعر مسجل يوم ${arDate(prevD)}${chgWords(k21(h), k21(p)).startsWith('دون') ? '.' : `: ${chgWords(k21(h), k21(p))} جنيهًا.`}`.replace('جنيهًا (', '(').replace(/ \((.*)٪\) جنيهًا\./, ' جنيهًا ($1٪).') : '';
+    const same = p && chgWords(k21(h), k21(p)) === 'دون تغيير';
+    const l2 = p ? (same ? ` لم يتغير سعر عيار 21 عن آخر سعر مسجل يوم ${arDate(prevD)}.` : ` تغيّر سعر عيار 21 عن آخر سعر مسجل يوم ${arDate(prevD)}: ${chgWords(k21(h), k21(p), 2, 'جنيهًا')}.`) : '';
     // day movement
     let move = '';
     const hasHL = h.xauHi && h.xauLo;
@@ -207,8 +208,8 @@ if (ef) {
     let week = '';
     const wkG = hist[dayMinus(d, 7)];
     const parts = [];
-    if (h.xauWk && h.xauClose) parts.push(`الأونصة بالدولار: ${chgWords(h.xauClose, h.xauWk.c)} دولارًا مقارنة بآخر سعر مسجل يوم ${arDate(h.xauWk.d)}.`.replace(/ \((.*)٪\) دولارًا/, ' دولارًا ($1٪)'));
-    if (wkG) parts.push(`جرام عيار 21 بالجنيه: ${chgWords(k21(h), k21(wkG))} جنيهًا مقارنة بيوم ${arDate(dayMinus(d, 7))}.`.replace(/ \((.*)٪\) جنيهًا/, ' جنيهًا ($1٪)'));
+    if (h.xauWk && h.xauClose) parts.push(`الأونصة بالدولار: ${chgWords(h.xauClose, h.xauWk.c, 2, 'دولارًا')} مقارنة بآخر سعر مسجل يوم ${arDate(h.xauWk.d)}.`);
+    if (wkG) parts.push(`جرام عيار 21 بالجنيه: ${chgWords(k21(h), k21(wkG), 2, 'جنيهًا')} مقارنة بيوم ${arDate(dayMinus(d, 7))}.`);
     if (parts.length) week = `<h2>خلال أسبوع</h2><ul>${parts.map(x => `<li>${x}</li>`).join('')}</ul>`;
     const title = `سعر الذهب في مصر يوم ${arDate(d)} | عيار`;
     const h1 = `سعر الذهب في مصر يوم ${arDate(d)}`;
