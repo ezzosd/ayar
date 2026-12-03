@@ -249,6 +249,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://ayargo.com/"},{"@type":"ListItem","position":2,"name":"أسعار الذهب في الدول العربية","item":"https://ayargo.com/gold-price/"},{"@type":"ListItem","position":3,"name":"الكويت","item":"https://ayargo.com/gold-price/kuwait/"}]}</script>
 
 <style id="ayar-theme-fix">:root{color-scheme:dark}html[data-theme="light"]{color-scheme:light;--bg:#f5f7fb!important;--surface:#fff!important;--surface-2:#edf1f7!important;--line:#dce3ee!important;--text:#20283a!important;--muted:#65718a!important;--gold:#a8750c!important;--gold-soft:#8d620c!important;--silver:#7c879c!important;--silver-soft:#536078!important;--platinum:#8794a8!important;--platinum-soft:#536078!important}html[data-theme="light"] body{background:#f5f7fb!important;color:#20283a!important}html[data-theme="light"] .site-header{background:rgba(255,255,255,.96)!important;border-color:#dce3ee!important}html[data-theme="light"] .section,html[data-theme="light"] .card,html[data-theme="light"] .price-card,html[data-theme="light"] .news-card,html[data-theme="light"] .calculator-card,html[data-theme="light"] .seo-country-intro,html[data-theme="light"] .country-seo-link,html[data-theme="light"] .seo-faq details{background:#fff!important;color:#20283a!important;border-color:#dce3ee!important}html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] textarea{background:#fff!important;color:#20283a!important;border-color:#dce3ee!important}.theme-toggle{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;min-height:42px;position:relative;z-index:99999;pointer-events:auto}@media(max-width:640px){.header-meta{display:flex;flex-wrap:wrap;align-items:center}.theme-toggle{min-height:44px;flex:1 1 130px}}</style>
+<style id="news-v2">.news-card h3 a{color:inherit;text-decoration:none}.news-card h3 a:hover{color:var(--gold-soft)}.news-src{color:var(--gold-soft);font-weight:700;text-decoration:none}.news-more{grid-column:1/-1;display:none;font:inherit;font-weight:800;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--gold-soft);cursor:pointer}@media(max-width:640px){.news-grid:not(.news-expanded) .news-extra{display:none}.news-grid:not(.news-expanded) .news-more{display:block}#newsGrid{padding-bottom:20px}#ayar-social-float.news-float-hide{opacity:0;pointer-events:none;transition:opacity .2s}}</style>
 </head>
 <body>
 
@@ -507,7 +508,7 @@
 
   <section class="section" aria-labelledby="newsTitle">
     <div class="section-head">
-      <h2 id="newsTitle">أخبار وتحليلات الذهب</h2>
+      <h2 id="newsTitle">أخبار الاقتصاد والأسواق</h2>
       <div style="display:flex;align-items:center;gap:8px">
         <span class="hint" id="newsStatus">تحديث تلقائي</span>
         <button type="button" class="news-refresh" id="newsRefreshBtn" title="تحديث الأخبار">↻</button>
@@ -848,22 +849,58 @@
   // 🔧 إصلاح 2: تهريب كل الحقول النصية قبل الحقن
   function renderNewsCards(news, isFallback) {
     const grid = el('newsGrid'); if (!grid) return;
-    if (!news || !news.length) { grid.innerHTML = '<div class="news-empty">📰 لا توجد أخبار جديدة حالياً.</div>'; return; }
-    grid.innerHTML = news.map(n => `
-      <article class="news-card">
+    const AR = /[\u0600-\u06FF]/;
+    news = (news || []).filter(n => n && AR.test(n.title || ''));
+    if (!news.length) { grid.innerHTML = '<div class="news-empty">📰 لا توجد أخبار جديدة حالياً.</div>'; return; }
+    const D = s => String(s || '').replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[۰-۹]/g, c => '۰۱۲۳۴۵۶۷۸۹'.indexOf(c));
+    const newsTime = n => {
+      if (n.publishedAt != null) { const v = typeof n.publishedAt === 'number' ? (n.publishedAt < 1e11 ? n.publishedAt * 1000 : n.publishedAt) : Date.parse(n.publishedAt); if (isFinite(v)) return v; }
+      const m = D(n.date).match(/(\d{1,2})\D+(\d{1,2})\D+(\d{4})/);
+      return m ? Date.UTC(+m[3], +m[2] - 1, +m[1], 12) : NaN;
+    };
+    const ageText = t => {
+      if (!isFinite(t)) return '';
+      const d = Math.max(0, Math.floor((Date.now() - t) / 864e5));
+      if (d === 0) return 'اليوم'; if (d === 1) return 'أمس'; if (d === 2) return 'قبل يومين';
+      return 'قبل ' + d + (d <= 10 ? ' أيام' : ' يومًا');
+    };
+    const excerpt = (text, max) => {
+      const raw = String(text || '').replace(/\s+/g, ' ').trim(), cutSource = /(\.\.\.|…)$/.test(raw);
+      let s = raw.replace(/\s*(\.\.\.|…)$/, '');
+      if (!cutSource && s.length <= max) return s;
+      const cut = cutSource && s.length <= max ? s : s.slice(0, max);
+      const k = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('؟'), cut.lastIndexOf('! '), cut.lastIndexOf('؛'), /[.؟!]$/.test(cut) ? cut.length - 1 : -1);
+      if (k > 40) return cut.slice(0, k + 1).replace(/[؛]$/, '.');
+      return cut.slice(0, cut.lastIndexOf(' ')).replace(/[،,:؛ ]+$/, '') + '…';
+    };
+    const safeLink = u => { try { const x = new URL(u); return (x.protocol === 'https:' || x.protocol === 'http:') ? x.href : ''; } catch (_) { return ''; } };
+    grid.innerHTML = news.map((n, i) => {
+      const href = safeLink(n.sourceUrl), age = ageText(newsTime(n));
+      const title = escapeHTML(n.title || '');
+      return `
+      <article class="news-card${i >= 4 ? ' news-extra' : ''}">
         <span class="news-tag ${escapeHTML(n.tagClass || '')}">${escapeHTML(n.tag || 'أخبار')}</span>
-        <h3>${escapeHTML(n.title || '')}</h3>
-        <p>${escapeHTML(n.body || '')}</p>
+        <h3>${href ? `<a href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer">${title}</a>` : title}</h3>
+        <p>${escapeHTML(excerpt(n.body, 240))}</p>
         <div class="news-meta">
           <span class="source">${escapeHTML(n.source || 'مصدر')}</span>
-          <span>${escapeHTML(n.date || '')}</span>
+          <span>${escapeHTML(age || n.date || '')}</span>${href ? `<a class="news-src" href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer">قراءة المصدر ↗</a>` : ''}
         </div>
-      </article>
-    `).join('');
+      </article>`;
+    }).join('') + (news.length > 4 ? '<button type="button" class="news-more" id="newsMoreBtn">عرض المزيد من الأخبار</button>' : '');
+    const more = el('newsMoreBtn');
+    if (more) more.addEventListener('click', () => { grid.classList.add('news-expanded'); more.remove(); });
+    if (!window.__newsFloatObs && 'IntersectionObserver' in window) {
+      const fl = document.getElementById('ayar-social-float');
+      if (fl) { window.__newsFloatObs = new IntersectionObserver(es => { fl.classList.toggle('news-float-hide', es[0].isIntersecting && window.innerWidth <= 640); }); window.__newsFloatObs.observe(grid); }
+    }
     const status = el('newsStatus');
     if (status) {
+      const newest = Math.max(...news.map(newsTime).filter(isFinite));
+      const days = isFinite(newest) ? Math.floor((Date.now() - newest) / 864e5) : null;
       if (isFallback) { status.textContent = '⚠️ أخبار محفوظة'; status.style.color = 'var(--amber)'; }
-      else { status.textContent = '✅ محدّث ' + timeFormat.format(new Date()); status.style.color = 'var(--green)'; }
+      else if (days === null) { status.textContent = ''; }
+      else { status.textContent = 'آخر خبر: ' + ageText(newest); status.style.color = days <= 1 ? 'var(--green)' : 'var(--amber)'; }
     }
   }
 
