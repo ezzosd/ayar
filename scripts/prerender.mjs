@@ -90,6 +90,18 @@ for (const [slug, c] of Object.entries(COUNTRIES)) {
   writeIfChanged(file, html);
 }
 
+// 1b) Recorded gold series (Worker D1) and outside headlines. All best-effort: a failure never blocks the price update.
+const WK = 'https://ayar-proxy.ezzoabdo17.workers.dev';
+async function getJson(u) { try { const r = await fetch(u, { headers: { 'user-agent': 'ayargo-prerender' } }); return r.ok ? await r.json() : null; } catch { return null; } }
+const [j7, j30, newsJson] = await Promise.all([getJson(WK + '/api/history?symbol=XAU&range=7d'), getJson(WK + '/api/history?symbol=XAU&range=30d'), getJson(WK + '/api/news')]);
+const ptsOf = (j) => (Array.isArray(j?.points) ? j.points.filter(p => p && p.c > 1000 && p.t).sort((a, b) => a.t < b.t ? -1 : 1) : []);
+const p7 = ptsOf(j7), p30 = ptsOf(j30);
+const groupDay = (pts) => { const m = {}; for (const p of pts) (m[cairoDate(new Date(p.t))] ||= []).push(p); return m; };
+const g7 = groupDay(p7), g30 = groupDay(p30);
+const dayMinus = (d, n) => new Date(new Date(d + 'T12:00:00Z').getTime() - n * 864e5).toISOString().slice(0, 10);
+const closeOf = (d) => { const a = g7[d] || g30[d]; return a && a.length ? a[a.length - 1].c : null; };
+const series7Start = p7.length ? cairoDate(new Date(p7[0].t)) : null;
+
 // 2) Egypt daily history + dated pages
 const eg = COUNTRIES.egypt, ef = figures('EGP');
 const histFile = path.join(root, 'data', 'egypt-history.json');
@@ -100,11 +112,23 @@ if (ef) {
     open: prev?.open ?? +ef.g24.toFixed(2), // 24k gram EGP at first run of the day
     g24: +ef.g24.toFixed(2), xau: +xau.toFixed(2), xag: +xag.toFixed(3), usdEgp: +ef.rate.toFixed(4),
     updated: cairoTime(now),
+    first: prev ? prev.first : now.toISOString(), at: now.toISOString(),
+    xauHi: prev?.xauHi, xauLo: prev?.xauLo, xauClose: prev?.xauClose, xauWk: prev?.xauWk, final: prev?.final,
   };
+}
+for (const d of Object.keys(hist)) {
+  const h = hist[d], pts = g7[d];
+  if (pts && pts.length && (d === today || !h.final)) {
+    const cs = pts.map(p => p.c);
+    h.xauHi = +Math.max(...cs).toFixed(2); h.xauLo = +Math.min(...cs).toFixed(2); h.xauClose = +cs[cs.length - 1].toFixed(2);
+    if (d < today && series7Start && series7Start < d) h.final = true; // series covers the whole day
+  }
+  if (h.xauWk == null) { const rd = dayMinus(d, 7), rc = closeOf(rd); if (rc) h.xauWk = { d: rd, c: +rc.toFixed(2) }; }
+  for (const k of Object.keys(h)) if (h[k] === undefined) delete h[k];
 }
 writeIfChanged(histFile, JSON.stringify(hist, null, 1) + '\n');
 
-const css = `*{box-sizing:border-box}body{margin:0;background:#0a0b0f;color:#eef0f5;font-family:Cairo,system-ui,Arial,sans-serif;line-height:1.9}a{color:#e9b949;text-decoration:none}a:hover{text-decoration:underline}header{padding:14px 18px;border-bottom:1px solid #23262f;display:flex;gap:14px;align-items:center;flex-wrap:wrap}header b{font-size:20px;color:#e9b949}main{max-width:820px;margin:0 auto;padding:20px 16px 48px}h1{font-size:26px;line-height:1.5;margin:8px 0 4px}.sub{color:#9aa1b2;font-size:14px;margin:0 0 18px}table{width:100%;border-collapse:collapse;margin:14px 0;background:#13151c;border-radius:12px;overflow:hidden}th,td{padding:12px 14px;text-align:right;border-bottom:1px solid #23262f}th{background:#1a1d27;font-weight:700;color:#e9b949}td.n{font-variant-numeric:tabular-nums;font-weight:700}.cta{display:inline-block;margin:10px 0;padding:12px 20px;background:#e9b949;color:#3a2a06;border-radius:10px;font-weight:700}.nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0;font-size:14px}.note{color:#9aa1b2;font-size:13px}ul.days{columns:2;list-style:none;padding:0}ul.days li{padding:4px 0}@media(max-width:560px){ul.days{columns:1}h1{font-size:22px}}`;
+const css = `*{box-sizing:border-box}body{margin:0;background:#0a0b0f;color:#eef0f5;font-family:Cairo,system-ui,Arial,sans-serif;line-height:1.9}a{color:#e9b949;text-decoration:none}a:hover{text-decoration:underline}header{padding:14px 18px;border-bottom:1px solid #23262f;display:flex;gap:14px;align-items:center;flex-wrap:wrap}header b{font-size:20px;color:#e9b949}main{max-width:820px;margin:0 auto;padding:20px 16px 48px}h1{font-size:26px;line-height:1.5;margin:8px 0 4px}.sub{color:#9aa1b2;font-size:14px;margin:0 0 18px}table{width:100%;border-collapse:collapse;margin:14px 0;background:#13151c;border-radius:12px;overflow:hidden}th,td{padding:12px 14px;text-align:right;border-bottom:1px solid #23262f}th{background:#1a1d27;font-weight:700;color:#e9b949}td.n{font-variant-numeric:tabular-nums;font-weight:700}.cta{display:inline-block;margin:10px 0;padding:12px 20px;background:#e9b949;color:#3a2a06;border-radius:10px;font-weight:700}.nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0;font-size:14px}.note{color:#9aa1b2;font-size:13px}ul.days{columns:2;list-style:none;padding:0}ul.days li{padding:4px 0}ul.news{list-style:none;padding:0}ul.news li{padding:10px 0;border-bottom:1px solid #23262f}ul.news .m{color:#9aa1b2;font-size:13px}h2{font-size:20px;margin:26px 0 6px}@media(max-width:560px){ul.days{columns:1}h1{font-size:22px}}`;
 
 function shell({ title, desc, canonical, body, ld }) {
   return `<!DOCTYPE html>
@@ -124,7 +148,7 @@ function shell({ title, desc, canonical, body, ld }) {
 <style>${css}</style>
 </head>
 <body>
-<header><b>عيار</b><a href="/">الرئيسية</a><a href="/gold-price/egypt/">سعر الذهب اليوم في مصر</a><a href="/gold-price/egypt/archive/">الأرشيف اليومي</a></header>
+<header><b>عيار</b><a href="/">الرئيسية</a><a href="/gold-price/egypt/">سعر الذهب اليوم في مصر</a><a href="/gold-price/egypt/archive/">الأرشيف اليومي</a><a href="/news/">الأخبار</a></header>
 <main>
 ${body}
 </main>
@@ -134,56 +158,130 @@ ${body}
 }
 
 const days = Object.keys(hist).sort();
-function pricesTable(h) {
-  const r = (k) => fmt(h.g24 * k / 24, 2);
-  return `<table><thead><tr><th>العيار</th><th>سعر الجرام (ج.م)</th></tr></thead><tbody>
-<tr><td>عيار 24</td><td class="n">${r(24)}</td></tr>
-<tr><td>عيار 22</td><td class="n">${r(22)}</td></tr>
-<tr><td>عيار 21 (الأكثر تداولاً)</td><td class="n">${r(21)}</td></tr>
-<tr><td>عيار 18</td><td class="n">${r(18)}</td></tr>
-<tr><td>جنيه الذهب (8 جم عيار 21)</td><td class="n">${fmt(h.g24 * 21 / 24 * 8, 2)}</td></tr>
-<tr><td>أونصة الذهب بالدولار</td><td class="n">$${fmt(h.xau, 2)}</td></tr>
-<tr><td>سعر الدولار (جنيه)</td><td class="n">${fmt(h.usdEgp, 2)}</td></tr>
+const k21 = (h) => h.g24 * 21 / 24;
+const chgWords = (a, b, dec = 2) => {
+  const diff = a - b;
+  if (Math.abs(diff) < Math.pow(10, -dec) / 2) return 'دون تغيير';
+  return `${diff > 0 ? 'ارتفع' : 'انخفض'} ${fmt(Math.abs(diff), dec)} (${fmt(Math.abs(diff / b * 100), 2)}٪)`;
+};
+const KROWS = [['عيار 24', 24], ['عيار 22', 22], ['عيار 21 (الأكثر تداولاً)', 21], ['عيار 18', 18]];
+function pricesTable(h, p) {
+  const rows = KROWS.map(([label, k]) => {
+    const v = h.g24 * k / 24;
+    const c = p ? `<td>${chgWords(v, p.g24 * k / 24)}</td>` : '';
+    return `<tr><td>${label}</td><td class="n">${fmt(v, 2)}</td>${c}</tr>`;
+  });
+  const gv = h.g24 * 21 / 24 * 8;
+  rows.push(`<tr><td>جنيه الذهب (8 جم عيار 21)</td><td class="n">${fmt(gv, 2)}</td>${p ? `<td>${chgWords(gv, p.g24 * 21 / 24 * 8)}</td>` : ''}</tr>`);
+  return `<table><thead><tr><th>العيار</th><th>سعر الجرام (ج.م)</th>${p ? '<th>التغير عن آخر سعر مسجل أمس</th>' : ''}</tr></thead><tbody>
+${rows.join('\n')}
 </tbody></table>`;
 }
+const isoDay = (d) => d;
+
 if (ef) {
   days.forEach((d, i) => {
-    const h = hist[d], prev = days[i - 1], next = days[i + 1];
-    const chg = prev ? h.g24 / hist[prev].g24 - 1 : null;
-    const chgTxt = chg == null ? '' : `<p>مقارنة بيوم ${arDate(prev)}: ${chg >= 0 ? 'ارتفع' : 'انخفض'} سعر الذهب بنسبة ${fmt(Math.abs(chg) * 100, 2)}٪.</p>`;
-    const body = `<h1>سعر الذهب في مصر اليوم ${arDate(d)}</h1>
+    const h = hist[d], prevD = days[i - 1], nextD = days[i + 1], p = prevD ? hist[prevD] : null;
+    const l1 = `سجّل جرام الذهب عيار 21 في مصر ${fmt(k21(h), 2)} جنيهًا بتاريخ ${arDate(d)}، وعيار 24 ${fmt(h.g24, 2)} جنيهًا، وعيار 18 ${fmt(h.g24 * 18 / 24, 2)} جنيهًا.`;
+    const l2 = p ? ` ${chgWords(k21(h), k21(p)).startsWith('دون') ? 'لم يتغير' : 'تغيّر'} سعر عيار 21 عن آخر سعر مسجل يوم ${arDate(prevD)}${chgWords(k21(h), k21(p)).startsWith('دون') ? '.' : `: ${chgWords(k21(h), k21(p))} جنيهًا.`}`.replace('جنيهًا (', '(').replace(/ \((.*)٪\) جنيهًا\./, ' جنيهًا ($1٪).') : '';
+    // day movement
+    let move = '';
+    const hasHL = h.xauHi && h.xauLo;
+    move += `<h2>حركة اليوم</h2><table><tbody>
+<tr><td>أول سعر مسجل في اليوم (عيار 21)</td><td class="n">${fmt(h.open * 21 / 24, 2)} ج.م</td></tr>
+<tr><td>آخر سعر مسجل في اليوم (عيار 21)</td><td class="n">${fmt(k21(h), 2)} ج.م</td></tr>`;
+    if (hasHL) {
+      const hi21 = h.xauHi / GRAM_PER_OZ * h.usdEgp * 21 / 24, lo21 = h.xauLo / GRAM_PER_OZ * h.usdEgp * 21 / 24;
+      move += `
+<tr><td>أعلى سعر مسجل (عيار 21)</td><td class="n">${fmt(hi21, 2)} ج.م</td></tr>
+<tr><td>أدنى سعر مسجل (عيار 21)</td><td class="n">${fmt(lo21, 2)} ج.م</td></tr>
+<tr><td>أعلى سعر مسجل للأونصة</td><td class="n">$${fmt(h.xauHi, 2)}</td></tr>
+<tr><td>أدنى سعر مسجل للأونصة</td><td class="n">$${fmt(h.xauLo, 2)}</td></tr>`;
+    }
+    move += `
+<tr><td>أونصة الذهب بالدولار (آخر سعر)</td><td class="n">$${fmt(h.xau, 2)}</td></tr>
+<tr><td>سعر الدولار (جنيه)</td><td class="n">${fmt(h.usdEgp, 2)}</td></tr>
+</tbody></table>`;
+    if (hasHL) move += `<p class="note">الأعلى والأدنى مأخوذان من أسعار الأونصة المسجلة تقريبًا كل نصف ساعة خلال اليوم بتوقيت القاهرة، وقد يكون الحد الفعلي أبعد قليلًا بين تسجيلين. سعر الجرام بالجنيه محسوب بسعر الدولار المسجل لهذا اليوم.</p>`;
+    // week
+    let week = '';
+    const wkG = hist[dayMinus(d, 7)];
+    const parts = [];
+    if (h.xauWk && h.xauClose) parts.push(`الأونصة بالدولار: ${chgWords(h.xauClose, h.xauWk.c)} دولارًا مقارنة بآخر سعر مسجل يوم ${arDate(h.xauWk.d)}.`.replace(/ \((.*)٪\) دولارًا/, ' دولارًا ($1٪)'));
+    if (wkG) parts.push(`جرام عيار 21 بالجنيه: ${chgWords(k21(h), k21(wkG))} جنيهًا مقارنة بيوم ${arDate(dayMinus(d, 7))}.`.replace(/ \((.*)٪\) جنيهًا/, ' جنيهًا ($1٪)'));
+    if (parts.length) week = `<h2>خلال أسبوع</h2><ul>${parts.map(x => `<li>${x}</li>`).join('')}</ul>`;
+    const title = `سعر الذهب في مصر يوم ${arDate(d)} | عيار`;
+    const h1 = `سعر الذهب في مصر يوم ${arDate(d)}`;
+    const body = `<h1>${h1}</h1>
 <p class="sub">آخر تحديث ${h.updated} بتوقيت القاهرة · الأسعار استرشادية محسوبة من سعر الأونصة العالمي وسعر الدولار، ولا تشمل المصنعية والدمغة.</p>
-<p>سجّل جرام الذهب عيار 21 في مصر ${fmt(h.g24 * 21 / 24, 2)} جنيهًا بتاريخ ${arDate(d)}، وعيار 24 ${fmt(h.g24, 2)} جنيهًا، وعيار 18 ${fmt(h.g24 * 18 / 24, 2)} جنيهًا.</p>
-${pricesTable(h)}
-${chgTxt}
+<p>${l1}${l2}</p>
+${pricesTable(h, p)}
+${move}
+${week}
 <a class="cta" href="/gold-price/egypt/">الأسعار الحية والحاسبات في صفحة سعر الذهب اليوم</a>
-<div class="nav"><span>${prev ? `<a href="/gold-price/egypt/${prev}/">→ ${prev}</a>` : ''}</span><span><a href="/gold-price/egypt/archive/">كل الأيام</a></span><span>${next ? `<a href="/gold-price/egypt/${next}/">${next} ←</a>` : ''}</span></div>
-<p class="note">يعرض هذا الأرشيف آخر سعر تم تسجيله في اليوم. السعر الفعلي عند الصاغة يختلف بحسب المصنعية والدمغة والتاجر.</p>`;
-    const ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: `سعر الذهب في مصر ${d}`, url: `${SITE}/gold-price/egypt/${d}/`, inLanguage: 'ar', dateModified: d, isPartOf: { '@type': 'WebSite', name: 'عيار', url: SITE } };
-    writeIfChanged(path.join(root, 'gold-price', 'egypt', d, 'index.html'), shell({
-      title: `سعر الذهب في مصر اليوم ${arDate(d)} | عيار`,
-      desc: `أسعار الذهب في مصر بتاريخ ${arDate(d)}: عيار 21 ${fmt(h.g24 * 21 / 24, 2)} جنيه، عيار 24 ${fmt(h.g24, 2)} جنيه، عيار 18 ${fmt(h.g24 * 18 / 24, 2)} جنيه للجرام.`,
-      canonical: `${SITE}/gold-price/egypt/${d}/`, body, ld,
-    }));
+<div class="nav"><span>${prevD ? `<a href="/gold-price/egypt/${prevD}/">→ ${prevD}</a>` : ''}</span><span><a href="/gold-price/egypt/archive/">كل الأيام</a> · <a href="/news/">الأخبار</a></span><span>${nextD ? `<a href="/gold-price/egypt/${nextD}/">${nextD} ←</a>` : ''}</span></div>
+<p class="note">يعرض هذا الأرشيف الأسعار المسجلة في اليوم. السعر الفعلي عند الصاغة يختلف بحسب المصنعية والدمغة والتاجر.</p>`;
+    const url = `${SITE}/gold-price/egypt/${d}/`;
+    const desc = `أسعار الذهب في مصر بتاريخ ${arDate(d)}: عيار 21 ${fmt(k21(h), 2)} جنيه، عيار 24 ${fmt(h.g24, 2)} جنيه، عيار 18 ${fmt(h.g24 * 18 / 24, 2)} جنيه للجرام${hasHL ? `، وأعلى سعر مسجل للأونصة $${fmt(h.xauHi, 2)}` : ''}.`;
+    const ld = [{
+      '@context': 'https://schema.org', '@type': 'NewsArticle', headline: h1, description: desc, inLanguage: 'ar',
+      datePublished: h.first || d, dateModified: h.at || d, mainEntityOfPage: { '@type': 'WebPage', '@id': url }, url,
+      articleSection: 'أسعار الذهب',
+      author: { '@type': 'Organization', name: 'عيار', url: SITE }, publisher: { '@type': 'Organization', name: 'عيار', url: SITE },
+    }, {
+      '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'عيار', item: SITE + '/' },
+        { '@type': 'ListItem', position: 2, name: 'أرشيف الذهب في مصر', item: SITE + '/gold-price/egypt/archive/' },
+        { '@type': 'ListItem', position: 3, name: h1, item: url }] }];
+    writeIfChanged(path.join(root, 'gold-price', 'egypt', d, 'index.html'), shell({ title, desc, canonical: url, body, ld }));
   });
-  const list = days.slice().reverse().map(d => `<li><a href="/gold-price/egypt/${d}/">${arDate(d)}</a> · عيار 21: ${fmt(hist[d].g24 * 21 / 24, 2)} ج.م</li>`).join('\n');
-  const body = `<h1>سعر الذهب في مصر يومًا بيوم</h1>
+  const list = days.slice().reverse().map(d => `<li><a href="/gold-price/egypt/${d}/">${arDate(d)}</a> · عيار 21: ${fmt(k21(hist[d]), 2)} ج.م</li>`).join('\n');
+  const abody = `<h1>سعر الذهب في مصر يومًا بيوم</h1>
 <p class="sub">أرشيف يومي لسعر جرام الذهب بالجنيه المصري، يبدأ من ${arDate(days[0])}.</p>
-${pricesTable(hist[days[days.length - 1]])}
+${pricesTable(hist[days[days.length - 1]], null)}
 <ul class="days">${list}</ul>
-<a class="cta" href="/gold-price/egypt/">سعر الذهب اليوم (مباشر)</a>`;
+<a class="cta" href="/gold-price/egypt/">سعر الذهب اليوم (مباشر)</a> <a href="/news/">أخبار الذهب والعملات</a>`;
   writeIfChanged(path.join(root, 'gold-price', 'egypt', 'archive', 'index.html'), shell({
     title: 'سعر الذهب في مصر يومًا بيوم: أرشيف الأسعار | عيار',
     desc: 'أرشيف يومي لأسعار الذهب في مصر بالجنيه: عيار 24 و21 و18 لكل يوم، مع رابط لصفحة السعر الحي.',
-    canonical: `${SITE}/gold-price/egypt/archive/`, body,
+    canonical: `${SITE}/gold-price/egypt/archive/`, body: abody,
     ld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'سعر الذهب في مصر يومًا بيوم', url: `${SITE}/gold-price/egypt/archive/`, inLanguage: 'ar' },
   }));
 
-  // 3) sitemap: keep generated daily URLs in a marked block
+  // 3) /news/ index: daily pages + outside headlines (headline and source link only)
+  const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const newsFile = path.join(root, 'news', 'index.html');
+  const items = (Array.isArray(newsJson) ? newsJson : newsJson?.items || newsJson?.news || []).filter(x => x && x.title && /^https?:\/\//.test(x.sourceUrl || ''));
+  const mark = /<!--ay-headlines-->[\s\S]*?<!--\/ay-headlines-->/;
+  let headlines;
+  if (items.length) {
+    headlines = '<!--ay-headlines-->\n<ul class="news">' + items.slice(0, 20).map(x => `<li><a href="${esc(x.sourceUrl)}" target="_blank" rel="noopener nofollow external">${esc(x.title)}</a><div class="m">${esc(x.source || '')}${x.publishedAt ? ' · ' + arDate(cairoDate(new Date(x.publishedAt))) : ''}</div></li>`).join('\n') + '</ul>\n<!--/ay-headlines-->';
+  } else {
+    const old = fs.existsSync(newsFile) ? fs.readFileSync(newsFile, 'utf8').match(mark) : null;
+    headlines = old ? old[0] : '<!--ay-headlines--><p class="note">لا توجد عناوين حالية.</p><!--/ay-headlines-->';
+  }
+  const recent = days.slice().reverse().slice(0, 30).map(d => `<li><a href="/gold-price/egypt/${d}/">سعر الذهب في مصر يوم ${arDate(d)}</a><div class="m">عيار 21: ${fmt(k21(hist[d]), 2)} ج.م · عيار 24: ${fmt(hist[d].g24, 2)} ج.م</div></li>`).join('\n');
+  const nbody = `<h1>أخبار وأسعار الذهب والعملات</h1>
+<p class="sub">صفحة يومية لسعر الذهب في مصر من بيانات عيار نفسها، وعناوين من مصادر خارجية مع رابط كل خبر.</p>
+<h2>أسعار الذهب في مصر يومًا بيوم</h2>
+<ul class="news">${recent}</ul>
+<p><a href="/gold-price/egypt/archive/">كل الأيام في الأرشيف</a></p>
+<h2>عناوين من مصادر خارجية</h2>
+${headlines}
+<p class="note">نعرض العنوان واسم المصدر ورابط الخبر الأصلي فقط. الحقوق لأصحاب المصادر.</p>`;
+  writeIfChanged(newsFile, shell({
+    title: 'أخبار وأسعار الذهب والعملات اليوم | عيار',
+    desc: 'سعر الذهب في مصر يومًا بيوم من بيانات عيار، مع أحدث عناوين الذهب والعملات من مصادر خارجية وروابطها.',
+    canonical: `${SITE}/news/`, body: nbody,
+    ld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'أخبار وأسعار الذهب والعملات', url: `${SITE}/news/`, inLanguage: 'ar', isPartOf: { '@type': 'WebSite', name: 'عيار', url: SITE } },
+  }));
+
+  // 4) sitemap: generated URLs in a marked block
   const smFile = path.join(root, 'sitemap.xml');
   let sm = fs.readFileSync(smFile, 'utf8');
-  const urls = [`${SITE}/gold-price/egypt/archive/`, ...days.map(d => `${SITE}/gold-price/egypt/${d}/`)];
-  const gen = '<!--ay-daily-->\n' + urls.map(u => `  <url><loc>${u}</loc><lastmod>${u.endsWith('/archive/') ? today : u.split('/').slice(-2)[0]}</lastmod></url>`).join('\n') + '\n  <!--/ay-daily-->';
+  const lm = (d) => (hist[d]?.at || d).slice(0, 10);
+  const urls = [[`${SITE}/news/`, today], [`${SITE}/gold-price/egypt/archive/`, today], ...days.map(d => [`${SITE}/gold-price/egypt/${d}/`, lm(d)])];
+  const gen = '<!--ay-daily-->\n' + urls.map(([u, m]) => `  <url><loc>${u}</loc><lastmod>${m}</lastmod></url>`).join('\n') + '\n  <!--/ay-daily-->';
   sm = /<!--ay-daily-->[\s\S]*?<!--\/ay-daily-->/.test(sm) ? sm.replace(/<!--ay-daily-->[\s\S]*?<!--\/ay-daily-->/, () => gen) : sm.replace('</urlset>', gen + '\n</urlset>');
   writeIfChanged(smFile, sm);
 }
