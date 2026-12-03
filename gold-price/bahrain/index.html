@@ -1372,6 +1372,15 @@
       el('updatedAt').title = 'لم يرسل مزود البيانات وقتاً موثوقاً للسعر';
     }
 
+    // The server-rendered note carries the numbers from the last build (every 3 hours).
+    // Once live data is on screen, replace it so the page never shows two different price sets.
+    const ssrNote = document.querySelector('.ay-ssr-note');
+    if (ssrNote && state.goldUpdatedAt && Number.isFinite(state.goldUpdatedAt)) {
+      const ssrLink = ssrNote.querySelector('a');
+      ssrNote.textContent = 'الأسعار المعروضة في هذه الصفحة محدّثة مباشرة (آخر تحديث ' + timeFormat.format(new Date(state.goldUpdatedAt)) + ').';
+      if (ssrLink) ssrNote.append(' ', ssrLink);
+    }
+
     checkAlerts();
   }
 
