@@ -62,7 +62,7 @@ function karatCards(f, c) {
 }
 
 function ssrBlock(slug, c, f, withLinks) {
-  const note = `<p class="ay-ssr-note" style="margin:0 0 12px;font-size:13px;color:var(--muted)">أسعار ${c.name} بتاريخ ${arDate(today)} (آخر تحديث ${cairoTime(now)} بتوقيت القاهرة): جرام الذهب عيار 21 = ${fmt(f.g24 * 21 / 24, c.dec)} ${c.sym}، وعيار 24 = ${fmt(f.g24, c.dec)} ${c.sym}، وعيار 18 = ${fmt(f.g24 * 18 / 24, c.dec)} ${c.sym}. تتحدث الأرقام تلقائيًا فور تحميل الصفحة.${withLinks ? ` <a href="/gold-price/egypt/archive/">أسعار الذهب في مصر يومًا بيوم</a>` : ''}</p>`;
+  const note = `<p class="ay-ssr-note" style="margin:0 0 12px;font-size:13px;color:var(--muted)">أسعار ${c.name} بتاريخ ${arDate(today)} (آخر تحديث ${cairoTime(now)} بتوقيت القاهرة): جرام الذهب عيار 21 = ${fmt(f.g24 * 21 / 24, c.dec)} ${c.sym}، وعيار 24 = ${fmt(f.g24, c.dec)} ${c.sym}، وعيار 18 = ${fmt(f.g24 * 18 / 24, c.dec)} ${c.sym}. تتحدث الأرقام تلقائيًا فور تحميل الصفحة.${withLinks ? ` <a href="/gold-price/${slug}/archive/">أسعار الذهب في ${c.name} يومًا بيوم</a>` : ''}</p>`;
   return `<!--ay-ssr:karats-->${note}<div class="grid" id="karatGrid">${karatCards(f, c)}
     </div><!--/ay-ssr:karats-->`;
 }
@@ -80,7 +80,7 @@ for (const [slug, c] of Object.entries(COUNTRIES)) {
   const f = figures(c.cur);
   if (!f) { console.log('skip (no rate)', slug); continue; }
   let html = fs.readFileSync(file, 'utf8');
-  const block = ssrBlock(slug, c, f, slug === 'egypt');
+  const block = ssrBlock(slug, c, f, true);
   const re = /<!--ay-ssr:karats-->[\s\S]*?<!--\/ay-ssr:karats-->|<div class="grid" id="karatGrid"><\/div>/;
   if (!re.test(html)) { console.log('no karat grid marker in', slug); continue; }
   html = html.replace(re, () => block);
@@ -271,7 +271,7 @@ if (built.egypt) {
     headlines = old ? old[0] : '<!--ay-headlines--><p class="note">لا توجد عناوين حالية.</p><!--/ay-headlines-->';
   }
   const recent = edays.slice().reverse().slice(0, 30).map(d => `<li><a href="/gold-price/egypt/${d}/">سعر الذهب في مصر يوم ${arDate(d)}</a><div class="m">عيار 21: ${fmt(eh[d].g24 * 21 / 24, 2)} ج.م · عيار 24: ${fmt(eh[d].g24, 2)} ج.م</div></li>`).join('\n');
-  const markets = Object.entries(built).filter(([s]) => s !== 'egypt').map(([s, b]) => { const d = b.days[b.days.length - 1], h = b.hist[d]; return `<li><a href="/gold-price/${s}/${d}/">سعر الذهب في ${b.c.name} يوم ${arDate(d)}</a><div class="m">عيار 21: ${fmt(h.g24 * 21 / 24, b.c.dec)} ${b.c.sym}${OFFICIAL.has(s) ? ' · بسعر الصرف المرجعي' : ''} · <a href="/gold-price/${s}/archive/">الأرشيف</a></div></li>`; }).join('\n');
+  const markets = Object.entries(built).filter(([s]) => s !== 'egypt').map(([s, b]) => { const d = b.days[b.days.length - 1], h = b.hist[d]; return `<li><a href="/gold-price/${s}/${d}/">سعر الذهب في ${b.c.name} يوم ${arDate(d)}</a><div class="m">عيار 21: ${fmt(h.g24 * 21 / 24, b.c.dec)} ${b.c.sym}${OFFICIAL.has(s) ? ' · بسعر الصرف المرجعي' : ''}</div></li>`; }).join('\n');
   const nbody = `<h1>أخبار وأسعار الذهب والعملات</h1>
 <p class="sub">صفحة يومية لسعر الذهب في كل سوق من بيانات عيار نفسها، وعناوين من مصادر خارجية مع رابط كل خبر.</p>
 <h2>أسعار الذهب في مصر يومًا بيوم</h2>
