@@ -49,24 +49,58 @@ function figures(cur) {
   return { rate, g24, oz: xau * rate, silver999: xag / GRAM_PER_OZ * rate };
 }
 
-function karatCards(f, c) {
+const NAMES = {
+  en: { egypt: 'Egypt', 'saudi-arabia': 'Saudi Arabia', uae: 'United Arab Emirates', bahrain: 'Bahrain', iraq: 'Iraq', kuwait: 'Kuwait', qatar: 'Qatar', oman: 'Oman', jordan: 'Jordan', algeria: 'Algeria', morocco: 'Morocco', sudan: 'Sudan' },
+  fr: { egypt: 'Égypte', 'saudi-arabia': 'Arabie saoudite', uae: 'Émirats arabes unis', bahrain: 'Bahreïn', iraq: 'Irak', kuwait: 'Koweït', qatar: 'Qatar', oman: 'Oman', jordan: 'Jordanie', algeria: 'Algérie', morocco: 'Maroc', sudan: 'Soudan' },
+};
+const FR_IN = { egypt: 'en Égypte', 'saudi-arabia': 'en Arabie saoudite', uae: 'aux Émirats arabes unis', bahrain: 'à Bahreïn', iraq: 'en Irak', kuwait: 'au Koweït', qatar: 'au Qatar', oman: 'à Oman', jordan: 'en Jordanie', algeria: 'en Algérie', morocco: 'au Maroc', sudan: 'au Soudan' };
+const LOCALE = { ar: 'ar-EG-u-nu-latn', en: 'en-US', fr: 'fr-FR' };
+const fmtL = (L, v, d) => new Intl.NumberFormat(L === 'ar' ? 'en-US' : LOCALE[L], { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
+const dateL = (L, iso) => new Intl.DateTimeFormat(LOCALE[L], { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' }).format(new Date(iso + 'T12:00:00Z'));
+const LOC = {
+  ar: { prefix: '', label: 'عيار', pop: 'الأكثر تداولاً', unit: p => `للجرام · نقاء ${p}`, sell: 'البيع للتاجر', buy: 'الشراء من التاجر',
+    fx: '<b>تنبيه حول سعر الصرف:</b> الأسعار هنا محسوبة بسعر الصرف المرجعي لمصدر بيانات عيار، وليست بسعر السوق الموازية. قد يكون سعر السوق الموازية أعلى، فيختلف سعر الذهب الفعلي عن هذه الأرقام.',
+    note: (n, d, t, g21, g24, g18, extra) => `أسعار ${n} بتاريخ ${d} (آخر تحديث ${t} بتوقيت القاهرة): جرام الذهب عيار 21 = ${g21}، وعيار 24 = ${g24}، وعيار 18 = ${g18}.${extra.auto ? ' تتحدث الأرقام تلقائيًا فور تحميل الصفحة.' : ''}${extra.link ? ` <a href="${extra.link}">${extra.linkText(n)}</a>` : ''}`,
+    arch: n => `أسعار الذهب في ${n} يومًا بيوم`, home: 'أسعار الذهب في مصر' },
+  en: { prefix: '/en', label: 'Karat', pop: 'Most popular', unit: p => `per gram · ${p} purity`, sell: 'Sell to dealer', buy: 'Buy from dealer',
+    fx: '<b>Note on the exchange rate:</b> Prices here are calculated at the reference exchange rate used by Ayar’s data source, not the parallel-market rate. The parallel-market rate may be higher, so the actual gold price can differ from these figures.',
+    note: (n, d, t, g21, g24, g18, extra) => `${n} prices on ${d} (last updated ${t} Cairo time): 21K gold per gram = ${g21}, 24K = ${g24}, 18K = ${g18}.${extra.auto ? ' Figures update automatically once the page loads.' : ''}${extra.link ? ` <a href="${extra.link}">${extra.linkText(n)}</a>` : ''}`,
+    arch: n => `${n} gold prices day by day`, home: 'Gold prices in Egypt' },
+  fr: { prefix: '/fr', label: 'Carat', pop: 'Le plus courant', unit: p => `par gramme · pureté ${p}`, sell: 'Vente au négociant', buy: 'Achat chez le négociant',
+    fx: '<b>Remarque sur le taux de change :</b> les prix sont calculés au taux de change de référence de la source de données d’Ayar, et non au taux du marché parallèle. Ce dernier peut être plus élevé ; le prix réel de l’or peut donc différer de ces chiffres.',
+    note: (n, d, t, g21, g24, g18, extra) => `Prix de l’or – ${n}, le ${d} (dernière mise à jour ${t}, heure du Caire) : gramme d’or 21 carats = ${g21}, 24 carats = ${g24}, 18 carats = ${g18}.${extra.auto ? ' Les chiffres se mettent à jour automatiquement au chargement de la page.' : ''}${extra.link ? ` <a href="${extra.link}">${extra.linkText(n)}</a>` : ''}`,
+    arch: n => `Prix de l’or – ${n}, jour après jour`, home: 'Prix de l’or en Égypte' },
+};
+const nameL = (L, slug, c) => L === 'ar' ? c.name : NAMES[L][slug];
+const symL = (L, c) => L === 'ar' ? c.sym : c.cur;
+
+function karatCards(f, c, L = 'ar') {
+  const T = LOC[L];
   return KARATS.map(k => `
       <article class="card karat${k.popular ? ' is-popular' : ''}" data-k="${k.k}">
-        <div class="k-top"><span class="k-label">عيار</span><span class="k-num">${k.k}</span>${k.popular ? '<span class="tag">الأكثر تداولاً</span>' : ''}</div>
-        <p class="price">${fmt(f.g24 * k.k / 24, c.dec)} ${c.sym}</p><p class="unit">للجرام · نقاء ${k.purity}</p>
+        <div class="k-top"><span class="k-label">${T.label}</span><span class="k-num">${k.k}</span>${k.popular ? `<span class="tag">${T.pop}</span>` : ''}</div>
+        <p class="price">${fmtL(L, f.g24 * k.k / 24, c.dec)} ${symL(L, c)}</p><p class="unit">${T.unit(k.purity)}</p>
         <div class="bid-ask">
-          <div class="bid-ask-row sell"><span>البيع للتاجر</span><strong class="v-sell">—</strong></div>
-          <div class="bid-ask-row buy"><span>الشراء من التاجر</span><strong class="v-buy">—</strong></div>
+          <div class="bid-ask-row sell"><span>${T.sell}</span><strong class="v-sell">—</strong></div>
+          <div class="bid-ask-row buy"><span>${T.buy}</span><strong class="v-buy">—</strong></div>
         </div>
       </article>`).join('');
 }
 
-const FX_NOTE = '<p class="note" style="margin:0 0 10px;padding-right:10px;border-right:3px solid #e9b949;font-size:13px;line-height:1.9"><b>تنبيه حول سعر الصرف:</b> الأسعار هنا محسوبة بسعر الصرف المرجعي لمصدر بيانات عيار، وليست بسعر السوق الموازية. قد يكون سعر السوق الموازية أعلى، فيختلف سعر الذهب الفعلي عن هذه الأرقام.</p>';
 const FX_NOTE_SLUGS = new Set(['algeria']);
+const fxNote = L => `<p class="note" style="margin:0 0 10px;padding-inline-start:10px;border-inline-start:3px solid #e9b949;font-size:13px;line-height:1.9">${LOC[L].fx}</p>`;
 
-function ssrBlock(slug, c, f, withLinks) {
-  const note = `<p class="ay-ssr-note" style="margin:0 0 12px;font-size:13px;color:var(--muted)">أسعار ${c.name} بتاريخ ${arDate(today)} (آخر تحديث ${cairoTime(now)} بتوقيت القاهرة): جرام الذهب عيار 21 = ${fmt(f.g24 * 21 / 24, c.dec)} ${c.sym}، وعيار 24 = ${fmt(f.g24, c.dec)} ${c.sym}، وعيار 18 = ${fmt(f.g24 * 18 / 24, c.dec)} ${c.sym}. تتحدث الأرقام تلقائيًا فور تحميل الصفحة.${withLinks ? ` <a href="/gold-price/${slug}/archive/">أسعار الذهب في ${c.name} يومًا بيوم</a>` : ''}</p>`;
-  return `<!--ay-ssr:karats-->${FX_NOTE_SLUGS.has(slug) ? FX_NOTE : ''}${note}<div class="grid" id="karatGrid">${karatCards(f, c)}
+function noteHtml(L, slug, c, f, extra) {
+  const T = LOC[L], sy = symL(L, c), n = nameL(L, slug, c);
+  const m = v => `${fmtL(L, v, c.dec)} ${sy}`;
+  const inner = T.note(n, dateL(L, today), cairoTime(now), m(f.g24 * 21 / 24), m(f.g24), m(f.g24 * 18 / 24), extra);
+  return `<p class="ay-ssr-note" style="margin:0 0 12px;font-size:13px;color:var(--muted)">${inner}</p>`;
+}
+
+function ssrBlock(slug, c, f, withLinks, L = 'ar') {
+  const T = LOC[L];
+  const extra = { auto: true, link: withLinks && L === 'ar' ? `/gold-price/${slug}/archive/` : '', linkText: T.arch };
+  return `<!--ay-ssr:karats-->${FX_NOTE_SLUGS.has(slug) ? fxNote(L) : ''}${noteHtml(L, slug, c, f, extra)}<div class="grid" id="karatGrid">${karatCards(f, c, L)}
     </div><!--/ay-ssr:karats-->`;
 }
 
@@ -76,40 +110,38 @@ function writeIfChanged(file, text) {
   if (old !== text) { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, text); dirty.push(path.relative(root, file)); }
 }
 
-// 1) Country pages
-for (const [slug, c] of Object.entries(COUNTRIES)) {
-  const file = path.join(root, 'gold-price', slug, 'index.html');
+// 1) Country pages (Arabic, English, French)
+for (const L of ['ar', 'en', 'fr']) for (const [slug, c] of Object.entries(COUNTRIES)) {
+  const file = path.join(root, LOC[L].prefix.slice(1), 'gold-price', slug, 'index.html');
   if (!fs.existsSync(file)) continue;
   const f = figures(c.cur);
   if (!f) { console.log('skip (no rate)', slug); continue; }
   let html = fs.readFileSync(file, 'utf8');
-  const block = ssrBlock(slug, c, f, true);
+  const block = ssrBlock(slug, c, f, true, L);
   const re = /<!--ay-ssr:karats-->[\s\S]*?<!--\/ay-ssr:karats-->|<div class="grid" id="karatGrid"><\/div>/;
-  if (!re.test(html)) { console.log('no karat grid marker in', slug); continue; }
+  if (!re.test(html)) { console.log('no karat grid marker in', L, slug); continue; }
   html = html.replace(re, () => block);
-  html = html.replace(/(id="ozLocal">)[^<]*/, (_, a) => a + fmt(f.oz, c.dec));
-  html = html.replace(/(id="ozCur">)[^<]*/, (_, a) => a + c.sym);
-  html = html.replace(/(id="ozUsd">)[^<]*/, (_, a) => a + fmt(xau, 2));
+  html = html.replace(/(id="ozLocal">)[^<]*/, (_, a) => a + fmtL(L, f.oz, c.dec));
+  html = html.replace(/(id="ozCur">)[^<]*/, (_, a) => a + symL(L, c));
+  html = html.replace(/(id="ozUsd">)[^<]*/, (_, a) => a + fmtL(L, xau, 2));
   writeIfChanged(file, html);
 }
 
-// 1a) Homepage: the default market (Egypt) in the HTML, so crawlers and the first paint see numbers
-{
-  const homeFile = path.join(root, 'index.html');
+// 1a) Homepage (Arabic, English, French): the default market (Egypt) in the HTML, so crawlers and the first paint see numbers
+for (const L of ['ar', 'en', 'fr']) {
+  const homeFile = path.join(root, LOC[L].prefix.slice(1), 'index.html');
   const c = COUNTRIES.egypt, f = figures(c.cur);
-  if (f && fs.existsSync(homeFile)) {
-    let html = fs.readFileSync(homeFile, 'utf8');
-    const re = /<!--ay-ssr:home-->[\s\S]*?<!--\/ay-ssr:home-->/;
-    if (re.test(html)) {
-      const note = `<p class="ay-ssr-note" style="margin:0 0 12px;font-size:13px;color:var(--muted)">أسعار مصر بتاريخ ${arDate(today)} (آخر تحديث ${cairoTime(now)} بتوقيت القاهرة): جرام الذهب عيار 21 = ${fmt(f.g24 * 21 / 24, c.dec)} ${c.sym}، وعيار 24 = ${fmt(f.g24, c.dec)} ${c.sym}، وعيار 18 = ${fmt(f.g24 * 18 / 24, c.dec)} ${c.sym}. <a href="/gold-price/egypt/">أسعار الذهب في مصر</a></p>`;
-      const block = `<!--ay-ssr:home-->\n    ${note}\n    <div class="grid" id="karatGrid">${karatCards(f, c)}\n    </div>\n    <!--/ay-ssr:home-->`;
-      html = html.replace(re, () => block);
-      html = html.replace(/(id="ozLocal">)[^<]*/, (_, a) => a + fmt(f.oz, c.dec));
-      html = html.replace(/(id="ozCur">)[^<]*/, (_, a) => a + c.sym);
-      html = html.replace(/(id="ozUsd">)[^<]*/, (_, a) => a + fmt(xau, 2));
-      writeIfChanged(homeFile, html);
-    }
-  }
+  if (!f || !fs.existsSync(homeFile)) continue;
+  let html = fs.readFileSync(homeFile, 'utf8');
+  const re = /<!--ay-ssr:home-->[\s\S]*?<!--\/ay-ssr:home-->/;
+  if (!re.test(html)) continue;
+  const extra = { auto: false, link: `${LOC[L].prefix}/gold-price/egypt/`, linkText: () => LOC[L].home };
+  const block = `<!--ay-ssr:home-->\n    ${noteHtml(L, 'egypt', c, f, extra)}\n    <div class="grid" id="karatGrid">${karatCards(f, c, L)}\n    </div>\n    <!--/ay-ssr:home-->`;
+  html = html.replace(re, () => block);
+  html = html.replace(/(id="ozLocal">)[^<]*/, (_, a) => a + fmtL(L, f.oz, c.dec));
+  html = html.replace(/(id="ozCur">)[^<]*/, (_, a) => a + symL(L, c));
+  html = html.replace(/(id="ozUsd">)[^<]*/, (_, a) => a + fmtL(L, xau, 2));
+  writeIfChanged(homeFile, html);
 }
 
 // 1b) Recorded gold series (Worker D1) and outside headlines. All best-effort: a failure never blocks the price update.
