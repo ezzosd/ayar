@@ -226,8 +226,6 @@
     .news-grid{grid-template-columns:1fr}
   }
 
-
-
 </style>
 <!-- تحديثات هذه النسخة: توحيد النطاق ayargo.com، توضيح حالات البيانات الجزئية والاحتياطية، منع إطلاق التنبيه على البيانات الاحتياطية، تحسين سلامة عرض البريد والتتبع، وتوضيح أن المقارنات والحاسبات استرشادية. -->
 
@@ -250,6 +248,13 @@
 
 <style id="ayar-theme-fix">:root{color-scheme:dark}html[data-theme="light"]{color-scheme:light;--bg:#f5f7fb!important;--surface:#fff!important;--surface-2:#edf1f7!important;--line:#dce3ee!important;--text:#20283a!important;--muted:#65718a!important;--gold:#a8750c!important;--gold-soft:#8d620c!important;--silver:#7c879c!important;--silver-soft:#536078!important;--platinum:#8794a8!important;--platinum-soft:#536078!important}html[data-theme="light"] body{background:#f5f7fb!important;color:#20283a!important}html[data-theme="light"] .site-header{background:rgba(255,255,255,.96)!important;border-color:#dce3ee!important}html[data-theme="light"] .section,html[data-theme="light"] .card,html[data-theme="light"] .price-card,html[data-theme="light"] .news-card,html[data-theme="light"] .calculator-card,html[data-theme="light"] .seo-country-intro,html[data-theme="light"] .country-seo-link,html[data-theme="light"] .seo-faq details{background:#fff!important;color:#20283a!important;border-color:#dce3ee!important}html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] textarea{background:#fff!important;color:#20283a!important;border-color:#dce3ee!important}.theme-toggle{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;min-height:42px;position:relative;z-index:99999;pointer-events:auto}@media(max-width:640px){.header-meta{display:flex;flex-wrap:wrap;align-items:center}.theme-toggle{min-height:44px;flex:1 1 130px}}</style>
 <style id="news-v2">.news-card h3 a{color:inherit;text-decoration:none}.news-card h3 a:hover{color:var(--gold-soft)}.news-src{color:var(--gold-soft);font-weight:700;text-decoration:none}.news-more{grid-column:1/-1;display:none;font:inherit;font-weight:800;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--gold-soft);cursor:pointer}@media(max-width:640px){.news-grid:not(.news-expanded) .news-extra{display:none}.news-grid:not(.news-expanded) .news-more{display:block}#newsGrid{padding-bottom:20px}#ayar-social-float.news-float-hide,#ayAdToggle.news-float-hide{opacity:0;pointer-events:none;transition:opacity .2s}}</style>
+<style id="ayar-layout-stability">
+    .header-meta .pill{justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    #modePill{width:132px}
+    #marketStatus{width:126px}
+    #countryChips{min-height:42px}
+    .header-meta{min-height:30px}
+  </style>
 </head>
 <body>
 
@@ -282,36 +287,10 @@
 <nav id="ayar-breadcrumbs" class="ayar-breadcrumbs" aria-label="مسار التنقل"><ol><li><a href="https://ayargo.com/">الرئيسية</a></li><li><a href="https://ayargo.com/gold-price/">أسعار الذهب في الدول العربية</a></li><li aria-current="page">الأردن</li></ol></nav>
 
   <h1 class="sr-only">سعر الذهب اليوم في الأردن بالعملة المحلية | عيار</h1>
-  <section class="section" aria-label="عن بيانات الأسعار" style="margin-top:12px">
-    <p class="hint" style="line-height:1.9;margin:0">يعرض عيار أسعاراً استرشادية للذهب والفضة والبلاتين في عدد من الدول العربية، مع أدوات لحساب قيمة الجرام والسبائك والمصنعية والزكاة. تُحوّل الأسعار العالمية إلى العملات المحلية وفق أسعار الصرف المتاحة، وقد تختلف أسعار محلات الصاغة بسبب المصنعية والضرائب وفروق البيع والشراء. تحقق دائماً من وقت آخر تحديث قبل اتخاذ قرار مالي.</p>
-  </section>
+  
 
-  <section class="seo-country-intro" aria-label="أسعار الذهب في الأردن">
-    <h2>سعر الذهب اليوم في الأردن</h2>
-    <p>تعرض هذه الصفحة أسعار الذهب الاسترشادية في الأردن بالدينار الأردني، مع متابعة سعر جرام الذهب لعيارات 24 و22 و21 و18. يمكنك مقارنة العيارات ومراجعة أسعار الفضة والبلاتين وحساب قيمة الذهب والسبائك.</p>
-    <p>تُحسب الأسعار المحلية بالاعتماد على السعر العالمي ومعدل تحويل العملة المتاح. وقد يختلف السعر النهائي لدى التجار بسبب المصنعية والضرائب وفروق البيع والشراء؛ لذلك راجع وقت آخر تحديث قبل اتخاذ قرار الشراء أو البيع.</p>
-    <p><a href="/gold-price/">استعرض أسعار الذهب في بقية الدول العربية</a> · <a href="/">الصفحة الرئيسية لعيار</a></p>
-  </section>
-  <section id="ayar-country-guide" class="seo-country-guide" aria-label="دليل متابعة الذهب في الأردن" style="margin:18px 0;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--surface)">
-<h2>دليل متابعة سعر الذهب في الأردن</h2>
-<p>تعرض عيار أسعار الذهب في الأردن بعملة الدينار الأردني، لتسهيل متابعة قيمة الجرام ومقارنة العيارات. استخدم السعر المعروض كمرجع للمقارنة، وتحقق دائماً من وقت آخر تحديث قبل الاعتماد عليه.</p>
-<p>عند مقارنة أسعار الذهب في الأردن، انتبه إلى العيار والوزن، وميّز بين قيمة الذهب الخام وسعر القطعة بعد إضافة أجور الصياغة.</p>
-<h3>كيف تقرأ أسعار العيارات؟</h3>
-<p>عيار 24 هو الأعلى نقاءً بين العيارات الشائعة، بينما يحتوي عيار 21 على نسبة ذهب أقل، ويحتوي عيار 18 على نسبة أقل منهما. لذلك يجب مقارنة الوزن والعيار نفسيهما عند مراجعة عروض المتاجر أو حساب قيمة قطعة ذهبية.</p>
-<h3>ما الذي قد يجعل سعر الشراء مختلفاً؟</h3>
-<p>السعر الاسترشادي للجرام لا يشمل بالضرورة المصنعية أو تكاليف التصميم أو أي رسوم يوضحها البائع. اطلب فاتورة مفصلة تتضمن الوزن والعيار وسعر الجرام والمصنعية والإجمالي، وراجع سياسة إعادة البيع لدى المتجر.</p>
-<p>للمقارنة الإقليمية: <a href="/gold-price/iraq/">سعر الذهب في العراق</a> · <a href="/gold-price/saudi-arabia/">سعر الذهب في السعودية</a>.</p>
-</section>
-<section class="seo-faq" aria-label="أسئلة شائعة عن الذهب في الأردن">
-    <h2>أسئلة شائعة عن أسعار الذهب في الأردن</h2>
-    <details><summary>كيف أعرف سعر جرام الذهب عيار 21 في الأردن؟</summary><p>راجع بطاقة عيار 21 في جدول أسعار الجرام أعلى الصفحة، وتأكد من وقت آخر تحديث والعملة المعروضة.</p></details>
-    <details><summary>هل السعر المعروض هو سعر البيع النهائي في محلات الصاغة؟</summary><p>لا، السعر استرشادي للذهب وقد لا يشمل المصنعية أو الضرائب أو فروق البيع والشراء التي تختلف من تاجر إلى آخر.</p></details>
-    <details><summary>لماذا يتغير سعر الذهب بعملة الأردن؟</summary><p>يتأثر السعر المحلي بحركة سعر الذهب عالمياً وبسعر صرف الدينار الأردني مقابل الدولار، إضافة إلى ظروف السوق المحلية.</p></details>
-
-    <details><summary>هل سعر الذهب المعروض في الأردن يشمل المصنعية؟</summary><p>السعر المعروض مرجع لقيمة الذهب حسب العيار والعملة، ولا ينبغي اعتباره عرض سعر نهائياً من متجر. اسأل عن المصنعية وأي رسوم إضافية قبل الشراء.</p></details>
-    <details><summary>بأي عملة تظهر أسعار الذهب في الأردن؟</summary><p>تعرض الصفحة الأسعار بالعملة المحلية (الدينار الأردني، JOD). تأكد من العملة ووقت التحديث الظاهرين عند قراءة السعر.</p></details>
-    <details><summary>كيف أقارن بين سعر عيار 24 وعيار 21 في الأردن؟</summary><p>قارن سعر الجرام للعيار نفسه والوزن نفسه، مع مراعاة أن عيار 24 أعلى نقاءً من عيار 21، وأن السعر النهائي للمشغولات قد يتضمن مصنعية.</p></details>
-  </section>
+  
+  
 
   <!-- إعلان 1 من 5 -->
   <div class="ad-slot" data-ad="top">
@@ -327,20 +306,20 @@
 <script data-cfasync="false" src="https://bauval.org/22/5f6de28c499e5d8f2b1632d626c11f84"></script></div>
 </div>
 
-  <section class="hero" aria-label="ملخص سعر الذهب الحالي" aria-live="polite">
-    <div>
-      <p class="eyebrow">أونصة الذهب عيار 24</p>
-      <div class="hero-price">
-        <span class="big" id="ozLocal">2,663.266</span>
-        <span class="cur" id="ozCur">د.أ</span>
-      </div>
-      <p class="hero-sub"><span id="ozUsd">3,756.37</span> دولار أمريكي للأونصة</p>
-    </div>
-    <div class="hero-side">
-      <span class="change flat" id="ozChange">—</span>
-      <canvas id="spark" width="260" height="70"></canvas>
+  <section class="section" id="telegramBot" aria-labelledby="botCtaTitle">
+    <div class="bot-cta">
+      <p class="bot-cta-text"><strong id="botCtaTitle">🔔 تنبيه مجاني على تيليجرام</strong><small>بوت عيار يرسل لك سعر الجرام وينبّهك عند وصول السعر الذي تريده.</small></p>
+      <a class="bot-cta-btn" id="botCtaLink" href="https://t.me/AyarPricesBot?start=jo" target="_blank" rel="noopener">افتح بوت عيار</a>
     </div>
   </section>
+  <style>
+    .bot-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:11px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(37,160,238,.14),rgba(201,146,43,.14));border:1px solid rgba(37,160,238,.35);margin:14px 0}
+    .bot-cta-text{margin:0;font-size:13.5px;line-height:1.6}
+    .bot-cta-text small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+    .bot-cta-btn{display:inline-flex;align-items:center;padding:9px 16px;border-radius:999px;background:#25a0ee;color:#fff;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap}
+    .bot-cta-btn:hover{background:#1c8bd6}
+    @media(max-width:420px){.bot-cta-btn{width:100%;justify-content:center}}
+  </style>
 
   <section class="section">
     <div class="section-head"><h2>الذهب — سعر الجرام</h2><span class="hint" id="priceModeHint">سعر الخام</span></div>
@@ -380,6 +359,53 @@
     </div><!--/ay-ssr:karats-->
   </section>
 
+  <section class="hero" aria-label="ملخص سعر الذهب الحالي" aria-live="polite">
+    <div>
+      <p class="eyebrow">أونصة الذهب عيار 24</p>
+      <div class="hero-price">
+        <span class="big" id="ozLocal">2,663.266</span>
+        <span class="cur" id="ozCur">د.أ</span>
+      </div>
+      <p class="hero-sub"><span id="ozUsd">3,756.37</span> دولار أمريكي للأونصة</p>
+    </div>
+    <div class="hero-side">
+      <span class="change flat" id="ozChange">—</span>
+      <canvas id="spark" width="260" height="70"></canvas>
+    </div>
+  </section>
+
+<section class="section" aria-label="عن بيانات الأسعار" style="margin-top:12px">
+    <p class="hint" style="line-height:1.9;margin:0">يعرض عيار أسعاراً استرشادية للذهب والفضة والبلاتين في عدد من الدول العربية، مع أدوات لحساب قيمة الجرام والسبائك والمصنعية والزكاة. تُحوّل الأسعار العالمية إلى العملات المحلية وفق أسعار الصرف المتاحة، وقد تختلف أسعار محلات الصاغة بسبب المصنعية والضرائب وفروق البيع والشراء. تحقق دائماً من وقت آخر تحديث قبل اتخاذ قرار مالي.</p>
+  </section>
+
+<section class="seo-country-intro" aria-label="أسعار الذهب في الأردن">
+    <h2>سعر الذهب اليوم في الأردن</h2>
+    <p>تعرض هذه الصفحة أسعار الذهب الاسترشادية في الأردن بالدينار الأردني، مع متابعة سعر جرام الذهب لعيارات 24 و22 و21 و18. يمكنك مقارنة العيارات ومراجعة أسعار الفضة والبلاتين وحساب قيمة الذهب والسبائك.</p>
+    <p>تُحسب الأسعار المحلية بالاعتماد على السعر العالمي ومعدل تحويل العملة المتاح. وقد يختلف السعر النهائي لدى التجار بسبب المصنعية والضرائب وفروق البيع والشراء؛ لذلك راجع وقت آخر تحديث قبل اتخاذ قرار الشراء أو البيع.</p>
+    <p><a href="/gold-price/">استعرض أسعار الذهب في بقية الدول العربية</a> · <a href="/">الصفحة الرئيسية لعيار</a></p>
+  </section>
+
+<section id="ayar-country-guide" class="seo-country-guide" aria-label="دليل متابعة الذهب في الأردن" style="margin:18px 0;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--surface)">
+<h2>دليل متابعة سعر الذهب في الأردن</h2>
+<p>تعرض عيار أسعار الذهب في الأردن بعملة الدينار الأردني، لتسهيل متابعة قيمة الجرام ومقارنة العيارات. استخدم السعر المعروض كمرجع للمقارنة، وتحقق دائماً من وقت آخر تحديث قبل الاعتماد عليه.</p>
+<p>عند مقارنة أسعار الذهب في الأردن، انتبه إلى العيار والوزن، وميّز بين قيمة الذهب الخام وسعر القطعة بعد إضافة أجور الصياغة.</p>
+<h3>كيف تقرأ أسعار العيارات؟</h3>
+<p>عيار 24 هو الأعلى نقاءً بين العيارات الشائعة، بينما يحتوي عيار 21 على نسبة ذهب أقل، ويحتوي عيار 18 على نسبة أقل منهما. لذلك يجب مقارنة الوزن والعيار نفسيهما عند مراجعة عروض المتاجر أو حساب قيمة قطعة ذهبية.</p>
+<h3>ما الذي قد يجعل سعر الشراء مختلفاً؟</h3>
+<p>السعر الاسترشادي للجرام لا يشمل بالضرورة المصنعية أو تكاليف التصميم أو أي رسوم يوضحها البائع. اطلب فاتورة مفصلة تتضمن الوزن والعيار وسعر الجرام والمصنعية والإجمالي، وراجع سياسة إعادة البيع لدى المتجر.</p>
+<p>للمقارنة الإقليمية: <a href="/gold-price/iraq/">سعر الذهب في العراق</a> · <a href="/gold-price/saudi-arabia/">سعر الذهب في السعودية</a>.</p>
+</section>
+
+<section class="seo-faq" aria-label="أسئلة شائعة عن الذهب في الأردن">
+    <h2>أسئلة شائعة عن أسعار الذهب في الأردن</h2>
+    <details><summary>كيف أعرف سعر جرام الذهب عيار 21 في الأردن؟</summary><p>راجع بطاقة عيار 21 في جدول أسعار الجرام أعلى الصفحة، وتأكد من وقت آخر تحديث والعملة المعروضة.</p></details>
+    <details><summary>هل السعر المعروض هو سعر البيع النهائي في محلات الصاغة؟</summary><p>لا، السعر استرشادي للذهب وقد لا يشمل المصنعية أو الضرائب أو فروق البيع والشراء التي تختلف من تاجر إلى آخر.</p></details>
+    <details><summary>لماذا يتغير سعر الذهب بعملة الأردن؟</summary><p>يتأثر السعر المحلي بحركة سعر الذهب عالمياً وبسعر صرف الدينار الأردني مقابل الدولار، إضافة إلى ظروف السوق المحلية.</p></details>
+
+    <details><summary>هل سعر الذهب المعروض في الأردن يشمل المصنعية؟</summary><p>السعر المعروض مرجع لقيمة الذهب حسب العيار والعملة، ولا ينبغي اعتباره عرض سعر نهائياً من متجر. اسأل عن المصنعية وأي رسوم إضافية قبل الشراء.</p></details>
+    <details><summary>بأي عملة تظهر أسعار الذهب في الأردن؟</summary><p>تعرض الصفحة الأسعار بالعملة المحلية (الدينار الأردني، JOD). تأكد من العملة ووقت التحديث الظاهرين عند قراءة السعر.</p></details>
+    <details><summary>كيف أقارن بين سعر عيار 24 وعيار 21 في الأردن؟</summary><p>قارن سعر الجرام للعيار نفسه والوزن نفسه، مع مراعاة أن عيار 24 أعلى نقاءً من عيار 21، وأن السعر النهائي للمشغولات قد يتضمن مصنعية.</p></details>
+  </section>
 
   <section class="section">
     <div class="section-head"><h2>الفضة والعملة</h2></div>
@@ -1386,7 +1412,6 @@
       } catch (e) { console.warn('[ayar] FX parse error:', e.message); }
     }
 
-
     // DZD/MAD fallback: daily USD reference rates, cached locally for 24 hours.
     const missingNewCurrencies = ['DZD','MAD'].filter(code => {
       const country = COUNTRIES.find(c => c.cur === code);
@@ -1779,13 +1804,11 @@
 })();
 </script>
 
-
 <script src="/assets/i18n.js" defer></script>
 
 <div class="ayar-fx-attribution" style="max-width:1120px;margin:18px auto 8px;padding:0 16px;text-align:center;font:11px/1.6 Arial,sans-serif;color:#8a93a9">Reference exchange rates: <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Rates By Exchange Rate API</a></div>
 
 <nav id="ayar-social-float" class="ayar-social-float" aria-label="تابع عيار"><a class="ayar-social-link ayar-social-telegram" href="https://t.me/AyarPricesBot" target="_blank" rel="noopener noreferrer" aria-label="افتح بوت عيار على تيليجرام"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 4.3 18.5 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.6 1.1 12c-1.1-.3-1.1-1.1.2-1.6L20.4 3c.9-.3 1.7.2 1.3 1.3Z"/></svg><span>بوت تيليجرام</span></a><a class="ayar-social-link ayar-social-whatsapp" href="https://whatsapp.com/channel/0029VbEPGkO89innLmCYiY1H" target="_blank" rel="noopener noreferrer" aria-label="انضم إلى قناة عيار على واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l6-1.6A11.8 11.8 0 0 0 20.5 3.5ZM12 21a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.5.9.9-3.4-.2-.4A9.7 9.7 0 1 1 12 21Zm5.3-7.3c-.3-.2-1.7-.8-2-.9s-.5-.2-.7.2-.8.9-.9 1.1-.3.2-.6.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.6-2c-.2-.3 0-.5.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.3 1 2.7 1.1 2.9a11 11 0 0 0 4.2 4c.6.3 1.1.5 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.7-.7 1.9-1.4s.2-1.3.1-1.4-.2-.2-.5-.4Z"/></svg><span>قناة واتساب</span></a></nav>
-
 
 <script id="ayar-theme-controller">(function(){var K='ayar-theme';function get(){try{return localStorage.getItem(K)==='light'?'light':'dark'}catch(e){return'dark'}}function labels(){var l=(document.documentElement.lang||'ar').slice(0,2);return l==='en'?['☀️ Day mode','🌙 Night mode']:l==='fr'?['☀️ Mode jour','🌙 Mode nuit']:['☀️ الوضع النهاري','🌙 الوضع الليلي']}function paint(t){document.documentElement.setAttribute('data-theme',t);var b=document.getElementById('themeToggle');if(b){b.textContent=labels()[t==='dark'?0:1];b.setAttribute('aria-pressed',String(t==='light'));b.type='button'}var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='light'?'#f5f7fb':'#0a0b0f'}paint(get());document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#themeToggle');if(!b)return;e.preventDefault();e.stopPropagation();var t=get()==='dark'?'light':'dark';try{localStorage.setItem(K,t)}catch(x){}paint(t)},true);window.addEventListener('pageshow',function(){paint(get())})})();</script>
 <style>.ay-ad-unit{display:flex;justify-content:center;align-items:center;margin:12px auto;max-width:100%;overflow:hidden;text-align:center}.ay-ad-728x90{min-height:90px}.ay-ad-468x60{min-height:60px}.ay-ad-320x50{min-height:50px}.ay-ad-side{display:none;position:fixed;z-index:40;top:180px;width:160px;text-align:center;overflow:hidden}.ay-ad-side.left{left:8px}.ay-ad-side.right{right:8px}.ay-ad-toggle{position:fixed;z-index:1001;bottom:18px;inset-inline-end:18px;border:1px solid #e9b949;border-radius:999px;padding:10px 16px;background:#171a25;color:#f7d98a;font:700 13px Cairo,Arial,sans-serif;cursor:pointer;box-shadow:0 4px 18px #0008}.ay-ad-panel{display:none;position:fixed;z-index:1000;bottom:68px;inset-inline-end:12px;width:min(320px,calc(100vw - 24px));min-height:250px;padding:10px;background:#111420;border:1px solid #34394a;border-radius:12px;box-shadow:0 10px 35px #0009;text-align:center}.ay-ad-panel.open{display:block}.ay-ad-close{display:block;margin:0 0 8px auto;background:#242a3d;color:#fff;border:0;border-radius:7px;padding:5px 10px;cursor:pointer}@media(min-width:1550px){.ay-ad-side{display:block}}@media(max-width:760px){.ay-ad-728x90{display:none}}@media(max-width:500px){.ay-ad-468x60{display:none}}</style>
