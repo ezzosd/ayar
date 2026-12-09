@@ -313,10 +313,10 @@
 
   <section class="section">
     <div class="section-head"><h2>Gold — price per gram</h2><span class="hint" id="priceModeHint">Spot price</span></div>
-    <!--ay-ssr:karats--><p class="ay-ssr-note" style="margin:0 0 12px;font-size:13px;color:var(--muted)">Qatar prices on Wednesday, December 9, 2026 (last updated 10:19 Cairo time): 21K gold per gram = 385.32 QAR, 24K = 440.37 QAR, 18K = 330.28 QAR. Figures update automatically once the page loads.</p><div class="grid" id="karatGrid">
+    <!--ay-ssr:karats--><p class="ay-ssr-note" style="margin:0 0 12px;font-size:13px;color:var(--muted)">Qatar prices on Wednesday, December 9, 2026 (last updated 10:59 Cairo time): 21K gold per gram = 386.56 QAR, 24K = 441.78 QAR, 18K = 331.33 QAR. Figures update automatically once the page loads.</p><div class="grid" id="karatGrid">
       <article class="card karat" data-k="24">
         <div class="k-top"><span class="k-label">Karat</span><span class="k-num">24</span></div>
-        <p class="price">440.37 QAR</p><p class="unit">per gram · 99.9% purity</p>
+        <p class="price">441.78 QAR</p><p class="unit">per gram · 99.9% purity</p>
         <div class="bid-ask">
           <div class="bid-ask-row sell"><span>Sell to dealer</span><strong class="v-sell">—</strong></div>
           <div class="bid-ask-row buy"><span>Buy from dealer</span><strong class="v-buy">—</strong></div>
@@ -324,7 +324,7 @@
       </article>
       <article class="card karat" data-k="22">
         <div class="k-top"><span class="k-label">Karat</span><span class="k-num">22</span></div>
-        <p class="price">403.67 QAR</p><p class="unit">per gram · 91.6% purity</p>
+        <p class="price">404.96 QAR</p><p class="unit">per gram · 91.6% purity</p>
         <div class="bid-ask">
           <div class="bid-ask-row sell"><span>Sell to dealer</span><strong class="v-sell">—</strong></div>
           <div class="bid-ask-row buy"><span>Buy from dealer</span><strong class="v-buy">—</strong></div>
@@ -332,7 +332,7 @@
       </article>
       <article class="card karat is-popular" data-k="21">
         <div class="k-top"><span class="k-label">Karat</span><span class="k-num">21</span><span class="tag">Most popular</span></div>
-        <p class="price">385.32 QAR</p><p class="unit">per gram · 87.5% purity</p>
+        <p class="price">386.56 QAR</p><p class="unit">per gram · 87.5% purity</p>
         <div class="bid-ask">
           <div class="bid-ask-row sell"><span>Sell to dealer</span><strong class="v-sell">—</strong></div>
           <div class="bid-ask-row buy"><span>Buy from dealer</span><strong class="v-buy">—</strong></div>
@@ -340,7 +340,7 @@
       </article>
       <article class="card karat" data-k="18">
         <div class="k-top"><span class="k-label">Karat</span><span class="k-num">18</span></div>
-        <p class="price">330.28 QAR</p><p class="unit">per gram · 75.0% purity</p>
+        <p class="price">331.33 QAR</p><p class="unit">per gram · 75.0% purity</p>
         <div class="bid-ask">
           <div class="bid-ask-row sell"><span>Sell to dealer</span><strong class="v-sell">—</strong></div>
           <div class="bid-ask-row buy"><span>Buy from dealer</span><strong class="v-buy">—</strong></div>
@@ -353,10 +353,10 @@
     <div>
       <p class="eyebrow">24K gold ounce</p>
       <div class="hero-price">
-        <span class="big" id="ozLocal">13,696.99</span>
+        <span class="big" id="ozLocal">13,740.89</span>
         <span class="cur" id="ozCur">QAR</span>
       </div>
-      <p class="hero-sub"><span id="ozUsd">3,762.91</span> US dollars per ounce</p>
+      <p class="hero-sub"><span id="ozUsd">3,774.97</span> US dollars per ounce</p>
     </div>
     <div class="hero-side">
       <span class="change flat" id="ozChange">—</span>
@@ -1758,7 +1758,12 @@
   var all = [].slice.call(document.querySelectorAll('[data-ad-key]'));
   var done = {}, units = [], busy = false;
   function shown(el){ var cs = getComputedStyle(el); return cs.display !== 'none' && cs.visibility !== 'hidden'; }
-  function collapse(){ [].slice.call(document.querySelectorAll('.ad-slot')).forEach(function(s){ var any = [].slice.call(s.querySelectorAll('[data-ad-key]')).some(shown); s.style.display = any ? '' : 'none'; }); }
+  var graceOver = false;
+  function filled(u){ if (u.querySelector('iframe,img,ins,video,canvas,a,svg')) return true; var c = u.cloneNode(true); [].slice.call(c.querySelectorAll('script,style,noscript')).forEach(function(x){ x.remove(); }); return (c.textContent || '').trim().length > 0; }
+  function collapse(){ [].slice.call(document.querySelectorAll('.ad-slot')).forEach(function(s){ var us = [].slice.call(s.querySelectorAll('[data-ad-key]')).filter(shown); var ok = us.length > 0 && (!graceOver || us.some(filled)); s.style.display = ok ? '' : 'none'; }); }
+  setTimeout(function(){ graceOver = true; collapse(); }, 3500);
+  setInterval(collapse, 2000);
+  if (window.MutationObserver) { var mo = new MutationObserver(function(){ clearTimeout(mo._t); mo._t = setTimeout(collapse, 250); }); mo.observe(document.body, { childList: true, subtree: true }); }
   function queue(){
     collapse();
     var vw = window.innerWidth;

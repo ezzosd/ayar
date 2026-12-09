@@ -393,11 +393,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section class="section">
     <div class="section-head"><h2>الذهب — سعر الجرام</h2><span class="hint" id="priceModeHint">سعر الخام</span></div>
     <!--ay-ssr:home-->
-    <p class="ay-ssr-note" style="margin:0 0 12px;font-size:13px;color:var(--muted)">أسعار مصر بتاريخ الأربعاء، 9 ديسمبر 2026 (آخر تحديث 10:19 بتوقيت القاهرة): جرام الذهب عيار 21 = 5,713.77 ج.م، وعيار 24 = 6,530.03 ج.م، وعيار 18 = 4,897.52 ج.م. <a href="/gold-price/egypt/">أسعار الذهب في مصر</a></p>
+    <p class="ay-ssr-note" style="margin:0 0 12px;font-size:13px;color:var(--muted)">أسعار مصر بتاريخ الأربعاء، 9 ديسمبر 2026 (آخر تحديث 10:59 بتوقيت القاهرة): جرام الذهب عيار 21 = 5,732.08 ج.م، وعيار 24 = 6,550.95 ج.م، وعيار 18 = 4,913.22 ج.م. <a href="/gold-price/egypt/">أسعار الذهب في مصر</a></p>
     <div class="grid" id="karatGrid">
       <article class="card karat" data-k="24">
         <div class="k-top"><span class="k-label">عيار</span><span class="k-num">24</span></div>
-        <p class="price">6,530.03 ج.م</p><p class="unit">للجرام · نقاء 99.9%</p>
+        <p class="price">6,550.95 ج.م</p><p class="unit">للجرام · نقاء 99.9%</p>
         <div class="bid-ask">
           <div class="bid-ask-row sell"><span>البيع للتاجر</span><strong class="v-sell">—</strong></div>
           <div class="bid-ask-row buy"><span>الشراء من التاجر</span><strong class="v-buy">—</strong></div>
@@ -405,7 +405,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </article>
       <article class="card karat" data-k="22">
         <div class="k-top"><span class="k-label">عيار</span><span class="k-num">22</span></div>
-        <p class="price">5,985.86 ج.م</p><p class="unit">للجرام · نقاء 91.6%</p>
+        <p class="price">6,005.04 ج.م</p><p class="unit">للجرام · نقاء 91.6%</p>
         <div class="bid-ask">
           <div class="bid-ask-row sell"><span>البيع للتاجر</span><strong class="v-sell">—</strong></div>
           <div class="bid-ask-row buy"><span>الشراء من التاجر</span><strong class="v-buy">—</strong></div>
@@ -413,7 +413,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </article>
       <article class="card karat is-popular" data-k="21">
         <div class="k-top"><span class="k-label">عيار</span><span class="k-num">21</span><span class="tag">الأكثر تداولاً</span></div>
-        <p class="price">5,713.77 ج.م</p><p class="unit">للجرام · نقاء 87.5%</p>
+        <p class="price">5,732.08 ج.م</p><p class="unit">للجرام · نقاء 87.5%</p>
         <div class="bid-ask">
           <div class="bid-ask-row sell"><span>البيع للتاجر</span><strong class="v-sell">—</strong></div>
           <div class="bid-ask-row buy"><span>الشراء من التاجر</span><strong class="v-buy">—</strong></div>
@@ -421,7 +421,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </article>
       <article class="card karat" data-k="18">
         <div class="k-top"><span class="k-label">عيار</span><span class="k-num">18</span></div>
-        <p class="price">4,897.52 ج.م</p><p class="unit">للجرام · نقاء 75.0%</p>
+        <p class="price">4,913.22 ج.م</p><p class="unit">للجرام · نقاء 75.0%</p>
         <div class="bid-ask">
           <div class="bid-ask-row sell"><span>البيع للتاجر</span><strong class="v-sell">—</strong></div>
           <div class="bid-ask-row buy"><span>الشراء من التاجر</span><strong class="v-buy">—</strong></div>
@@ -435,10 +435,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div>
       <p class="eyebrow">أونصة الذهب عيار 24</p>
       <div class="hero-price">
-        <span class="big" id="ozLocal">203,106.48</span>
+        <span class="big" id="ozLocal">203,757.44</span>
         <span class="cur" id="ozCur">ج.م</span>
       </div>
-      <p class="hero-sub"><span id="ozUsd">3,762.91</span> دولار أمريكي للأونصة</p>
+      <p class="hero-sub"><span id="ozUsd">3,774.97</span> دولار أمريكي للأونصة</p>
     </div>
     <div class="hero-side">
       <span class="change flat" id="ozChange">—</span>
@@ -1392,6 +1392,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       el('updatedAt').title = 'لم يرسل مزود البيانات وقتاً موثوقاً للسعر';
     }
 
+    // The server-rendered note carries the numbers from the last build (every 3 hours).
+    // Once live data is on screen, replace it so the page never shows two different price sets.
+    const ssrNote = document.querySelector('.ay-ssr-note');
+    if (ssrNote && state.goldUpdatedAt && Number.isFinite(state.goldUpdatedAt)) {
+      const ssrLink = ssrNote.querySelector('a');
+      ssrNote.textContent = 'الأسعار المعروضة في هذه الصفحة محدّثة مباشرة (آخر تحديث ' + timeFormat.format(new Date(state.goldUpdatedAt)) + ').';
+      if (ssrLink) ssrNote.append(' ', ssrLink);
+    }
+
     checkAlerts();
   }
 
@@ -1978,7 +1987,12 @@ if ('serviceWorker' in navigator) {
   var all = [].slice.call(document.querySelectorAll('[data-ad-key]'));
   var done = {}, units = [], busy = false;
   function shown(el){ var cs = getComputedStyle(el); return cs.display !== 'none' && cs.visibility !== 'hidden'; }
-  function collapse(){ [].slice.call(document.querySelectorAll('.ad-slot')).forEach(function(s){ var any = [].slice.call(s.querySelectorAll('[data-ad-key]')).some(shown); s.style.display = any ? '' : 'none'; }); }
+  var graceOver = false;
+  function filled(u){ if (u.querySelector('iframe,img,ins,video,canvas,a,svg')) return true; var c = u.cloneNode(true); [].slice.call(c.querySelectorAll('script,style,noscript')).forEach(function(x){ x.remove(); }); return (c.textContent || '').trim().length > 0; }
+  function collapse(){ [].slice.call(document.querySelectorAll('.ad-slot')).forEach(function(s){ var us = [].slice.call(s.querySelectorAll('[data-ad-key]')).filter(shown); var ok = us.length > 0 && (!graceOver || us.some(filled)); s.style.display = ok ? '' : 'none'; }); }
+  setTimeout(function(){ graceOver = true; collapse(); }, 3500);
+  setInterval(collapse, 2000);
+  if (window.MutationObserver) { var mo = new MutationObserver(function(){ clearTimeout(mo._t); mo._t = setTimeout(collapse, 250); }); mo.observe(document.body, { childList: true, subtree: true }); }
   function queue(){
     collapse();
     var vw = window.innerWidth;
