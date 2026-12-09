@@ -61,9 +61,12 @@ function karatCards(f, c) {
       </article>`).join('');
 }
 
+const FX_NOTE = '<p class="note" style="margin:0 0 10px;padding-right:10px;border-right:3px solid #e9b949;font-size:13px;line-height:1.9"><b>تنبيه حول سعر الصرف:</b> الأسعار هنا محسوبة بسعر الصرف المرجعي لمصدر بيانات عيار، وليست بسعر السوق الموازية. قد يكون سعر السوق الموازية أعلى، فيختلف سعر الذهب الفعلي عن هذه الأرقام.</p>';
+const FX_NOTE_SLUGS = new Set(['algeria']);
+
 function ssrBlock(slug, c, f, withLinks) {
   const note = `<p class="ay-ssr-note" style="margin:0 0 12px;font-size:13px;color:var(--muted)">أسعار ${c.name} بتاريخ ${arDate(today)} (آخر تحديث ${cairoTime(now)} بتوقيت القاهرة): جرام الذهب عيار 21 = ${fmt(f.g24 * 21 / 24, c.dec)} ${c.sym}، وعيار 24 = ${fmt(f.g24, c.dec)} ${c.sym}، وعيار 18 = ${fmt(f.g24 * 18 / 24, c.dec)} ${c.sym}. تتحدث الأرقام تلقائيًا فور تحميل الصفحة.${withLinks ? ` <a href="/gold-price/${slug}/archive/">أسعار الذهب في ${c.name} يومًا بيوم</a>` : ''}</p>`;
-  return `<!--ay-ssr:karats-->${note}<div class="grid" id="karatGrid">${karatCards(f, c)}
+  return `<!--ay-ssr:karats-->${FX_NOTE_SLUGS.has(slug) ? FX_NOTE : ''}${note}<div class="grid" id="karatGrid">${karatCards(f, c)}
     </div><!--/ay-ssr:karats-->`;
 }
 
@@ -88,6 +91,25 @@ for (const [slug, c] of Object.entries(COUNTRIES)) {
   html = html.replace(/(id="ozCur">)[^<]*/, (_, a) => a + c.sym);
   html = html.replace(/(id="ozUsd">)[^<]*/, (_, a) => a + fmt(xau, 2));
   writeIfChanged(file, html);
+}
+
+// 1a) Homepage: the default market (Egypt) in the HTML, so crawlers and the first paint see numbers
+{
+  const homeFile = path.join(root, 'index.html');
+  const c = COUNTRIES.egypt, f = figures(c.cur);
+  if (f && fs.existsSync(homeFile)) {
+    let html = fs.readFileSync(homeFile, 'utf8');
+    const re = /<!--ay-ssr:home-->[\s\S]*?<!--\/ay-ssr:home-->/;
+    if (re.test(html)) {
+      const note = `<p class="ay-ssr-note" style="margin:0 0 12px;font-size:13px;color:var(--muted)">أسعار مصر بتاريخ ${arDate(today)} (آخر تحديث ${cairoTime(now)} بتوقيت القاهرة): جرام الذهب عيار 21 = ${fmt(f.g24 * 21 / 24, c.dec)} ${c.sym}، وعيار 24 = ${fmt(f.g24, c.dec)} ${c.sym}، وعيار 18 = ${fmt(f.g24 * 18 / 24, c.dec)} ${c.sym}. <a href="/gold-price/egypt/">أسعار الذهب في مصر</a></p>`;
+      const block = `<!--ay-ssr:home-->\n    ${note}\n    <div class="grid" id="karatGrid">${karatCards(f, c)}\n    </div>\n    <!--/ay-ssr:home-->`;
+      html = html.replace(re, () => block);
+      html = html.replace(/(id="ozLocal">)[^<]*/, (_, a) => a + fmt(f.oz, c.dec));
+      html = html.replace(/(id="ozCur">)[^<]*/, (_, a) => a + c.sym);
+      html = html.replace(/(id="ozUsd">)[^<]*/, (_, a) => a + fmt(xau, 2));
+      writeIfChanged(homeFile, html);
+    }
+  }
 }
 
 // 1b) Recorded gold series (Worker D1) and outside headlines. All best-effort: a failure never blocks the price update.
