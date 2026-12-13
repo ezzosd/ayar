@@ -1,0 +1,41 @@
+# عيار | ayargo
+
+> موقع عربي لأسعار الذهب والفضة والبلاتين والسبائك في 12 دولة عربية، بالعملة المحلية، مع أخبار وتنبيهات أسعار وحاسبات للذهب والزكاة.
+
+عيار يعرض سعر جرام الذهب بعيارات 24 و22 و21 و18، والجنيه الذهب في مصر، وسعر الأونصة عالميًا، لكل دولة بسعر الصرف المحلي. الأسعار تُحدَّث كل ثلاث ساعات، والصفحات مبنية HTML ثابتًا فالسعر ظاهر دون تنفيذ جافاسكريبت. الموقع لا يبيع ذهبًا ولا يقدم توصيات استثمارية.
+
+## أسعار الذهب حسب الدولة
+- [كل الدول](https://ayargo.com/gold-price/)
+- [سعر الذهب في مصر](https://ayargo.com/gold-price/egypt/)
+- [سعر الذهب في السعودية](https://ayargo.com/gold-price/saudi-arabia/)
+- [سعر الذهب في الإمارات](https://ayargo.com/gold-price/uae/)
+- [سعر الذهب في الكويت](https://ayargo.com/gold-price/kuwait/)
+- [سعر الذهب في قطر](https://ayargo.com/gold-price/qatar/)
+- [سعر الذهب في البحرين](https://ayargo.com/gold-price/bahrain/)
+- [سعر الذهب في عُمان](https://ayargo.com/gold-price/oman/)
+- [سعر الذهب في الأردن](https://ayargo.com/gold-price/jordan/)
+- [سعر الذهب في العراق](https://ayargo.com/gold-price/iraq/)
+- [سعر الذهب في المغرب](https://ayargo.com/gold-price/morocco/)
+- [سعر الذهب في الجزائر](https://ayargo.com/gold-price/algeria/)
+- [سعر الذهب في السودان](https://ayargo.com/gold-price/sudan/)
+
+## الأدلة
+- [كل الأدلة](https://ayargo.com/guides/)
+- [إزاي عيار بيحسب سعر الذهب؟](https://ayargo.com/guides/methodology/)
+- [الفرق بين العيارات](https://ayargo.com/guides/karats/)
+- [المصنعية](https://ayargo.com/guides/workmanship/)
+
+## الأخبار
+- [أخبار وأسعار الذهب والعملات](https://ayargo.com/news/)
+
+## English / Français
+- [English](https://ayargo.com/en/)
+- [Français](https://ayargo.com/fr/)
+
+## عن الموقع
+- [من نحن](https://ayargo.com/about.html)
+- [تواصل معنا](https://ayargo.com/contact.html)
+
+## Optional
+- [خريطة الموقع](https://ayargo.com/sitemap.xml)
+- [خلاصة الأسعار (RSS)](https://ayargo.com/feed.xml)

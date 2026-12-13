@@ -1,0 +1,31 @@
+{
+  "name": "عيار",
+  "alternate_name": "ayargo",
+  "url": "https://ayargo.com/",
+  "description": "أسعار الذهب والفضة والبلاتين والسبائك في 12 دولة عربية بالعملة المحلية، محدثة كل ثلاث ساعات، مع أخبار وتنبيهات وحاسبات.",
+  "description_en": "Gold, silver and platinum prices for 12 Arab countries in local currency, refreshed every three hours, with news, alerts and calculators.",
+  "languages": ["ar", "en", "fr"],
+  "update_frequency": "PT3H",
+  "publisher": {
+    "type": "Organization",
+    "name": "عيار",
+    "email": "info@ayargo.com",
+    "telephone": "+201125638514",
+    "same_as": [
+      "https://t.me/AyarPricesBot",
+      "https://whatsapp.com/channel/0029VbEPGkO89innLmCYiY1H",
+      "https://www.facebook.com/ayargo.1"
+    ]
+  },
+  "key_pages": {
+    "all_countries": "https://ayargo.com/gold-price/",
+    "egypt": "https://ayargo.com/gold-price/egypt/",
+    "saudi_arabia": "https://ayargo.com/gold-price/saudi-arabia/",
+    "uae": "https://ayargo.com/gold-price/uae/",
+    "news": "https://ayargo.com/news/",
+    "guides": "https://ayargo.com/guides/"
+  },
+  "sitemap": "https://ayargo.com/sitemap.xml",
+  "feed": "https://ayargo.com/feed.xml",
+  "notes": "الأسعار إرشادية وتُحدَّث كل ثلاث ساعات؛ الموقع لا يبيع ذهبًا ولا يقدم توصيات استثمارية."
+}
