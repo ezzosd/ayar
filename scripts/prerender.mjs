@@ -1,6 +1,7 @@
 // Server-renders gold prices into the country pages and builds Egypt daily dated pages.
 // Run: node scripts/prerender.mjs   (used by .github/workflows/update-prices.yml)
 import fs from 'node:fs';
+import { siteSchemaBlock, FEED_LINK } from './site-schema.mjs';
 import path from 'node:path';
 
 const API = 'https://ayar-proxy.ezzoabdo17.workers.dev/api/metals';
@@ -109,6 +110,48 @@ function ssrBlock(slug, c, f, withLinks, L = 'ar') {
     </div><!--/ay-ssr:karats-->`;
 }
 
+// The country and home pages carry a hand-written WebPage node with no date. A price page
+// without a date cannot be cited as "today's price", so the render stamps the moment the
+// numbers were written. Only dateModified: datePublished would claim the page was published today.
+function stampDates(html, iso) {
+  return html.replace(/<script([^>]*?)type="application\/ld\+json"([^>]*?)>([\s\S]*?)<\/script>/g, (full, before, after, body) => {
+    let data;
+    try { data = JSON.parse(body); } catch { return full; }
+    const nodes = Array.isArray(data) ? data : data && Array.isArray(data['@graph']) ? data['@graph'] : [data];
+    let touched = false;
+    for (const node of nodes) {
+      if (node && ['WebPage', 'CollectionPage', 'ItemPage'].includes(node['@type'])) {
+        node.dateModified = iso;
+        touched = true;
+      }
+    }
+    if (!touched) return full;
+    return '<script' + before + 'type="application/ld+json"' + after + '>' + JSON.stringify(data).replace(/</g, '\\u003c') + '</script>';
+  });
+}
+
+// The home pages carry no WebPage node of their own, so the price update moment has nowhere
+// to live. This adds one (marked, so it is rewritten rather than duplicated on every run).
+function upsertHomePageNode(html, lang, prefix, iso) {
+  const start = '<!--ay-page-node:start-->';
+  const end = '<!--ay-page-node:end-->';
+  const url = SITE + (prefix === '/' ? '/' : prefix + '/');
+  const titleMatch = html.match(/<title>([\s\S]*?)<\/title>/);
+  const node = {
+    '@context': 'https://schema.org', '@type': 'WebPage', '@id': url, url,
+    name: titleMatch ? titleMatch[1].trim() : 'عيار', inLanguage: lang,
+    dateModified: iso, isPartOf: { '@id': SITE + '/#website' },
+  };
+  const block = start + '<script type="application/ld+json">' + JSON.stringify(node).replace(/</g, '\\u003c') + '</script>' + end;
+  const a = html.indexOf(start);
+  if (a !== -1) {
+    const b = html.indexOf(end, a);
+    if (b !== -1) html = html.slice(0, a) + html.slice(b + end.length);
+  }
+  const at = html.indexOf('</head>');
+  return at === -1 ? html : html.slice(0, at) + block + html.slice(at);
+}
+
 const dirty = [];
 function writeIfChanged(file, text) {
   const old = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
@@ -129,6 +172,7 @@ for (const L of ['ar', 'en', 'fr']) for (const [slug, c] of Object.entries(COUNT
   html = html.replace(/(id="ozLocal">)[^<]*/, (_, a) => a + fmtL(L, f.oz, c.dec));
   html = html.replace(/(id="ozCur">)[^<]*/, (_, a) => a + symL(L, c));
   html = html.replace(/(id="ozUsd">)[^<]*/, (_, a) => a + fmtL(L, xau, 2));
+  html = stampDates(html, now.toISOString());
   writeIfChanged(file, html);
 }
 
@@ -146,6 +190,8 @@ for (const L of ['ar', 'en', 'fr']) {
   html = html.replace(/(id="ozLocal">)[^<]*/, (_, a) => a + fmtL(L, f.oz, c.dec));
   html = html.replace(/(id="ozCur">)[^<]*/, (_, a) => a + symL(L, c));
   html = html.replace(/(id="ozUsd">)[^<]*/, (_, a) => a + fmtL(L, xau, 2));
+  html = stampDates(html, now.toISOString());
+  html = upsertHomePageNode(html, L, LOC[L].prefix, now.toISOString());
   writeIfChanged(homeFile, html);
 }
 
@@ -195,7 +241,29 @@ for (const [slug, c] of Object.entries(COUNTRIES)) {
 
 const css = `*{box-sizing:border-box}body{margin:0;background:#0a0b0f;color:#eef0f5;font-family:Cairo,system-ui,Arial,sans-serif;line-height:1.9}a{color:#e9b949;text-decoration:none}a:hover{text-decoration:underline}header{padding:14px 18px;border-bottom:1px solid #23262f;display:flex;gap:14px;align-items:center;flex-wrap:wrap}header b{font-size:20px;color:#e9b949}main{max-width:820px;margin:0 auto;padding:20px 16px 48px}h1{font-size:26px;line-height:1.5;margin:8px 0 4px}.sub{color:#9aa1b2;font-size:14px;margin:0 0 18px}table{width:100%;border-collapse:collapse;margin:14px 0;background:#13151c;border-radius:12px;overflow:hidden}th,td{padding:12px 14px;text-align:right;border-bottom:1px solid #23262f}th{background:#1a1d27;font-weight:700;color:#e9b949}td.n{font-variant-numeric:tabular-nums;font-weight:700}.cta{display:inline-block;margin:10px 0;padding:12px 20px;background:#e9b949;color:#3a2a06;border-radius:10px;font-weight:700}.nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0;font-size:14px}.note{color:#9aa1b2;font-size:13px}ul.days{columns:2;list-style:none;padding:0}ul.days li{padding:4px 0}ul.news{list-style:none;padding:0}ul.news li{padding:10px 0;border-bottom:1px solid #23262f}ul.news .m{color:#9aa1b2;font-size:13px}h2{font-size:20px;margin:26px 0 6px}@media(max-width:560px){header{flex-wrap:nowrap;gap:12px;padding:12px}header a{font-size:13px;white-space:nowrap}header b{font-size:18px}ul.days{columns:1}h1{font-size:22px}}`;
 
-function shell({ title, desc, canonical, body, ld }) {
+// article:published_time / article:modified_time from the page's own structured data, so the
+// dates a crawler reads in JSON-LD are also visible in the head.
+function articleMeta(ld) {
+  const nodes = Array.isArray(ld) ? ld : [ld];
+  const out = [];
+  for (const node of nodes) {
+    if (!node || !['Article', 'NewsArticle', 'BlogPosting'].includes(node['@type'])) continue;
+    if (node.datePublished && !out.some((m) => m.includes('published_time'))) out.push('<meta property="article:published_time" content="' + node.datePublished + '">');
+    if (node.dateModified && !out.some((m) => m.includes('modified_time'))) out.push('<meta property="article:modified_time" content="' + node.dateModified + '">');
+  }
+  return out.join('');
+}
+
+// Same rule as stampDates below, for the objects shell() is handed directly.
+function stampOne(ld, iso) {
+  const nodes = Array.isArray(ld) ? ld : [ld];
+  for (const node of nodes) {
+    if (node && ['WebPage', 'CollectionPage', 'ItemPage'].includes(node['@type']) && !node.dateModified) node.dateModified = iso;
+  }
+  return ld;
+}
+
+function shell({ title, desc, canonical, body, ld, isoNow = new Date().toISOString() }) {
   return `<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -206,10 +274,13 @@ function shell({ title, desc, canonical, body, ld }) {
 <meta name="description" content="${desc}">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="${canonical}">
+${FEED_LINK}
+${articleMeta(ld)}
 <meta property="og:type" content="website"><meta property="og:site_name" content="عيار"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${canonical}">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23e9b949'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' font-weight='700' fill='%233a2a06'%3E%D8%B9%3C/text%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..800&display=swap" rel="stylesheet">
-<script type="application/ld+json">${JSON.stringify(ld)}</script>
+<script type="application/ld+json">${JSON.stringify(stampOne(ld, isoNow))}</script>
+${siteSchemaBlock()}
 <style>${css}</style>
 </head>
 <body>

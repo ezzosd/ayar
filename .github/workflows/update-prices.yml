@@ -24,6 +24,8 @@ jobs:
           node-version: 22
       - name: Render prices and daily pages
         run: node scripts/prerender.mjs
+      - name: Write the site Organization/WebSite schema into every page
+        run: node scripts/inject-site-schema.mjs
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
@@ -37,6 +39,7 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             node scripts/prerender.mjs
+            node scripts/inject-site-schema.mjs
             sleep $((attempt * 3))
           done
           echo "Push failed after retries."

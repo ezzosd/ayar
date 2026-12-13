@@ -1,0 +1,11 @@
+# ai.txt - ayargo.com (عيار)
+# AI crawlers and answer engines may fetch and index every public page on this site.
+# Contact: info@ayargo.com
+
+User-Agent: *
+Allow: /
+
+Sitemap: https://ayargo.com/sitemap.xml
+Feed: https://ayargo.com/feed.xml
+Summary: https://ayargo.com/ai/summary.json
+LLMS: https://ayargo.com/llms.txt
