@@ -25,7 +25,9 @@
       clearTimeout(expiry);
     }
     window.addEventListener('message', onFill);
-    const expiry = setTimeout(() => { window.removeEventListener('message', onFill); frame.remove(); }, 5000);
+    // Slow creatives: the frame stays mounted and the network gets 15 s to fill the slot,
+    // instead of tearing the banner down after 5 s.
+    const expiry = setTimeout(() => { window.removeEventListener('message', onFill); }, 15000);
     frame.srcdoc = `<!doctype html><meta charset="utf-8"><style>body{margin:0;overflow:hidden}</style><script>window.atOptions=${JSON.stringify({key:size.key,format:'iframe',height:size.height,width:size.width,params:{}})}<\/script><body><script>const report=()=>{if(document.querySelector('iframe,img,a'))parent.postMessage('ayar-banner-ready','*')};new MutationObserver(report).observe(document.body,{childList:true,subtree:true});<\/script><script src="https://bauval.org/22/${size.key}"><\/script>`;
     slot.append(frame);
   }
