@@ -1,0 +1,9 @@
+.ay-site-nav,.ay-site-footer nav{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;margin:0 auto;width:min(1120px,92%);padding:8px 0}
+.ay-site-nav a,.ay-site-footer a{color:var(--gold-soft,#e9b949);text-decoration:none;font-size:13px;line-height:1.7}
+.ay-site-nav a:hover,.ay-site-footer a:hover{text-decoration:underline}
+.ay-site-footer{border-top:1px solid var(--line,#282d38);padding:16px 0;margin-top:28px}
+.ay-static-banner{display:block;width:max-content;max-width:100%;margin:16px auto;color:var(--muted,#aab0bd);font-size:12px;text-align:center}
+.ay-static-banner[hidden]{display:none}.ay-static-banner iframe{display:block;border:0;max-width:100%}
+.ay-ssr-note time{white-space:nowrap}.ay-price-check{display:inline-block}
+#calculators{scroll-margin-top:110px}
+@media(max-width:760px){.ay-site-nav{gap:4px 13px;padding:5px 0}.ay-site-nav a{font-size:12px}}

@@ -32,7 +32,9 @@ if (!res.ok) throw new Error('metals API ' + res.status);
 const data = await res.json();
 const xau = data?.metals?.XAU?.price, xag = data?.metals?.XAG?.price;
 if (!(xau > 1000 && xag > 1)) throw new Error('implausible metal prices, abort');
-const updatedAt = data.metals.XAU.updatedAt || new Date().toISOString();
+const updatedAt = data.metals.XAU.updatedAt;
+if (!updatedAt || !Number.isFinite(Date.parse(updatedAt))) throw new Error('gold source did not supply a valid timestamp');
+const checkedAt = new Date();
 
 const fmt = (v, d) => new Intl.NumberFormat('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
 // Cairo calendar date (Africa/Cairo)
@@ -60,15 +62,15 @@ const dateL = (L, iso) => new Intl.DateTimeFormat(LOCALE[L], { timeZone: 'UTC', 
 const LOC = {
   ar: { prefix: '', label: 'عيار', pop: 'الأكثر تداولاً', unit: p => `للجرام · نقاء ${p}`, sell: 'البيع للتاجر', buy: 'الشراء من التاجر',
     fx: '<b>تنبيه حول سعر الصرف:</b> الأسعار هنا محسوبة بسعر الصرف المرجعي لمصدر بيانات عيار، وليست بسعر السوق الموازية. قد يكون سعر السوق الموازية أعلى، فيختلف سعر الذهب الفعلي عن هذه الأرقام.',
-    note: (n, d, t, g21, g24, g18, extra) => `أسعار ${n} بتاريخ ${d} (آخر تحديث ${t} بتوقيت القاهرة): جرام الذهب عيار 21 = ${g21}، وعيار 24 = ${g24}، وعيار 18 = ${g18}.${extra.auto ? ' تتحدث الأرقام تلقائيًا فور تحميل الصفحة.' : ''}${extra.link ? ` <a href="${extra.link}">${extra.linkText(n)}</a>` : ''}`,
+    note: (n, d, t, g21, g24, g18, extra) => `أسعار ${n} بتاريخ ${d} (وقت السعر من المصدر ${t} بتوقيت القاهرة): جرام الذهب عيار 21 = ${g21}، وعيار 24 = ${g24}، وعيار 18 = ${g18}.${extra.auto ? ' تتحدث الأرقام تلقائيًا فور تحميل الصفحة.' : ''}${extra.link ? ` <a href="${extra.link}">${extra.linkText(n)}</a>` : ''}`,
     arch: n => `أسعار الذهب في ${n} يومًا بيوم`, home: 'أسعار الذهب في مصر' },
   en: { prefix: '/en', label: 'Karat', pop: 'Most popular', unit: p => `per gram · ${p} purity`, sell: 'Sell to dealer', buy: 'Buy from dealer',
     fx: '<b>Note on the exchange rate:</b> Prices here are calculated at the reference exchange rate used by Ayar’s data source, not the parallel-market rate. The parallel-market rate may be higher, so the actual gold price can differ from these figures.',
-    note: (n, d, t, g21, g24, g18, extra) => `${n} prices on ${d} (last updated ${t} Cairo time): 21K gold per gram = ${g21}, 24K = ${g24}, 18K = ${g18}.${extra.auto ? ' Figures update automatically once the page loads.' : ''}${extra.link ? ` <a href="${extra.link}">${extra.linkText(n)}</a>` : ''}`,
+    note: (n, d, t, g21, g24, g18, extra) => `${n} prices on ${d} (source price time ${t} Cairo time): 21K gold per gram = ${g21}, 24K = ${g24}, 18K = ${g18}.${extra.auto ? ' Figures update automatically once the page loads.' : ''}${extra.link ? ` <a href="${extra.link}">${extra.linkText(n)}</a>` : ''}`,
     arch: n => `${n} gold prices day by day`, home: 'Gold prices in Egypt' },
   fr: { prefix: '/fr', label: 'Carat', pop: 'Le plus courant', unit: p => `par gramme · pureté ${p}`, sell: 'Vente au négociant', buy: 'Achat chez le négociant',
     fx: '<b>Remarque sur le taux de change :</b> les prix sont calculés au taux de change de référence de la source de données d’Ayar, et non au taux du marché parallèle. Ce dernier peut être plus élevé ; le prix réel de l’or peut donc différer de ces chiffres.',
-    note: (n, d, t, g21, g24, g18, extra) => `Prix de l’or – ${n}, le ${d} (dernière mise à jour ${t}, heure du Caire) : gramme d’or 21 carats = ${g21}, 24 carats = ${g24}, 18 carats = ${g18}.${extra.auto ? ' Les chiffres se mettent à jour automatiquement au chargement de la page.' : ''}${extra.link ? ` <a href="${extra.link}">${extra.linkText(n)}</a>` : ''}`,
+    note: (n, d, t, g21, g24, g18, extra) => `Prix de l’or – ${n}, le ${d} (heure du cours à la source ${t}, heure du Caire) : gramme d’or 21 carats = ${g21}, 24 carats = ${g24}, 18 carats = ${g18}.${extra.auto ? ' Les chiffres se mettent à jour automatiquement au chargement de la page.' : ''}${extra.link ? ` <a href="${extra.link}">${extra.linkText(n)}</a>` : ''}`,
     arch: n => `Prix de l’or – ${n}, jour après jour`, home: 'Prix de l’or en Égypte' },
 };
 const nameL = (L, slug, c) => L === 'ar' ? c.name : NAMES[L][slug];
@@ -93,8 +95,11 @@ const fxNote = L => `<p class="note" style="margin:0 0 10px;padding-inline-start
 function noteHtml(L, slug, c, f, extra) {
   const T = LOC[L], sy = symL(L, c), n = nameL(L, slug, c);
   const m = v => `${fmtL(L, v, c.dec)} ${sy}`;
-  const inner = T.note(n, dateL(L, today), cairoTime(now), m(f.g24 * 21 / 24), m(f.g24), m(f.g24 * 18 / 24), extra);
-  return `<p class="ay-ssr-note" style="margin:0 0 12px;font-size:13px;color:var(--muted)">${inner}</p>`;
+  const source = `<time datetime="${now.toISOString()}">${cairoTime(now)}</time>`;
+  const check = `<time datetime="${checkedAt.toISOString()}">${dateL(L, cairoDate(checkedAt))}, ${cairoTime(checkedAt)}</time>`;
+  const label = {ar:'جُلب السعر في', en:'Price fetched on', fr:'Cours récupéré le'}[L];
+  const inner = T.note(n, dateL(L, today), source, m(f.g24 * 21 / 24), m(f.g24), m(f.g24 * 18 / 24), {...extra, auto:false}) + ` <span class="ay-price-check">${label} ${check}.</span>`;
+  return `<p class="ay-ssr-note" data-currency="${c.cur}" data-gold-usd="${xau}" data-fx="${f.rate}" data-source-at="${now.getTime()}" data-checked-at="${checkedAt.getTime()}" style="margin:0 0 12px;font-size:13px;color:var(--muted)">${inner}</p>`;
 }
 
 function ssrBlock(slug, c, f, withLinks, L = 'ar') {
