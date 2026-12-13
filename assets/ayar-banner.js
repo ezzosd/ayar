@@ -1,6 +1,10 @@
 (() => {
   const slot = document.querySelector('[data-banner]');
   if (!slot) return;
+  // Owner decision, Dec 13 2026: Adsterra is switched off. No request goes to the ad
+  // network and the banner stays hidden, so the page keeps its shape with no empty box.
+  const ADS_ENABLED = false;
+  if (!ADS_ENABLED) { slot.hidden = true; return; }
   const sizes = [
     {width:728, height:90, key:'5f6de28c499e5d8f2b1632d626c11f84'},
     {width:320, height:50, key:'874a4f158a068d04a84c96df821ea7ab'},
