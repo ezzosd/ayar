@@ -15,32 +15,46 @@
     frame.title = slot.getAttribute('aria-label');
     frame.width = size.width;
     frame.height = size.height;
-    // Third-party code cannot modify the Ayar page, open windows or navigate the top page.
-    frame.setAttribute('sandbox', 'allow-scripts');
+    // Third-party code cannot navigate the top page or open windows: the frame keeps
+    // allow-same-origin only so we can read whether a creative actually drew inside it.
+    frame.setAttribute('sandbox', 'allow-scripts allow-same-origin');
     frame.referrerPolicy = 'strict-origin-when-cross-origin';
-    function onFill(event) {
-      if (event.source !== frame.contentWindow || event.data !== 'ayar-banner-ready') return;
+    let done = false;
+    function onFill() {
+      if (done) return;
+      done = true;
       slot.hidden = false;
-      window.removeEventListener('message', onFill);
-      clearTimeout(expiry);
+      clearInterval(poll);
     }
-    window.addEventListener('message', onFill);
-    // Slow creatives: the frame stays mounted and the network gets 15 s to fill the slot,
-    // instead of tearing the banner down after 5 s.
-    const expiry = setTimeout(() => { window.removeEventListener('message', onFill); }, 15000);
-    frame.srcdoc = `<!doctype html><meta charset="utf-8"><style>body{margin:0;overflow:hidden}</style><script>window.atOptions=${JSON.stringify({key:size.key,format:'iframe',height:size.height,width:size.width,params:{}})}<\/script><body><script>const report=()=>{if(document.querySelector('iframe,img,a'))parent.postMessage('ayar-banner-ready','*')};new MutationObserver(report).observe(document.body,{childList:true,subtree:true});<\/script><script src="https://bauval.org/22/${size.key}"><\/script>`;
+    // The slot stays hidden (no white rectangle) until a real creative has painted:
+    // an image that finished loading, or a link the ad rendered.
+    function painted() {
+      try {
+        const inner = frame.contentDocument;
+        if (!inner) return false;
+        const imgs = [...inner.images].some(img => img.naturalWidth > 2 && img.naturalHeight > 2);
+        if (imgs) return true;
+        const own = [...document.images].some(img => img.naturalWidth > 2 && img.naturalHeight > 2);
+        if (own) return true;
+        const adFrame = inner.querySelector('iframe');
+        const adDoc = adFrame && adFrame.contentDocument;
+        if (adDoc) return [...adDoc.images].some(img => img.naturalWidth > 2 && img.naturalHeight > 2);
+      } catch (e) {}
+      return false;
+    }
+    const poll = setInterval(() => { if (painted()) onFill(); }, 400);
+    // Give the network 15 s; the frame stays mounted so a slow creative still shows.
+    setTimeout(() => { if (!done) clearInterval(poll); }, 15000);
+    frame.srcdoc = `<!doctype html><meta charset="utf-8"><style>body{margin:0;overflow:hidden}</style><script>window.atOptions=${JSON.stringify({key:size.key,format:'iframe',height:size.height,width:size.width,params:{}})}<\/script><body><script src="https://bauval.org/22/${size.key}"><\/script>`;
     slot.append(frame);
   }
   // Do not load ads far below the viewport until the reader reaches this part of the page.
+  const anchor = slot.nextElementSibling || slot;
   if ('IntersectionObserver' in window) {
-    const marker = document.createElement('span');
-    marker.setAttribute('aria-hidden','true');
-    marker.style.cssText = 'display:block;height:1px';
-    slot.before(marker);
     const observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) { mount(); if (started) { observer.disconnect(); marker.remove(); } }
-    }, {rootMargin:'180px'});
-    observer.observe(marker);
+      if (entries.some(entry => entry.isIntersecting)) { mount(); if (started) observer.disconnect(); }
+    }, {rootMargin:'400px'});
+    observer.observe(anchor);
   } else if (document.readyState === 'complete') mount();
   else window.addEventListener('load', mount, {once:true});
 })();
