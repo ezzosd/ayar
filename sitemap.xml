@@ -2,7 +2,23 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://ayargo.com/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/en/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/fr/</loc>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/"/>
@@ -10,540 +26,502 @@
   </url>
   <url>
     <loc>https://ayargo.com/gold-price/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/"/>
-  </url>
-  <url>
-    <loc>https://ayargo.com/gold-price/egypt/</loc>
-    <lastmod>2026-11-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/egypt/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/egypt/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/egypt/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/egypt/"/>
-  </url>
-  <url>
-    <loc>https://ayargo.com/gold-price/saudi-arabia/</loc>
-    <lastmod>2026-11-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/saudi-arabia/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/saudi-arabia/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/saudi-arabia/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/saudi-arabia/"/>
-  </url>
-  <url>
-    <loc>https://ayargo.com/gold-price/uae/</loc>
-    <lastmod>2026-11-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/uae/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/uae/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/uae/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/uae/"/>
-  </url>
-  <url>
-    <loc>https://ayargo.com/gold-price/bahrain/</loc>
-    <lastmod>2026-11-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/bahrain/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/bahrain/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/bahrain/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/bahrain/"/>
-  </url>
-  <url>
-    <loc>https://ayargo.com/gold-price/iraq/</loc>
-    <lastmod>2026-11-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/iraq/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/iraq/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/iraq/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/iraq/"/>
-  </url>
-  <url>
-    <loc>https://ayargo.com/gold-price/kuwait/</loc>
-    <lastmod>2026-11-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/kuwait/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/kuwait/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/kuwait/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/kuwait/"/>
-  </url>
-  <url>
-    <loc>https://ayargo.com/gold-price/qatar/</loc>
-    <lastmod>2026-11-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/qatar/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/qatar/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/qatar/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/qatar/"/>
-  </url>
-  <url>
-    <loc>https://ayargo.com/gold-price/oman/</loc>
-    <lastmod>2026-11-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/oman/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/oman/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/oman/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/oman/"/>
-  </url>
-  <url>
-    <loc>https://ayargo.com/gold-price/jordan/</loc>
-    <lastmod>2026-11-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/jordan/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/jordan/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/jordan/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/jordan/"/>
-  </url>
-  <url>
-    <loc>https://ayargo.com/gold-price/algeria/</loc>
-    <lastmod>2026-11-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/algeria/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/algeria/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/algeria/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/algeria/"/>
-  </url>
-  <url>
-    <loc>https://ayargo.com/gold-price/morocco/</loc>
-    <lastmod>2026-11-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/morocco/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/morocco/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/morocco/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/morocco/"/>
-  </url>
-  <url>
-    <loc>https://ayargo.com/en/</loc>
-    <lastmod>2026-11-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/"/>
   </url>
   <url>
     <loc>https://ayargo.com/en/gold-price/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/"/>
-  </url>
-  <url>
-    <loc>https://ayargo.com/en/gold-price/egypt/</loc>
-    <lastmod>2026-11-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/egypt/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/egypt/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/egypt/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/egypt/"/>
-  </url>
-  <url>
-    <loc>https://ayargo.com/en/gold-price/saudi-arabia/</loc>
-    <lastmod>2026-11-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/saudi-arabia/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/saudi-arabia/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/saudi-arabia/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/saudi-arabia/"/>
-  </url>
-  <url>
-    <loc>https://ayargo.com/en/gold-price/uae/</loc>
-    <lastmod>2026-11-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/uae/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/uae/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/uae/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/uae/"/>
-  </url>
-  <url>
-    <loc>https://ayargo.com/en/gold-price/bahrain/</loc>
-    <lastmod>2026-11-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/bahrain/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/bahrain/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/bahrain/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/bahrain/"/>
-  </url>
-  <url>
-    <loc>https://ayargo.com/en/gold-price/iraq/</loc>
-    <lastmod>2026-11-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/iraq/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/iraq/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/iraq/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/iraq/"/>
-  </url>
-  <url>
-    <loc>https://ayargo.com/en/gold-price/kuwait/</loc>
-    <lastmod>2026-11-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/kuwait/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/kuwait/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/kuwait/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/kuwait/"/>
-  </url>
-  <url>
-    <loc>https://ayargo.com/en/gold-price/qatar/</loc>
-    <lastmod>2026-11-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/qatar/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/qatar/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/qatar/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/qatar/"/>
-  </url>
-  <url>
-    <loc>https://ayargo.com/en/gold-price/oman/</loc>
-    <lastmod>2026-11-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/oman/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/oman/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/oman/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/oman/"/>
-  </url>
-  <url>
-    <loc>https://ayargo.com/en/gold-price/jordan/</loc>
-    <lastmod>2026-11-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/jordan/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/jordan/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/jordan/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/jordan/"/>
-  </url>
-  <url>
-    <loc>https://ayargo.com/en/gold-price/algeria/</loc>
-    <lastmod>2026-11-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/algeria/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/algeria/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/algeria/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/algeria/"/>
-  </url>
-  <url>
-    <loc>https://ayargo.com/en/gold-price/morocco/</loc>
-    <lastmod>2026-11-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/morocco/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/morocco/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/morocco/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/morocco/"/>
-  </url>
-  <url>
-    <loc>https://ayargo.com/fr/</loc>
-    <lastmod>2026-11-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/"/>
   </url>
   <url>
     <loc>https://ayargo.com/fr/gold-price/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/"/>
   </url>
   <url>
-    <loc>https://ayargo.com/fr/gold-price/egypt/</loc>
-    <lastmod>2026-11-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/egypt/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/egypt/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/egypt/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/egypt/"/>
-  </url>
-  <url>
-    <loc>https://ayargo.com/fr/gold-price/saudi-arabia/</loc>
-    <lastmod>2026-11-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/saudi-arabia/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/saudi-arabia/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/saudi-arabia/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/saudi-arabia/"/>
-  </url>
-  <url>
-    <loc>https://ayargo.com/fr/gold-price/uae/</loc>
-    <lastmod>2026-11-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/uae/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/uae/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/uae/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/uae/"/>
-  </url>
-  <url>
-    <loc>https://ayargo.com/fr/gold-price/bahrain/</loc>
-    <lastmod>2026-11-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/bahrain/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/bahrain/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/bahrain/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/bahrain/"/>
-  </url>
-  <url>
-    <loc>https://ayargo.com/fr/gold-price/iraq/</loc>
-    <lastmod>2026-11-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/iraq/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/iraq/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/iraq/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/iraq/"/>
-  </url>
-  <url>
-    <loc>https://ayargo.com/fr/gold-price/kuwait/</loc>
-    <lastmod>2026-11-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/kuwait/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/kuwait/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/kuwait/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/kuwait/"/>
-  </url>
-  <url>
-    <loc>https://ayargo.com/fr/gold-price/qatar/</loc>
-    <lastmod>2026-11-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/qatar/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/qatar/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/qatar/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/qatar/"/>
-  </url>
-  <url>
-    <loc>https://ayargo.com/fr/gold-price/oman/</loc>
-    <lastmod>2026-11-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/oman/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/oman/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/oman/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/oman/"/>
-  </url>
-  <url>
-    <loc>https://ayargo.com/fr/gold-price/jordan/</loc>
-    <lastmod>2026-11-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/jordan/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/jordan/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/jordan/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/jordan/"/>
-  </url>
-  <url>
-    <loc>https://ayargo.com/fr/gold-price/algeria/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <loc>https://ayargo.com/gold-price/algeria/</loc>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/algeria/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/algeria/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/algeria/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/algeria/"/>
   </url>
   <url>
-    <loc>https://ayargo.com/fr/gold-price/morocco/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <loc>https://ayargo.com/gold-price/bahrain/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/bahrain/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/bahrain/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/bahrain/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/bahrain/"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/gold-price/egypt/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/egypt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/egypt/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/egypt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/egypt/"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/gold-price/iraq/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/iraq/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/iraq/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/iraq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/iraq/"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/gold-price/jordan/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/jordan/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/jordan/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/jordan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/jordan/"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/gold-price/kuwait/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/kuwait/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/kuwait/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/kuwait/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/kuwait/"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/gold-price/morocco/</loc>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/morocco/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/morocco/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/morocco/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/morocco/"/>
   </url>
   <url>
-    <loc>https://ayargo.com/about.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <loc>https://ayargo.com/gold-price/oman/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/oman/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/oman/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/oman/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/oman/"/>
   </url>
   <url>
-    <loc>https://ayargo.com/privacy.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <loc>https://ayargo.com/gold-price/qatar/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/qatar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/qatar/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/qatar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/qatar/"/>
   </url>
   <url>
-    <loc>https://ayargo.com/en/privacy.html</loc>
-    <lastmod>2026-11-22</lastmod>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/privacy.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/privacy.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/privacy.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/privacy.html"/>
-  </url>
-  <url>
-    <loc>https://ayargo.com/fr/privacy.html</loc>
-    <lastmod>2026-11-22</lastmod>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/privacy.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/privacy.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/privacy.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/privacy.html"/>
-  </url>
-  <url>
-    <loc>https://ayargo.com/disclaimer.html</loc>
-    <lastmod>2026-11-22</lastmod>
-  </url>
-  <url>
-    <loc>https://ayargo.com/terms.html</loc>
-    <lastmod>2026-11-22</lastmod>
-  </url>
-  <url>
-    <loc>https://ayargo.com/contact.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <loc>https://ayargo.com/gold-price/saudi-arabia/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/saudi-arabia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/saudi-arabia/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/saudi-arabia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/saudi-arabia/"/>
   </url>
   <url>
     <loc>https://ayargo.com/gold-price/sudan/</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/sudan/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/sudan/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/sudan/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/sudan/"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/gold-price/uae/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/uae/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/uae/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/uae/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/uae/"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/en/gold-price/algeria/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/algeria/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/algeria/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/algeria/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/algeria/"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/en/gold-price/bahrain/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/bahrain/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/bahrain/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/bahrain/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/bahrain/"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/en/gold-price/egypt/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/egypt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/egypt/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/egypt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/egypt/"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/en/gold-price/iraq/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/iraq/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/iraq/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/iraq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/iraq/"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/en/gold-price/jordan/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/jordan/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/jordan/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/jordan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/jordan/"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/en/gold-price/kuwait/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/kuwait/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/kuwait/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/kuwait/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/kuwait/"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/en/gold-price/morocco/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/morocco/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/morocco/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/morocco/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/morocco/"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/en/gold-price/oman/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/oman/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/oman/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/oman/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/oman/"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/en/gold-price/qatar/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/qatar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/qatar/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/qatar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/qatar/"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/en/gold-price/saudi-arabia/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/saudi-arabia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/saudi-arabia/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/saudi-arabia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/saudi-arabia/"/>
   </url>
   <url>
     <loc>https://ayargo.com/en/gold-price/sudan/</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/sudan/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/sudan/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/sudan/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/sudan/"/>
   </url>
   <url>
+    <loc>https://ayargo.com/en/gold-price/uae/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/uae/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/uae/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/uae/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/uae/"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/fr/gold-price/algeria/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/algeria/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/algeria/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/algeria/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/algeria/"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/fr/gold-price/bahrain/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/bahrain/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/bahrain/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/bahrain/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/bahrain/"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/fr/gold-price/egypt/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/egypt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/egypt/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/egypt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/egypt/"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/fr/gold-price/iraq/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/iraq/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/iraq/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/iraq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/iraq/"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/fr/gold-price/jordan/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/jordan/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/jordan/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/jordan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/jordan/"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/fr/gold-price/kuwait/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/kuwait/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/kuwait/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/kuwait/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/kuwait/"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/fr/gold-price/morocco/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/morocco/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/morocco/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/morocco/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/morocco/"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/fr/gold-price/oman/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/oman/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/oman/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/oman/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/oman/"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/fr/gold-price/qatar/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/qatar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/qatar/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/qatar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/qatar/"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/fr/gold-price/saudi-arabia/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/saudi-arabia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/saudi-arabia/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/saudi-arabia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/saudi-arabia/"/>
+  </url>
+  <url>
     <loc>https://ayargo.com/fr/gold-price/sudan/</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/sudan/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/sudan/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/sudan/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/sudan/"/>
   </url>
-  <url><loc>https://ayargo.com/guides/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://ayargo.com/guides/methodology/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://ayargo.com/guides/workmanship/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://ayargo.com/guides/karats/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://ayargo.com/en/about.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://ayargo.com/en/contact.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://ayargo.com/en/disclaimer.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://ayargo.com/en/terms.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://ayargo.com/fr/about.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://ayargo.com/fr/contact.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://ayargo.com/fr/disclaimer.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://ayargo.com/fr/terms.html</loc><lastmod>2026-12-13</lastmod></url>
-<!--ay-daily-->
-  <url><loc>https://ayargo.com/news/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/egypt/archive/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/egypt/2026-11-30/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/egypt/2026-12-01/</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/egypt/2026-12-02/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/egypt/2026-12-03/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/egypt/2026-12-04/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/egypt/2026-12-05/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/egypt/2026-12-06/</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/egypt/2026-12-07/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/egypt/2026-12-08/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/egypt/2026-12-09/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/egypt/2026-12-10/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/egypt/2026-12-11/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/egypt/2026-12-12/</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/egypt/2026-12-13/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/egypt/2026-12-14/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/saudi-arabia/archive/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/saudi-arabia/2026-12-03/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/saudi-arabia/2026-12-04/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/saudi-arabia/2026-12-05/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/saudi-arabia/2026-12-06/</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/saudi-arabia/2026-12-07/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/saudi-arabia/2026-12-08/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/saudi-arabia/2026-12-09/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/saudi-arabia/2026-12-10/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/saudi-arabia/2026-12-11/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/saudi-arabia/2026-12-12/</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/saudi-arabia/2026-12-13/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/saudi-arabia/2026-12-14/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/uae/archive/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/uae/2026-12-03/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/uae/2026-12-04/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/uae/2026-12-05/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/uae/2026-12-06/</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/uae/2026-12-07/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/uae/2026-12-08/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/uae/2026-12-09/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/uae/2026-12-10/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/uae/2026-12-11/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/uae/2026-12-12/</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/uae/2026-12-13/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/uae/2026-12-14/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/bahrain/archive/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/bahrain/2026-12-03/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/bahrain/2026-12-04/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/bahrain/2026-12-05/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/bahrain/2026-12-06/</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/bahrain/2026-12-07/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/bahrain/2026-12-08/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/bahrain/2026-12-09/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/bahrain/2026-12-10/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/bahrain/2026-12-11/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/bahrain/2026-12-12/</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/bahrain/2026-12-13/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/bahrain/2026-12-14/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/iraq/archive/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/iraq/2026-12-03/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/iraq/2026-12-04/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/iraq/2026-12-05/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/iraq/2026-12-06/</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/iraq/2026-12-07/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/iraq/2026-12-08/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/iraq/2026-12-09/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/iraq/2026-12-10/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/iraq/2026-12-11/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/iraq/2026-12-12/</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/iraq/2026-12-13/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/iraq/2026-12-14/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/kuwait/archive/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/kuwait/2026-12-03/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/kuwait/2026-12-04/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/kuwait/2026-12-05/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/kuwait/2026-12-06/</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/kuwait/2026-12-07/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/kuwait/2026-12-08/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/kuwait/2026-12-09/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/kuwait/2026-12-10/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/kuwait/2026-12-11/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/kuwait/2026-12-12/</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/kuwait/2026-12-13/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/kuwait/2026-12-14/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/qatar/archive/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/qatar/2026-12-03/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/qatar/2026-12-04/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/qatar/2026-12-05/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/qatar/2026-12-06/</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/qatar/2026-12-07/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/qatar/2026-12-08/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/qatar/2026-12-09/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/qatar/2026-12-10/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/qatar/2026-12-11/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/qatar/2026-12-12/</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/qatar/2026-12-13/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/qatar/2026-12-14/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/oman/archive/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/oman/2026-12-03/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/oman/2026-12-04/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/oman/2026-12-05/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/oman/2026-12-06/</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/oman/2026-12-07/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/oman/2026-12-08/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/oman/2026-12-09/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/oman/2026-12-10/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/oman/2026-12-11/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/oman/2026-12-12/</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/oman/2026-12-13/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/oman/2026-12-14/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/jordan/archive/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/jordan/2026-12-03/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/jordan/2026-12-04/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/jordan/2026-12-05/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/jordan/2026-12-06/</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/jordan/2026-12-07/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/jordan/2026-12-08/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/jordan/2026-12-09/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/jordan/2026-12-10/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/jordan/2026-12-11/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/jordan/2026-12-12/</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/jordan/2026-12-13/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/jordan/2026-12-14/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/algeria/archive/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/algeria/2026-12-03/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/algeria/2026-12-04/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/algeria/2026-12-05/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/algeria/2026-12-06/</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/algeria/2026-12-07/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/algeria/2026-12-08/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/algeria/2026-12-09/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/algeria/2026-12-10/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/algeria/2026-12-11/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/algeria/2026-12-12/</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/algeria/2026-12-13/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/algeria/2026-12-14/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/morocco/archive/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/morocco/2026-12-03/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/morocco/2026-12-04/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/morocco/2026-12-05/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/morocco/2026-12-06/</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/morocco/2026-12-07/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/morocco/2026-12-08/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/morocco/2026-12-09/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/morocco/2026-12-10/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/morocco/2026-12-11/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/morocco/2026-12-12/</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/morocco/2026-12-13/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/morocco/2026-12-14/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/sudan/archive/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/sudan/2026-12-03/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/sudan/2026-12-04/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/sudan/2026-12-05/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/sudan/2026-12-06/</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/sudan/2026-12-07/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/sudan/2026-12-08/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/sudan/2026-12-09/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/sudan/2026-12-10/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/sudan/2026-12-11/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/sudan/2026-12-12/</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/sudan/2026-12-13/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://ayargo.com/gold-price/sudan/2026-12-14/</loc><lastmod>2026-12-14</lastmod></url>
-  <!--/ay-daily-->
+  <url>
+    <loc>https://ayargo.com/fr/gold-price/uae/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/gold-price/uae/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/gold-price/uae/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/gold-price/uae/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/uae/"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/gold-price/algeria/archive/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ayargo.com/gold-price/bahrain/archive/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ayargo.com/gold-price/egypt/archive/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ayargo.com/gold-price/iraq/archive/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ayargo.com/gold-price/jordan/archive/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ayargo.com/gold-price/kuwait/archive/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ayargo.com/gold-price/morocco/archive/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ayargo.com/gold-price/oman/archive/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ayargo.com/gold-price/qatar/archive/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ayargo.com/gold-price/saudi-arabia/archive/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ayargo.com/gold-price/sudan/archive/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ayargo.com/gold-price/uae/archive/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ayargo.com/news/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ayargo.com/guides/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ayargo.com/guides/karats/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ayargo.com/guides/methodology/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ayargo.com/guides/workmanship/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ayargo.com/about.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/about.html"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/contact.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/contact.html"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/disclaimer.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/disclaimer.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/disclaimer.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/disclaimer.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/disclaimer.html"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/en/about.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/about.html"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/en/contact.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/contact.html"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/en/disclaimer.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/disclaimer.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/disclaimer.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/disclaimer.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/disclaimer.html"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/en/privacy.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/en/terms.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/terms.html"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/fr/about.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/about.html"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/fr/contact.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/contact.html"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/fr/disclaimer.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/disclaimer.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/disclaimer.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/disclaimer.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/disclaimer.html"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/fr/privacy.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/fr/terms.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/terms.html"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/privacy.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/terms.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/terms.html"/>
+  </url>
 </urlset>

@@ -2,6 +2,7 @@
 // Run: node scripts/prerender.mjs   (used by .github/workflows/update-prices.yml)
 import fs from 'node:fs';
 import { siteSchemaBlock, FEED_LINK } from './site-schema.mjs';
+import { writeSitemap } from './sitemap.mjs';
 import path from 'node:path';
 
 const API = 'https://ayar-proxy.ezzoabdo17.workers.dev/api/metals';
@@ -422,17 +423,13 @@ ${headlines}
   }));
 }
 
-// 4) sitemap: generated URLs in a marked block
+// 4) sitemap: rebuilt from the pages that should be indexed.
+// The dated price snapshots (gold-price/<country>/YYYY-MM-DD/) are left out on purpose:
+// they stay crawlable through /news/ and each country's archive page, but the sitemap
+// does not hand Google another 150 auto-generated number tables.
 {
-  const smFile = path.join(root, 'sitemap.xml');
-  let sm = fs.readFileSync(smFile, 'utf8');
-  const urls = [[`${SITE}/news/`, today]];
-  for (const [slug, b] of Object.entries(built)) {
-    urls.push([`${SITE}/gold-price/${slug}/archive/`, today]);
-    for (const d of b.days) urls.push([`${SITE}/gold-price/${slug}/${d}/`, (b.hist[d].at || d).slice(0, 10)]);
-  }
-  const gen = '<!--ay-daily-->\n' + urls.map(([u, m]) => `  <url><loc>${u}</loc><lastmod>${m}</lastmod></url>`).join('\n') + '\n  <!--/ay-daily-->';
-  sm = /<!--ay-daily-->[\s\S]*?<!--\/ay-daily-->/.test(sm) ? sm.replace(/<!--ay-daily-->[\s\S]*?<!--\/ay-daily-->/, () => gen) : sm.replace('</urlset>', gen + '\n</urlset>');
-  writeIfChanged(smFile, sm);
+  const sm = writeSitemap(root, today);
+  if (sm.changed && !dirty.includes('sitemap.xml')) dirty.push('sitemap.xml');
+  console.log('sitemap urls:', sm.count);
 }
 console.log('changed files:', dirty.length, dirty.slice(0, 20).join(', '));
