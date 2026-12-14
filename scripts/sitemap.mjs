@@ -61,7 +61,7 @@ function gitDate(root, rel) {
   } catch { return ''; }
 }
 
-export function buildSitemap(root, today) {
+export function buildSitemap(root, today, previous = new Map()) {
   const all = walk(root, '', []).sort();
   const files = new Set(all);
   const pages = all.filter((rel) => !DAILY.test(rel));
@@ -80,7 +80,9 @@ export function buildSitemap(root, today) {
   };
 
   const rows = pages.sort((a, b) => order(a).localeCompare(order(b))).map((rel) => {
-    const lastmod = PRICE_DRIVEN.test(rel) ? today : (gitDate(root, rel) || today);
+    // A shallow CI checkout (fetch-depth 1) reports HEAD for every file, so fall back
+    // to the date already published for that URL instead of stamping everything today.
+    const lastmod = PRICE_DRIVEN.test(rel) ? today : (gitDate(root, rel) || previous.get(urlFor(rel)) || today);
     const alts = alternates(rel, files);
     const lines = [`  <url>`, `    <loc>${urlFor(rel)}</loc>`, `    <lastmod>${lastmod}</lastmod>`];
     for (const [lang, href] of alts) lines.push(`    <xhtml:link rel="alternate" hreflang="${lang}" href="${href}"/>`);
@@ -94,7 +96,12 @@ export function buildSitemap(root, today) {
 
 export function writeSitemap(root, today) {
   const file = path.join(root, 'sitemap.xml');
-  const xml = buildSitemap(root, today);
+  const previous = new Map();
+  if (fs.existsSync(file)) {
+    const old = fs.readFileSync(file, 'utf8');
+    for (const m of old.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)) previous.set(m[1], m[2]);
+  }
+  const xml = buildSitemap(root, today, previous);
   const old = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
   if (old !== xml) fs.writeFileSync(file, xml);
   return { file, changed: old !== xml, count: (xml.match(/<loc>/g) || []).length };
