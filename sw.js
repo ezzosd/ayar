@@ -1,5 +1,5 @@
 // Bump this name whenever the service-worker caching rules change.
-const CACHE_NAME = 'ayar-static-v4';
+const CACHE_NAME = 'ayar-static-v5';
 const STATIC_ASSETS = ['/', '/index.html', '/gold-price/'];
 
 self.addEventListener('install', (event) => {
@@ -53,16 +53,20 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Same-origin static files: cache first, then save successful network responses.
+  // Same-origin static files: serve the cached copy at once and refresh it in the
+  // background. Cache-first without a refresh kept an old /assets/ayar-banner.js alive on
+  // phones after the ad switch was flipped, so the page looked ad-free until the cache name
+  // changed. The cache name still forces one clean reload when the rules change.
   event.respondWith(
     caches.match(request).then(async (cached) => {
-      if (cached) return cached;
-      const response = await fetch(request);
-      if (response && response.ok && response.type === 'basic') {
-        const copy = response.clone();
-        event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put(request, copy)));
-      }
-      return response;
+      const network = fetch(request).then((response) => {
+        if (response && response.ok && response.type === 'basic') {
+          const copy = response.clone();
+          event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put(request, copy)));
+        }
+        return response;
+      }).catch(() => cached);
+      return cached || network;
     })
   );
 });

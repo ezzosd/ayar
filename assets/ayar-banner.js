@@ -1,10 +1,26 @@
 (() => {
-  const slot = document.querySelector('[data-banner]');
-  if (!slot) return;
+  // A country page ships one banner, above the bullion section. The owner asked for a second
+  // one under the price table; the same page exists for every market in three languages, so
+  // the extra slot is created here instead of being hand-copied into 36 HTML files.
+  if (/^\/(?:en\/|fr\/)?gold-price\/[^/]+\/?$/.test(location.pathname) && document.querySelectorAll('[data-banner]').length === 1) {
+    const hero = document.querySelector('main section.hero');
+    if (hero) {
+      const lang = (document.documentElement.lang || 'ar').slice(0, 2);
+      const extra = document.createElement('div');
+      extra.className = 'ay-static-banner';
+      extra.hidden = true;
+      extra.setAttribute('data-banner', '');
+      extra.setAttribute('aria-label', lang === 'en' ? 'Advertisement' : lang === 'fr' ? 'Publicité' : 'إعلان');
+      hero.insertAdjacentElement('afterend', extra);
+    }
+  }
+
+  const slots = Array.prototype.slice.call(document.querySelectorAll('[data-banner]'));
+  if (!slots.length) return;
   // Owner decision, Dec 13 2026: ads are on, served from the isolated ads.ayargo.com
   // origin. Flip ADS_ENABLED to false to stop every ad request.
   const ADS_ENABLED = true;
-  if (!ADS_ENABLED) { slot.hidden = true; return; }
+  if (!ADS_ENABLED) { slots.forEach(slot => { slot.hidden = true; }); return; }
 
   // Ads are served from a separate origin (its own Vercel project) so ad code cannot
   // reach this page's cookies, storage or DOM.
@@ -13,14 +29,14 @@
     { width: 728, height: 90 },
     { width: 320, height: 50 },
   ];
-  let started = false;
-  function mount() {
-    if (started) return;
+
+  function mount(slot) {
+    if (slot.dataset.adMounted === '1') return;
     const size = sizes.find(item => item.width <= document.documentElement.clientWidth * .92);
     if (!size) return;
-    started = true;
+    slot.dataset.adMounted = '1';
     const frame = document.createElement('iframe');
-    frame.title = slot.getAttribute('aria-label');
+    frame.title = slot.getAttribute('aria-label') || 'إعلان';
     frame.width = size.width;
     frame.height = size.height;
     // The frame keeps its own origin: no access to this page, no pop-ups, no top navigation.
@@ -30,6 +46,7 @@
     // The ad page reports from inside its own origin once the network has drawn something.
     function onReady(event) {
       if (done || event.origin !== AD_ORIGIN || event.data !== 'ayar-banner-ready') return;
+      if (event.source !== frame.contentWindow) return; // a different slot's frame, not this one
       done = true;
       slot.hidden = false;
       window.removeEventListener('message', onReady);
@@ -44,13 +61,20 @@
     frame.src = AD_ORIGIN + '/ad?size=' + size.width + 'x' + size.height;
     slot.append(frame);
   }
-  // Do not load ads far below the viewport until the reader reaches this part of the page.
-  const anchor = slot.nextElementSibling || slot;
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) { mount(); if (started) observer.disconnect(); }
-    }, { rootMargin: '400px' });
-    observer.observe(anchor);
-  } else if (document.readyState === 'complete') mount();
-  else window.addEventListener('load', mount, { once: true });
+
+  // Each slot loads only when the reader comes near it, so the banners never hold up the
+  // first screen: the script is deferred, the slots keep no space until an ad paints.
+  slots.forEach(slot => {
+    const anchor = slot.nextElementSibling || slot.parentElement || slot;
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          mount(slot);
+          if (slot.dataset.adMounted === '1') observer.disconnect();
+        }
+      }, { rootMargin: '400px' });
+      observer.observe(anchor);
+    } else if (document.readyState === 'complete') mount(slot);
+    else window.addEventListener('load', () => mount(slot), { once: true });
+  });
 })();
