@@ -39,8 +39,10 @@
     frame.title = slot.getAttribute('aria-label') || 'إعلان';
     frame.width = size.width;
     frame.height = size.height;
-    // The frame keeps its own origin: no access to this page, no pop-ups, no top navigation.
-    frame.setAttribute('sandbox', 'allow-scripts allow-same-origin');
+    // The frame keeps its own origin: no access to this page, no top navigation. Pop-ups are
+    // allowed only so a click on the creative can open its destination in a new tab; the
+    // browser still blocks a pop-up that no click asked for.
+    frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups');
     frame.referrerPolicy = 'strict-origin-when-cross-origin';
     let done = false;
     // The ad page reports from inside its own origin once the network has drawn something.
