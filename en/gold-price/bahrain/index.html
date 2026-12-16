@@ -692,6 +692,7 @@
  
 
   <footer class="footer">
+    <nav class="footer-pages" aria-label="Site information"><a href="/en/about.html">About us</a> · <a href="/en/privacy.html">Privacy policy</a> · <a href="/en/terms.html">Terms of use</a> · <a href="/en/disclaimer.html">Disclaimer</a> · <a href="/en/contact.html">Contact us</a></nav>
     <p><strong>Important notice:</strong> Displayed prices are indicative and based on global metal prices and exchange rates. They may not include actual workmanship, taxes or dealer margins. Data may be delayed or unavailable; check the update status and time before buying or selling.</p><p>Price, historical-data and news sources may change depending on external service availability. Continuous availability of any source is not guaranteed.</p>
     <p>© <span id="year"></span> Ayar — All rights reserved</p>
   </footer>
@@ -1856,7 +1857,7 @@
 <script id="ayar-theme-controller">(function(){var K='ayar-theme';function get(){try{return localStorage.getItem(K)==='light'?'light':'dark'}catch(e){return'dark'}}function labels(){var l=(document.documentElement.lang||'ar').slice(0,2);return l==='en'?['☀️ Day mode','🌙 Night mode']:l==='fr'?['☀️ Mode jour','🌙 Mode nuit']:['☀️ الوضع النهاري','🌙 الوضع الليلي']}function paint(t){document.documentElement.setAttribute('data-theme',t);var b=document.getElementById('themeToggle');if(b){b.textContent=labels()[t==='dark'?0:1];b.setAttribute('aria-pressed',String(t==='light'));b.type='button'}var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='light'?'#f5f7fb':'#0a0b0f'}paint(get());document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#themeToggle');if(!b)return;e.preventDefault();e.stopPropagation();var t=get()==='dark'?'light':'dark';try{localStorage.setItem(K,t)}catch(x){}paint(t)},true);window.addEventListener('pageshow',function(){paint(get())})})();</script>
 <script src="/assets/ayar-banner.js" defer></script>
 <script src="/assets/ayar-price-status.js" defer></script>
-<style id="ayar-float-mobile-fix">@media(max-width:760px){.ayar-social-float{opacity:0;pointer-events:none;transition:opacity .25s ease}.ayar-social-float.is-visible{opacity:1;pointer-events:auto}body{padding-bottom:78px}}</style>
+<style id="ayar-float-mobile-fix">@media(max-width:760px){.ayar-social-float{opacity:0;pointer-events:none;transition:opacity .25s ease}.ayar-social-float.is-visible{opacity:1;pointer-events:auto}body{padding-bottom:78px}}.footer-pages{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.footer-pages a{color:var(--gold-soft,#e9b949);text-decoration:none}.footer-pages a:hover{text-decoration:underline}</style>
 <script id="ayar-float-reveal">(function(){
   var f = document.querySelector('.ayar-social-float');
   if (!f) return;

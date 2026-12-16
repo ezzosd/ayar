@@ -695,6 +695,7 @@
  
 
   <footer class="footer">
+    <nav class="footer-pages" aria-label="Informations du site"><a href="/fr/about.html">À propos</a> · <a href="/fr/privacy.html">Politique de confidentialité</a> · <a href="/fr/terms.html">Conditions d'utilisation</a> · <a href="/fr/disclaimer.html">Avis de non-responsabilité</a> · <a href="/fr/contact.html">Contact</a></nav>
     <p><strong>Avis important :</strong> Les prix affichés sont indicatifs et calculés à partir des cours mondiaux et des taux de change. Ils peuvent exclure les frais de fabrication, taxes et marges réelles. Les données peuvent être retardées ou indisponibles ; vérifiez l’état et l’heure de mise à jour avant d’acheter ou de vendre.</p><p>Les sources des prix, données historiques et actualités peuvent changer selon la disponibilité des services externes. Leur disponibilité continue n’est pas garantie.</p>
     <p>© <span id="year"></span> Ayar — Tous droits réservés</p>
   </footer>
@@ -2013,7 +2014,7 @@
 <script id="ayar-theme-controller">(function(){var K='ayar-theme';function get(){try{return localStorage.getItem(K)==='light'?'light':'dark'}catch(e){return'dark'}}function labels(){var l=(document.documentElement.lang||'ar').slice(0,2);return l==='en'?['☀️ Day mode','🌙 Night mode']:l==='fr'?['☀️ Mode jour','🌙 Mode nuit']:['☀️ الوضع النهاري','🌙 الوضع الليلي']}function paint(t){document.documentElement.setAttribute('data-theme',t);var b=document.getElementById('themeToggle');if(b){b.textContent=labels()[t==='dark'?0:1];b.setAttribute('aria-pressed',String(t==='light'));b.type='button'}var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='light'?'#f5f7fb':'#0a0b0f'}paint(get());document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#themeToggle');if(!b)return;e.preventDefault();e.stopPropagation();var t=get()==='dark'?'light':'dark';try{localStorage.setItem(K,t)}catch(x){}paint(t)},true);window.addEventListener('pageshow',function(){paint(get())})})();</script>
 <script src="/assets/ayar-banner.js" defer></script>
 <script src="/assets/ayar-price-status.js" defer></script>
-<style id="ayar-float-mobile-fix">@media(max-width:760px){.ayar-social-float{opacity:0;pointer-events:none;transition:opacity .25s ease}.ayar-social-float.is-visible{opacity:1;pointer-events:auto}body{padding-bottom:78px}}</style>
+<style id="ayar-float-mobile-fix">@media(max-width:760px){.ayar-social-float{opacity:0;pointer-events:none;transition:opacity .25s ease}.ayar-social-float.is-visible{opacity:1;pointer-events:auto}body{padding-bottom:78px}}.footer-pages{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.footer-pages a{color:var(--gold-soft,#e9b949);text-decoration:none}.footer-pages a:hover{text-decoration:underline}</style>
 <script id="ayar-float-reveal">(function(){
   var f = document.querySelector('.ayar-social-float');
   if (!f) return;
