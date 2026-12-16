@@ -1438,6 +1438,24 @@
       } catch (e) { console.warn('[ayar] FX parse error:', e.message); }
     }
 
+    // Use the combined Worker payload as a fallback when an individual metal route
+    // fails or returns a different JSON shape. Never accept a quote without a fresh source timestamp.
+    for (const symbol of ['XAU','XAG','XPT']) {
+      const alreadyLoaded = symbol === 'XAU' ? gotGold : symbol === 'XAG' ? gotSilver : gotPlatinum;
+      if (alreadyLoaded) continue;
+      const quote = extractMetalQuote(metalsPayload, symbol);
+      if (!quote || !isFreshSourceTime(quote.timestamp)) continue;
+      if (symbol === 'XAU') {
+        market.goldOz = quote.price; state.goldUpdatedAt = quote.timestamp;
+        state.goldLive = true; state.goldCheckedAt = Date.now(); gotGold = true;
+      } else if (symbol === 'XAG') {
+        market.silverOz = quote.price; state.silverUpdatedAt = quote.timestamp; gotSilver = true;
+      } else {
+        market.platinumOz = quote.price; state.platinumUpdatedAt = quote.timestamp; gotPlatinum = true;
+      }
+      console.log('[ayar] ✅ Worker fallback ' + symbol + ':', quote.price);
+    }
+
     // DZD/MAD fallback: daily USD reference rates, cached locally for 24 hours.
     const missingNewCurrencies = ['DZD','MAD'].filter(code => {
       const country = COUNTRIES.find(c => c.cur === code);
