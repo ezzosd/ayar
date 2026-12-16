@@ -25,9 +25,10 @@
   const ADS_ENABLED = true;
   if (!ADS_ENABLED) { slots.forEach(slot => { slot.hidden = true; }); return; }
 
+  // Owner decision, Dec 16 2026: the 320x50 mobile unit is off. In testing it redirected a
+  // whole tab to a betting page with no click, so only the 728x90 desktop unit runs for now.
   const UNITS = [
     { width: 728, height: 90, key: '5f6de28c499e5d8f2b1632d626c11f84' },
-    { width: 320, height: 50, key: '874a4f158a068d04a84c96df821ea7ab' },
   ];
   const INVOKE = 'https://bauval.org/22/';
   // How long a unit may take to draw something before the slot is cleared again.
