@@ -17,66 +17,99 @@
 
   const slots = Array.prototype.slice.call(document.querySelectorAll('[data-banner]'));
   if (!slots.length) return;
-  // Owner decision, Dec 13 2026: ads are on, served from the isolated ads.ayargo.com
-  // origin. Flip ADS_ENABLED to false to stop every ad request.
+
+  // Owner decision, Dec 16 2026: the units render inline in the page. The previous setup put
+  // them inside an iframe served from ads.ayargo.com, and the network never drew a creative
+  // inside that frame, so no ad appeared at all. Adsterra's script builds the frame it needs
+  // itself, so nothing here has to host one.
   const ADS_ENABLED = true;
   if (!ADS_ENABLED) { slots.forEach(slot => { slot.hidden = true; }); return; }
 
-  // Ads are served from a separate origin (its own Vercel project) so ad code cannot
-  // reach this page's cookies, storage or DOM.
-  const AD_ORIGIN = 'https://ads.ayargo.com';
-  const sizes = [
-    { width: 728, height: 90 },
-    { width: 320, height: 50 },
+  // Owner decision, Dec 16 2026: the 320x50 mobile unit is off. In testing it redirected a
+  // whole tab to a betting page with no click, so only the 728x90 desktop unit runs for now.
+  const UNITS = [
+    { width: 728, height: 90, key: '5f6de28c499e5d8f2b1632d626c11f84' },
   ];
+  const INVOKE = 'https://bauval.org/22/';
+  // How long a unit may take to draw something before the slot is cleared again.
+  const FILL_WAIT = 15000;
 
-  function mount(slot) {
-    if (slot.dataset.adMounted === '1') return;
-    const size = sizes.find(item => item.width <= document.documentElement.clientWidth * .92);
-    if (!size) return;
-    slot.dataset.adMounted = '1';
-    const frame = document.createElement('iframe');
-    frame.title = slot.getAttribute('aria-label') || 'إعلان';
-    frame.width = size.width;
-    frame.height = size.height;
-    // The frame keeps its own origin: no access to this page, no top navigation. Pop-ups are
-    // allowed only so a click on the creative can open its destination in a new tab; the
-    // browser still blocks a pop-up that no click asked for.
-    frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups');
-    frame.referrerPolicy = 'strict-origin-when-cross-origin';
-    let done = false;
-    // The ad page reports from inside its own origin once the network has drawn something.
-    function onReady(event) {
-      if (done || event.origin !== AD_ORIGIN || event.data !== 'ayar-banner-ready') return;
-      if (event.source !== frame.contentWindow) return; // a different slot's frame, not this one
-      done = true;
-      slot.hidden = false;
-      window.removeEventListener('message', onReady);
-    }
-    window.addEventListener('message', onReady);
-    // Give the network 20 s for a slow creative. The slot stays hidden meanwhile, so an
-    // unfilled ad leaves no empty box on the page.
-    setTimeout(() => {
-      window.removeEventListener('message', onReady);
-      if (!done) frame.remove();
-    }, 20000);
-    frame.src = AD_ORIGIN + '/ad?size=' + size.width + 'x' + size.height;
-    slot.append(frame);
+  const queue = [];
+  let running = false;
+
+  // A creative counts as painted only when an image with real pixels exists in the slot or in
+  // the frame the network created there. A frame that stays blank does not count, so an
+  // unfilled ad leaves no empty box on the page.
+  function painted(slot) {
+    const drawn = doc => !!doc && Array.prototype.some.call(doc.images || [], img => img.naturalWidth > 2 && img.naturalHeight > 2);
+    if (Array.prototype.some.call(slot.querySelectorAll('img'), img => img.naturalWidth > 2 && img.naturalHeight > 2)) return true;
+    return Array.prototype.some.call(slot.querySelectorAll('iframe'), frame => {
+      let inner = null;
+      try { inner = frame.contentDocument; } catch (e) { return false; }
+      if (!inner) return false;
+      if (drawn(inner)) return true;
+      return Array.prototype.some.call(inner.querySelectorAll('iframe'), nested => {
+        let deep = null;
+        try { deep = nested.contentDocument; } catch (e) { return false; }
+        return drawn(deep);
+      });
+    });
   }
 
-  // Each slot loads only when the reader comes near it, so the banners never hold up the
-  // first screen: the script is deferred, the slots keep no space until an ad paints.
+  function drawNext() {
+    const slot = queue.shift();
+    if (!slot) { running = false; return; }
+    const size = UNITS.find(item => item.width <= document.documentElement.clientWidth * .92);
+    if (!size) { drawNext(); return; }
+    slot.textContent = '';
+    slot.hidden = true;
+    // Adsterra reads this global when its script runs, so the units load one at a time.
+    window.atOptions = { key: size.key, format: 'iframe', height: size.height, width: size.width, params: {} };
+    const script = document.createElement('script');
+    script.src = INVOKE + size.key;
+    script.async = true;
+    let settled = false;
+    function settle() {
+      if (settled) return;
+      settled = true;
+      clearInterval(poll);
+      clearTimeout(timer);
+      let filled = false;
+      try { filled = painted(slot); } catch (e) { filled = false; }
+      if (filled) slot.hidden = false;
+      else { slot.textContent = ''; slot.hidden = true; }
+      drawNext();
+    }
+    const poll = setInterval(() => {
+      let filled = false;
+      try { filled = painted(slot); } catch (e) { filled = false; }
+      if (filled) settle();
+    }, 400);
+    const timer = setTimeout(settle, FILL_WAIT);
+    script.onerror = settle;
+    slot.appendChild(script);
+  }
+
+  function enqueue(slot) {
+    if (slot.dataset.adQueued === '1') return;
+    slot.dataset.adQueued = '1';
+    queue.push(slot);
+    if (!running) { running = true; drawNext(); }
+  }
+
+  // Each slot asks for its unit only when the reader comes near it, so the banners never hold
+  // up the first screen: the script is deferred and a slot keeps no space until an ad paints.
   slots.forEach(slot => {
     const anchor = slot.nextElementSibling || slot.parentElement || slot;
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver(entries => {
         if (entries.some(entry => entry.isIntersecting)) {
-          mount(slot);
-          if (slot.dataset.adMounted === '1') observer.disconnect();
+          observer.disconnect();
+          enqueue(slot);
         }
       }, { rootMargin: '400px' });
       observer.observe(anchor);
-    } else if (document.readyState === 'complete') mount(slot);
-    else window.addEventListener('load', () => mount(slot), { once: true });
+    } else if (document.readyState === 'complete') enqueue(slot);
+    else window.addEventListener('load', () => enqueue(slot), { once: true });
   });
 })();
