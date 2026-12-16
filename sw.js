@@ -1,5 +1,5 @@
 // Bump this name whenever the service-worker caching rules change.
-const CACHE_NAME = 'ayar-static-v5';
+const CACHE_NAME = 'ayar-static-v6';
 const STATIC_ASSETS = ['/', '/index.html', '/gold-price/'];
 
 self.addEventListener('install', (event) => {
