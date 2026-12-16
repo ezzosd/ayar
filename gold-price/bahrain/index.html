@@ -834,7 +834,7 @@
     const value = Date.parse(raw);
     return Number.isFinite(value) ? value : null;
   }
-  function extractMetalQuote(payload, symbol) {
+  function extractMetalQuote(payload, symbol, allowSingle = false) {
     if (!payload || typeof payload !== 'object') return null;
     const names = { XAU:['XAU','xau','gold','Gold'], XAG:['XAG','xag','silver','Silver'], XPT:['XPT','xpt','platinum','Platinum'] };
     const keys = names[symbol] || [symbol, String(symbol).toLowerCase()];
@@ -851,7 +851,7 @@
         const stamp = sourceTimestamp(item) || sourceTimestamp(root) || sourceTimestamp(payload);
         if (Number.isFinite(price) && price > 0) return { price, timestamp:stamp };
       }
-      if (root === payload || root === payload.data || root === payload.result) {
+      if (allowSingle && (root === payload || root === payload.data || root === payload.result)) {
         const rawPrice = root.price ?? root.rate?.price ?? root.value ?? root.last ?? root.close;
         const price = Number(rawPrice);
         const stamp = sourceTimestamp(root) || sourceTimestamp(payload);
@@ -1403,19 +1403,19 @@
     let gotGold = false, gotSilver = false, gotPlatinum = false, gotFx = false;
 
     if (goldRes.status === 'fulfilled' && goldRes.value.ok) {
-      try { const d = await goldRes.value.json(), q = extractMetalQuote(d, 'XAU');
+      try { const d = await goldRes.value.json(), q = extractMetalQuote(d, 'XAU', true);
         if (q && isFreshSourceTime(q.timestamp)) { market.goldOz = q.price; state.goldUpdatedAt = q.timestamp; state.goldLive = true; state.goldCheckedAt = Date.now(); gotGold = true; console.log('[ayar] ✅ Gold:', q.price); }
         else console.warn('[ayar] Gold rejected: invalid price or stale/missing timestamp');
       } catch (e) { console.warn('[ayar] Gold parse error:', e.message); }
     }
     if (silverRes.status === 'fulfilled' && silverRes.value.ok) {
-      try { const d = await silverRes.value.json(), q = extractMetalQuote(d, 'XAG');
+      try { const d = await silverRes.value.json(), q = extractMetalQuote(d, 'XAG', true);
         if (q && isFreshSourceTime(q.timestamp)) { market.silverOz = q.price; state.silverUpdatedAt = q.timestamp; gotSilver = true; console.log('[ayar] ✅ Silver:', q.price); }
         else console.warn('[ayar] Silver rejected: invalid price or stale/missing timestamp');
       } catch (e) { console.warn('[ayar] Silver parse error:', e.message); }
     }
     if (platinumRes.status === 'fulfilled' && platinumRes.value.ok) {
-      try { const d = await platinumRes.value.json(), q = extractMetalQuote(d, 'XPT');
+      try { const d = await platinumRes.value.json(), q = extractMetalQuote(d, 'XPT', true);
         if (q && isFreshSourceTime(q.timestamp)) { market.platinumOz = q.price; state.platinumUpdatedAt = q.timestamp; gotPlatinum = true; console.log('[ayar] ✅ Platinum:', q.price); }
         else console.warn('[ayar] Platinum rejected: invalid price or stale/missing timestamp');
       } catch (e) { console.warn('[ayar] Platinum parse error:', e.message); }
@@ -2151,19 +2151,19 @@
     let gotGold = false, gotSilver = false, gotPlatinum = false, gotFx = false;
 
     if (goldRes.status === 'fulfilled' && goldRes.value.ok) {
-      try { const d = await goldRes.value.json(), q = extractMetalQuote(d, 'XAU');
+      try { const d = await goldRes.value.json(), q = extractMetalQuote(d, 'XAU', true);
         if (q && isFreshSourceTime(q.timestamp)) { market.goldOz = q.price; state.goldUpdatedAt = q.timestamp; state.goldLive = true; state.goldCheckedAt = Date.now(); gotGold = true; console.log('[ayar] ✅ Gold:', q.price); }
         else console.warn('[ayar] Gold rejected: invalid price or stale/missing timestamp');
       } catch (e) { console.warn('[ayar] Gold parse error:', e.message); }
     }
     if (silverRes.status === 'fulfilled' && silverRes.value.ok) {
-      try { const d = await silverRes.value.json(), q = extractMetalQuote(d, 'XAG');
+      try { const d = await silverRes.value.json(), q = extractMetalQuote(d, 'XAG', true);
         if (q && isFreshSourceTime(q.timestamp)) { market.silverOz = q.price; state.silverUpdatedAt = q.timestamp; gotSilver = true; console.log('[ayar] ✅ Silver:', q.price); }
         else console.warn('[ayar] Silver rejected: invalid price or stale/missing timestamp');
       } catch (e) { console.warn('[ayar] Silver parse error:', e.message); }
     }
     if (platinumRes.status === 'fulfilled' && platinumRes.value.ok) {
-      try { const d = await platinumRes.value.json(), q = extractMetalQuote(d, 'XPT');
+      try { const d = await platinumRes.value.json(), q = extractMetalQuote(d, 'XPT', true);
         if (q && isFreshSourceTime(q.timestamp)) { market.platinumOz = q.price; state.platinumUpdatedAt = q.timestamp; gotPlatinum = true; console.log('[ayar] ✅ Platinum:', q.price); }
         else console.warn('[ayar] Platinum rejected: invalid price or stale/missing timestamp');
       } catch (e) { console.warn('[ayar] Platinum parse error:', e.message); }
