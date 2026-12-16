@@ -1085,7 +1085,7 @@
     el('platinumUnit').textContent = c.symbol + ' للجرام · نقاء 950';
     el('platinumOz').textContent = fmtMoney(platinumOzLocal, c) + ' ' + c.symbol;
     el('platinumKilo').textContent = fmtMoney(platinumGram950 * 1000, c) + ' ' + c.symbol;
-    el('platinumUsd').textContent = Number.isFinite(market.platinumOz) && market.platinumOz > 0 ? nf(2,2).format(market.platinumOz) + ' 
+    el('platinumUsd').textContent = Number.isFinite(market.platinumOz) && market.platinumOz > 0 ? nf(2,2).format(market.platinumOz) + ' $' : '—';
   }
 
   const barNodes = {};
