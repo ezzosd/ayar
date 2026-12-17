@@ -14,7 +14,8 @@ const SITE = 'https://ayargo.com';
 
 const DAILY = /^gold-price\/[a-z-]+\/\d{4}-\d{2}-\d{2}\/index\.html$/;
 const PRICE_DRIVEN = /^(?:index\.html|en\/index\.html|fr\/index\.html|news\/index\.html|gold-price\/(?:index\.html|[a-z-]+\/(?:index\.html|archive\/index\.html))|en\/gold-price\/(?:index\.html|[a-z-]+\/index\.html)|fr\/gold-price\/(?:index\.html|[a-z-]+\/index\.html))$/;
-const EXCLUDE = new Set(['admin.html']);
+// 404.html is served by the host for unknown paths and carries noindex; never submit it.
+const EXCLUDE = new Set(['admin.html', '404.html']);
 
 function walk(dir, base, out) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
