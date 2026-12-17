@@ -93,4 +93,9 @@ for (const file of files) {
   styled++;
 }
 
+if (!process.env.AY_SKIP_INTEGRITY) {
+  const { execFileSync } = await import('child_process');
+  execFileSync(process.execPath, [path.join(ROOT, 'scripts/check-html-integrity.mjs')], { stdio: 'inherit' });
+}
+
 console.log(`footers: ${added} added, ${withFooter} link rows inserted, ${styled} pages given link styling, ${skipped} left alone, ${files.length} pages scanned`);

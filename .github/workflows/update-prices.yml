@@ -28,6 +28,8 @@ jobs:
         run: node scripts/inject-site-schema.mjs
       - name: Keep the site information links on every page
         run: node scripts/add-footers.mjs
+      - name: Refuse to publish a page with broken markup
+        run: node scripts/check-html-integrity.mjs
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
