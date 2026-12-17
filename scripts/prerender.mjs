@@ -240,7 +240,7 @@ for (const [slug, c] of Object.entries(COUNTRIES)) {
   built[slug] = { c, hist, days: Object.keys(hist).sort() };
 }
 
-const css = `*{box-sizing:border-box}body{margin:0;background:#0a0b0f;color:#eef0f5;font-family:Cairo,system-ui,Arial,sans-serif;line-height:1.9}a{color:#e9b949;text-decoration:none}a:hover{text-decoration:underline}header{padding:14px 18px;border-bottom:1px solid #23262f;display:flex;gap:14px;align-items:center;flex-wrap:wrap}header b{font-size:20px;color:#e9b949}main{max-width:820px;margin:0 auto;padding:20px 16px 48px}h1{font-size:26px;line-height:1.5;margin:8px 0 4px}.sub{color:#9aa1b2;font-size:14px;margin:0 0 18px}table{width:100%;border-collapse:collapse;margin:14px 0;background:#13151c;border-radius:12px;overflow:hidden}th,td{padding:12px 14px;text-align:right;border-bottom:1px solid #23262f}th{background:#1a1d27;font-weight:700;color:#e9b949}td.n{font-variant-numeric:tabular-nums;font-weight:700}.cta{display:inline-block;margin:10px 0;padding:12px 20px;background:#e9b949;color:#3a2a06;border-radius:10px;font-weight:700}.nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0;font-size:14px}.note{color:#9aa1b2;font-size:13px}ul.days{columns:2;list-style:none;padding:0}ul.days li{padding:4px 0}ul.news{list-style:none;padding:0}ul.news li{padding:10px 0;border-bottom:1px solid #23262f}ul.news .m{color:#9aa1b2;font-size:13px}h2{font-size:20px;margin:26px 0 6px}.ay-static-banner{display:block;width:max-content;max-width:100%;margin:16px auto;color:#9aa1b2;font-size:12px;text-align:center}.ay-static-banner[hidden]{display:none}.ay-static-banner iframe{display:block;border:0;max-width:100%}.ay-footer{margin:32px 0 0;padding-top:18px;border-top:1px solid #23262f;color:#9aa1b2;font-size:13px;text-align:center}.ay-footer nav{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin:0 0 10px}.ay-footer a{color:#e9b949}.ay-footer p{margin:0;font-size:12px}@media(max-width:560px){header{flex-wrap:nowrap;gap:12px;padding:12px}header a{font-size:13px;white-space:nowrap}header b{font-size:18px}ul.days{columns:1}h1{font-size:22px}}`;
+const css = `*{box-sizing:border-box}body{margin:0;background:#0a0b0f;color:#eef0f5;font-family:Cairo,system-ui,Arial,sans-serif;line-height:1.9}a{color:#e9b949;text-decoration:none}a:hover{text-decoration:underline}header{padding:14px 18px;border-bottom:1px solid #23262f;display:flex;gap:14px;align-items:center;flex-wrap:wrap}header b{font-size:20px;color:#e9b949}main{max-width:820px;margin:0 auto;padding:20px 16px 48px}h1{font-size:26px;line-height:1.5;margin:8px 0 4px}.sub{color:#9aa1b2;font-size:14px;margin:0 0 18px}table{width:100%;border-collapse:collapse;margin:14px 0;background:#13151c;border-radius:12px;overflow:hidden}th,td{padding:12px 14px;text-align:right;border-bottom:1px solid #23262f}th{background:#1a1d27;font-weight:700;color:#e9b949}td.n{font-variant-numeric:tabular-nums;font-weight:700}.cta{display:inline-block;margin:10px 0;padding:12px 20px;background:#e9b949;color:#3a2a06;border-radius:10px;font-weight:700}.nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0;font-size:14px}.note{color:#9aa1b2;font-size:13px}ul.days{columns:2;list-style:none;padding:0}ul.days li{padding:4px 0}ul.news{list-style:none;padding:0}ul.news li{padding:10px 0;border-bottom:1px solid #23262f}ul.news .m{color:#9aa1b2;font-size:13px}h2{font-size:20px;margin:26px 0 6px}.ay-static-banner{display:block;width:max-content;max-width:100%;margin:16px auto;color:#9aa1b2;font-size:12px;text-align:center}.ay-static-banner[hidden]{display:none}.ay-static-banner iframe{display:block;border:0;max-width:100%}.ay-footer{margin:32px 0 0;padding-top:18px;border-top:1px solid #23262f;color:#9aa1b2;font-size:13px;text-align:center}.ay-footer nav{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin:0 0 10px}.ay-footer a{color:#e9b949}.ay-footer p{margin:0;font-size:12px}.cmp th,.cmp td{padding:9px 6px;font-size:12.5px;white-space:nowrap}@media(max-width:560px){header{flex-wrap:nowrap;gap:12px;padding:12px}header a{font-size:13px;white-space:nowrap}header b{font-size:18px}ul.days{columns:1}h1{font-size:22px}}`;
 
 // article:published_time / article:modified_time from the page's own structured data, so the
 // dates a crawler reads in JSON-LD are also visible in the head.
@@ -323,6 +323,146 @@ ${rows.join('\n')}
 const OFFICIAL_NOTE = 'الأسعار هنا محسوبة بسعر الصرف المرجعي لمصدر بيانات عيار، وليست بسعر السوق الموازية. قد يكون سعر الصرف في السوق الموازية أعلى، فيختلف سعر الذهب المحلي عن هذه الأرقام.';
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+// ---------------------------------------------------------------------------
+// Data-driven sections. Every sentence below is built from the recorded numbers
+// (ounce, day high/low, exchange rate, karat price) for that market and that day,
+// so each dated page and each country page carries its own figures and direction.
+// ---------------------------------------------------------------------------
+const pctOf = (a, b) => (b ? (a - b) / b * 100 : 0);
+const sgn = (v, dec = 2, unit = '') => {
+  if (Math.abs(v) < Math.pow(10, -dec) / 2) return unit === '%' ? 'دون تغيير' : `<bdi dir="ltr">0${unit}</bdi>`;
+  return `<bdi dir="ltr">${v > 0 ? '+' : '\u2212'}${fmt(Math.abs(v), dec)}${unit}</bdi>`;
+};
+const rateDigits = (c) => (c.dec > 2 ? 4 : 2);
+const k21of = (h) => h.g24 * 21 / 24;
+
+function dailyExtras(c, slug, hist, days, i) {
+  const d = days[i], h = hist[d], p = i > 0 ? hist[days[i - 1]] : null;
+  const sy = c.sym, dec = c.dec, rd = rateDigits(c), rate = rateOf(h);
+  const money = (v) => `${fmt(v, dec)} ${sy}`;
+  const out = [];
+
+  // 1) What moved the local price: the ounce, the exchange rate, or both.
+  if (p && rateOf(p)) {
+    const rp = rateOf(p);
+    const g = pctOf(h.xau, p.xau), f = pctOf(rate, rp), l = pctOf(k21of(h), k21of(p));
+    let why;
+    if (Math.abs(g) < 0.05 && Math.abs(f) < 0.05) why = 'لم يتحرك سعر الأونصة ولا سعر الصرف بشكل يُذكر، فبقي سعر الجرام المحلي شبه ثابت.';
+    else if (Math.abs(f) < 0.05) why = 'سعر الصرف لم يتحرك تقريبًا، فكل حركة السعر المحلي جاءت من الذهب العالمي.';
+    else if (Math.abs(g) < 0.05) why = 'سعر الأونصة لم يتحرك تقريبًا، فكل حركة السعر المحلي جاءت من سعر الصرف.';
+    else if ((g > 0) === (f > 0)) why = 'تحرك الاثنان في الاتجاه نفسه، فاجتمع أثرهما في السعر المحلي.';
+    else why = 'تحرك سعر الصرف عكس الذهب، فامتص جزءًا من الحركة قبل أن تصل إلى السعر المحلي.';
+    out.push(`<h2>من أين جاءت حركة السعر</h2>
+<p>انتقل سعر الأونصة من ${fmt(p.xau, 2)} دولار في آخر سعر مسجل يوم ${arDate(days[i - 1])} إلى ${fmt(h.xau, 2)} دولار (${sgn(g, 2, '%')})، وانتقل سعر الدولار من ${fmt(rp, rd)} إلى ${fmt(rate, rd)} ${sy} (${sgn(f, 2, '%')}). وصل الأثر إلى جرام عيار 21: من ${money(k21of(p))} إلى ${money(k21of(h))} (${sgn(l, 2, '%')}). ${why}</p>
+<table><thead><tr><th>المتغير</th><th>آخر سعر أمس</th><th>آخر سعر اليوم</th><th>التغير</th></tr></thead><tbody>
+<tr><td>الأونصة بالدولار</td><td class="n">$${fmt(p.xau, 2)}</td><td class="n">$${fmt(h.xau, 2)}</td><td>${sgn(g, 2, '%')}</td></tr>
+<tr><td>سعر الدولار (${c.cur})</td><td class="n">${fmt(rp, rd)}</td><td class="n">${fmt(rate, rd)}</td><td>${sgn(f, 2, '%')}</td></tr>
+<tr><td>جرام عيار 21</td><td class="n">${money(k21of(p))}</td><td class="n">${money(k21of(h))}</td><td>${sgn(l, 2, '%')}</td></tr>
+</tbody></table>
+<p class="note">ارتفاع سعر الصرف يعني ضعف العملة المحلية مقابل الدولار. النسب بين آخر سعر مسجل في كل يوم، لا بين متوسطات اليوم.</p>`);
+  }
+
+  // 2) The last ten recorded days, newest first, ending at this page's day.
+  const from = Math.max(0, i - 9);
+  const rows = [];
+  for (let j = i; j >= from; j--) {
+    const dd = days[j], hh = hist[dd], pp = j > 0 ? hist[days[j - 1]] : null;
+    const dl = pp ? sgn(pctOf(k21of(hh), k21of(pp)), 2, '%') : '—';
+    const dx = pp ? sgn(pctOf(hh.xau, pp.xau), 2, '%') : '—';
+    rows.push(`<tr><td style="white-space:nowrap">${dd}</td><td class="n">${money(k21of(hh))}</td><td>${dl}</td><td class="n">$${fmt(hh.xau, 2)}</td><td>${dx}</td></tr>`);
+  }
+  out.push(`<h2>آخر ${rows.length} ${rows.length === 1 ? 'يوم مسجل' : 'أيام مسجلة'}</h2>
+<div style="overflow-x:auto"><table class="cmp"><thead><tr><th>اليوم</th><th>عيار 21 (${sy})</th><th>تغيّر عيار 21</th><th>الأونصة ($)</th><th>تغيّر الأونصة</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`);
+
+  // 3) Where today's price sits inside the recorded range for this market.
+  const win = days.slice(0, i + 1);
+  const vals = win.map((x) => ({ d: x, v: k21of(hist[x]) }));
+  const hi = vals.reduce((a, b) => (b.v > a.v ? b : a));
+  const lo = vals.reduce((a, b) => (b.v < a.v ? b : a));
+  const avg = vals.reduce((s, x) => s + x.v, 0) / vals.length;
+  const today = k21of(h);
+  const above = vals.filter((x) => x.v < today).length;
+  const below = vals.filter((x) => x.v > today).length;
+  out.push(`<h2>موقع سعر اليوم بين ${win.length} يومًا مسجلة</h2>
+<p>من ${arDate(win[0])} إلى ${arDate(d)}، كان أعلى سعر مسجل لجرام عيار 21 ${money(hi.v)} يوم ${arDate(hi.d)}، وأدنى سعر ${money(lo.v)} يوم ${arDate(lo.d)}، والمتوسط ${money(avg)}. سعر اليوم ${money(today)} أعلى من أسعار ${above} من الأيام المسجلة وأقل من ${below} منها، وهو أقل من أعلى سعر بـ${fmt(Math.abs(pctOf(today, hi.v)), 2)}% وأعلى من أدنى سعر بـ${fmt(Math.abs(pctOf(today, lo.v)), 2)}%.</p>`);
+
+  // 3b) The biggest single-day move inside the window, and how many days rose or fell.
+  const moves = [];
+  for (let j = 1; j < win.length; j++) moves.push({ d: win[j], v: k21of(hist[win[j]]) - k21of(hist[win[j - 1]]) });
+  if (moves.length > 1) {
+    const big = moves.reduce((a, b) => (Math.abs(b.v) > Math.abs(a.v) ? b : a));
+    const k = win.indexOf(big.d);
+    const up = moves.filter((m) => m.v > 0).length, down = moves.filter((m) => m.v < 0).length, flat = moves.length - up - down;
+    out.push(`<h2>أكبر حركة يومية في الفترة</h2>
+<p>أكبر تغيّر في يوم واحد بين ${arDate(win[0])} و${arDate(d)} كان يوم ${arDate(big.d)}: ${big.v > 0 ? 'ارتفاع' : 'انخفاض'} ${money(Math.abs(big.v))} للجرام عيار 21 (${fmt(Math.abs(pctOf(k21of(hist[big.d]), k21of(hist[win[k - 1]]))), 2)}%). من ${moves.length} حركة يومية مسجلة، ${up} يومًا صاعدًا و${down} هابطًا${flat ? ` و${flat} دون تغيير` : ''}.</p>`);
+  }
+
+  // 4) Change over longer spans, for both the local gram and the ounce.
+  const spans = [['٣ أيام', 3], ['٧ أيام', 7], ['منذ البداية', null]];
+  const hrows = [];
+  for (const [label, n] of spans) {
+    const ref = n == null ? days[0] : days[i - n];
+    if (!ref || ref === d) continue;
+    const rh = hist[ref];
+    hrows.push(`<tr><td style="white-space:nowrap">${label}<span class="note" style="display:block;font-size:11px">${ref}</span></td><td class="n">${money(k21of(rh))}</td><td>${sgn(pctOf(today, k21of(rh)), 2, '%')}</td></tr>`);
+  }
+  if (hrows.length) out.push(`<h2>التغير على مدى أطول</h2>
+<div style="overflow-x:auto"><table class="cmp"><thead><tr><th>المقارنة مع</th><th>عيار 21 يومها (${sy})</th><th>تغيّر عيار 21</th></tr></thead><tbody>${hrows.join('')}</tbody></table></div>`);
+
+  return out.join('\n');
+}
+
+function countryInsights(c, slug, hist, days) {
+  const sy = c.sym, dec = c.dec, rd = rateDigits(c);
+  const money = (v) => `${fmt(v, dec)} ${sy}`;
+  const last = days[days.length - 1], first = days[0];
+  const h = hist[last], f0 = hist[first];
+  const rate = rateOf(h), rate0 = rateOf(f0);
+  const vals = days.map((d) => k21of(hist[d]));
+  const hi = days.map((d) => ({ d, v: k21of(hist[d]) })).reduce((a, b) => (b.v > a.v ? b : a));
+  const lo = days.map((d) => ({ d, v: k21of(hist[d]) })).reduce((a, b) => (b.v < a.v ? b : a));
+  const avg = vals.reduce((s, v) => s + v, 0) / vals.length;
+  const chgL = pctOf(k21of(h), k21of(f0)), chgX = pctOf(h.xau, f0.xau), chgR = pctOf(rate, rate0);
+  const rates = days.map((d) => rateOf(hist[d])).filter((r) => r > 0);
+  const rMin = Math.min(...rates), rMax = Math.max(...rates), rRange = pctOf(rMax, rMin);
+  const usdGram = h.g24 / rate;
+
+  const rows = days.slice().reverse().map((d, idx, arr) => {
+    const hh = hist[d];
+    const prevDay = days[days.indexOf(d) - 1];
+    const dl = prevDay ? sgn(pctOf(k21of(hh), k21of(hist[prevDay])), 2, '%') : '—';
+    return `<tr><td style="white-space:nowrap">${d}</td><td class="n">${money(k21of(hh))}</td><td>${dl}</td><td class="n">$${fmt(hh.xau, 2)}</td></tr>`;
+  }).join('');
+
+  const karatRows = [24, 22, 21, 18].map((k) => {
+    const v = h.g24 * k / 24;
+    const d = v - h.g24;
+    return `<tr><td>عيار ${k}</td><td class="n">${money(v)}</td><td class="n">${Math.abs(d) < 0.5 * Math.pow(10, -dec) ? '—' : sgn(d, dec)}</td><td>${Math.abs(d) < 0.5 * Math.pow(10, -dec) ? '—' : sgn(pctOf(v, h.g24), 2, '%')}</td></tr>`;
+  }).join('');
+
+  const currencyLine = rRange < 0.05
+    ? `سعر الصرف ثابت عند ${fmt(rate, rd)} ${c.cur} للدولار طوال الفترة المسجلة، فالسعر المحلي يتحرك مع الأونصة العالمية بنفس النسبة: تغيّر الاثنان ${sgn(chgL, 2, '%')} تقريبًا. لا يظهر فرق بين السعر بالدولار والسعر بالعملة المحلية إلا إذا تغيّر سعر الصرف.`
+    : rRange < 1
+    ? `سعر الصرف المسجل تراوح بين ${fmt(rMin, rd)} و${fmt(rMax, rd)} ${c.cur} للدولار، أي بنطاق ${fmt(rRange, 2)}% فقط: العملة شبه ثابتة مقابل الدولار في هذه الفترة، ولذلك يتبع سعر الجرام المحلي الأونصة العالمية تقريبًا. تحركت الأونصة ${sgn(chgX, 2, '%')} وتحرك السعر المحلي ${sgn(chgL, 2, '%')}، والفارق بينهما ${fmt(Math.abs(chgL - chgX), 2)} نقطة مئوية.`
+    : `سعر الصرف المسجل تراوح بين ${fmt(rMin, rd)} و${fmt(rMax, rd)} ${c.cur} للدولار، أي بنطاق ${fmt(rRange, 2)}%: العملة المحلية تحركت خلال الفترة، فجزء من حركة سعر الذهب المحلي مصدره سعر الصرف لا الأونصة. تحركت الأونصة ${sgn(chgX, 2, '%')}، والسعر المحلي ${sgn(chgL, 2, '%')}، وسعر الصرف ${sgn(chgR, 2, '%')}.`;
+
+  return `<!--ay-insights:start-->
+<section class="section" id="ay-country-history" aria-label="سعر الذهب في ${c.name} يومًا بيوم">
+  <div class="section-head"><h2>سعر الذهب في ${c.name} خلال ${days.length} يومًا مسجلة</h2><span class="hint">من ${arDate(first)} إلى ${arDate(last)}</span></div>
+  <p>من ${arDate(first)} إلى ${arDate(last)}، انتقل جرام عيار 21 في ${c.name} من ${money(k21of(f0))} إلى ${money(k21of(h))} (${sgn(chgL, 2, '%')})، وانتقلت الأونصة من $${fmt(f0.xau, 2)} إلى $${fmt(h.xau, 2)} (${sgn(chgX, 2, '%')}). أعلى سعر مسجل لعيار 21 في الفترة ${money(hi.v)} يوم ${arDate(hi.d)}، وأدنى سعر ${money(lo.v)} يوم ${arDate(lo.d)}، والمتوسط ${money(avg)}. سعر آخر يوم مسجل ${money(k21of(h))} ${pctOf(k21of(h), avg) >= 0 ? 'أعلى' : 'أقل'} من المتوسط بـ ${fmt(Math.abs(pctOf(k21of(h), avg)), 2)}%.</p>
+  <div class="compare-table-wrap"><table class="compare-table"><thead><tr><th>اليوم</th><th>عيار 21 (${sy})</th><th>تغيّر يومي</th><th>الأونصة ($)</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <h2>الذهب مقابل العملة</h2>
+  <p>${currencyLine}</p>
+  <h2>الفرق بين العيارات بال${sy}</h2>
+  <div class="compare-table-wrap"><table class="compare-table"><thead><tr><th>العيار</th><th>سعر الجرام</th><th>الفرق عن عيار 24</th><th>نسبة الفرق</th></tr></thead><tbody>${karatRows}</tbody></table></div>
+  <p>الفرق بين العيارات فرق نقاء فقط: عيار 21 أرخص من عيار 24 بـ ${money(h.g24 - h.g24 * 21 / 24)} للجرام، وعيار 18 أرخص من عيار 21 بـ ${money(h.g24 * 21 / 24 - h.g24 * 18 / 24)}. أي فرق إضافي في فاتورة الصاغة هو مصنعية ودمغة وضرائب، وليست قيمة ذهب.</p>
+  <h2>الجرام بالدولار</h2>
+  <p>جرام عيار 24 يساوي ${fmt(usdGram, 2)} دولار، وهو سعر الأونصة ($${fmt(h.xau, 2)}) مقسومًا على 31.1034768 جرامًا ومضروبًا في سعر الصرف (${fmt(rate, rd)}). لأن كل الأسعار هنا مبنية على السعر العالمي نفسه، لا يظهر فرق بين سوق عربي وآخر إلا من سعر الصرف؛ فرق السعر الحقيقي عند الصاغة هو المصنعية والضريبة، وهي خارج هذه الأرقام.</p>
+  <p><a href="/gold-price/${slug}/archive/">أرشيف ${c.name} يومًا بيوم</a> · <a href="/gold-price/${slug}/${last}/">سعر ${c.name} يوم ${arDate(last)}</a> · <a href="/news/">أخبار الذهب والعملات</a></p>
+</section>
+<!--ay-insights:end-->`;
+}
+
 for (const [slug, { c, hist, days }] of Object.entries(built)) {
   const k21 = (h) => h.g24 * 21 / 24;
   const off = OFFICIAL.has(slug);
@@ -349,11 +489,7 @@ ${slug !== 'egypt' && i === 0 ? '' : `<tr><td>أول سعر مسجل في الي
 <tr><td>سعر الدولار (${c.cur})</td><td class="n">${fmt(rate, c.dec > 2 ? 4 : 2)}</td></tr>
 </tbody></table>`;
     if (hasHL) move += `<p class="note">الأعلى والأدنى مأخوذان من أسعار الأونصة المسجلة تقريبًا كل نصف ساعة خلال اليوم بتوقيت القاهرة، وقد يكون الحد الفعلي أبعد قليلًا بين تسجيلين. سعر الجرام المحلي محسوب بسعر الصرف المسجل لهذا اليوم.</p>`;
-    const parts = [];
-    const wkG = hist[dayMinus(d, 7)];
-    if (h.xauWk && h.xauClose) parts.push(`الأونصة بالدولار: ${chgWords(h.xauClose, h.xauWk.c, 2, 'دولارًا')} مقارنة بآخر سعر مسجل يوم ${arDate(h.xauWk.d)}.`);
-    if (wkG) parts.push(`جرام عيار 21 بالعملة المحلية: ${chgWords(k21(h), k21(wkG), c.dec, c.sym)} مقارنة بيوم ${arDate(dayMinus(d, 7))}.`);
-    const week = parts.length ? `<h2>خلال أسبوع</h2><ul>${parts.map(x => `<li>${x}</li>`).join('')}</ul>` : '';
+    const extras = dailyExtras(c, slug, hist, days, i);
     const h1 = `سعر الذهب في ${c.name} يوم ${arDate(d)}`;
     const url = `${base}/${d}/`;
     const body = `<h1>${h1}</h1>
@@ -362,7 +498,7 @@ ${off ? `<p class="note" style="border-right:3px solid #e9b949;padding-right:10p
 <p>${l1}${l2}</p>
 ${pricesTable(c, slug, h, p)}
 ${move}
-${parts.length ? week : ''}
+${extras}
 <a class="cta" href="/gold-price/${slug}/">الأسعار الحية والحاسبات: سعر الذهب في ${c.name} اليوم</a>
 <div class="nav"><span>${prevD ? `<a href="${`/gold-price/${slug}/${prevD}/`}">→ ${prevD}</a>` : ''}</span><span><a href="/gold-price/${slug}/archive/">كل الأيام</a> · <a href="/news/">الأخبار</a></span><span>${nextD ? `<a href="/gold-price/${slug}/${nextD}/">${nextD} ←</a>` : ''}</span></div>
 <p class="note">يعرض هذا الأرشيف الأسعار المسجلة في اليوم. السعر الفعلي عند الصاغة يختلف بحسب المصنعية والدمغة والتاجر.</p>`;
@@ -379,11 +515,40 @@ ${parts.length ? week : ''}
         { '@type': 'ListItem', position: 3, name: h1, item: url }] }];
     writeIfChanged(path.join(root, 'gold-price', slug, d, 'index.html'), shell({ title: `${h1} | عيار`, desc, canonical: url, body, ld }));
   });
+  // 2a) Country page: the same recorded numbers as a readable section, kept between markers
+  const hubFile = path.join(root, 'gold-price', slug, 'index.html');
+  if (fs.existsSync(hubFile)) {
+    let hub = fs.readFileSync(hubFile, 'utf8');
+    const block = countryInsights(c, slug, hist, days);
+    const marked = /<!--ay-insights:start-->[\s\S]*?<!--ay-insights:end-->/;
+    if (marked.test(hub)) hub = hub.replace(marked, () => block);
+    else {
+      const anchor = '<section class="seo-country-intro"';
+      const at = hub.indexOf(anchor);
+      if (at === -1) console.log('no insights anchor in', slug);
+      else hub = hub.slice(0, at) + block + '\n' + hub.slice(at);
+    }
+    writeIfChanged(hubFile, hub);
+  }
+  const av = days.map((d) => k21(hist[d]));
+  const aHi = days.map((d) => ({ d, v: k21(hist[d]) })).reduce((a, b) => (b.v > a.v ? b : a));
+  const aLo = days.map((d) => ({ d, v: k21(hist[d]) })).reduce((a, b) => (b.v < a.v ? b : a));
+  const aAvg = av.reduce((x, y) => x + y, 0) / av.length;
+  const moves = [];
+  for (let j = 1; j < days.length; j++) moves.push({ d: days[j], v: k21(hist[days[j]]) - k21(hist[days[j - 1]]) });
+  const bigMove = moves.length ? moves.reduce((a, b) => (Math.abs(b.v) > Math.abs(a.v) ? b : a)) : null;
+  const upDays = moves.filter((m) => m.v > 0).length, downDays = moves.filter((m) => m.v < 0).length;
+  const aFirst = hist[days[0]], aLast = hist[days[days.length - 1]];
+  const aChg = pctOf(k21(aLast), k21(aFirst)), aXchg = pctOf(aLast.xau, aFirst.xau);
+  const aRate = rateOf(aLast), aRate0 = rateOf(aFirst);
+  const summary = `<h2>خلاصة الفترة</h2>
+<p>يغطي الأرشيف ${days.length} يومًا مسجلة، من ${arDate(days[0])} إلى ${arDate(days[days.length - 1])}. انتقل جرام عيار 21 من ${fmt(k21(aFirst), c.dec)} إلى ${fmt(k21(aLast), c.dec)} ${c.sym} (${sgn(aChg, 2, '%')})، بينما انتقلت الأونصة من $${fmt(aFirst.xau, 2)} إلى $${fmt(aLast.xau, 2)} (${sgn(aXchg, 2, '%')})، وسعر الدولار من ${fmt(aRate0, rateDigits(c))} إلى ${fmt(aRate, rateDigits(c))} ${c.sym} (${sgn(pctOf(aRate, aRate0), 2, '%')}). أعلى سعر مسجل ${fmt(aHi.v, c.dec)} ${c.sym} يوم ${arDate(aHi.d)}، وأدنى سعر ${fmt(aLo.v, c.dec)} ${c.sym} يوم ${arDate(aLo.d)}، والمتوسط ${fmt(aAvg, c.dec)} ${c.sym}. من ${moves.length} حركة يومية، ${upDays} يومًا صاعدًا و${downDays} هابطًا${bigMove ? `، وأكبرها يوم ${arDate(bigMove.d)} بمقدار ${fmt(Math.abs(bigMove.v), c.dec)} ${c.sym} (${fmt(Math.abs(pctOf(k21(hist[bigMove.d]), k21(hist[days[days.indexOf(bigMove.d) - 1]]))), 2)}%)` : ''}.</p>`;
   const list = days.slice().reverse().map(d => `<li><a href="/gold-price/${slug}/${d}/">${arDate(d)}</a> · عيار 21: ${fmt(k21(hist[d]), c.dec)} ${c.sym}</li>`).join('\n');
   const abody = `<h1>سعر الذهب في ${c.name} يومًا بيوم</h1>
 <p class="sub">أرشيف يومي لسعر جرام الذهب بعملة ${c.name} (${c.cur})، يبدأ من ${arDate(days[0])}.</p>
 ${off ? `<p class="note" style="border-right:3px solid #e9b949;padding-right:10px"><b>تنبيه حول سعر الصرف:</b> ${OFFICIAL_NOTE}</p>` : ''}
 ${pricesTable(c, slug, hist[days[days.length - 1]], null)}
+${summary}
 <ul class="days">${list}</ul>
 <a class="cta" href="/gold-price/${slug}/">سعر الذهب اليوم في ${c.name} (مباشر)</a> <a href="/news/">أخبار الذهب والعملات</a>`;
   writeIfChanged(path.join(root, 'gold-price', slug, 'archive', 'index.html'), shell({
