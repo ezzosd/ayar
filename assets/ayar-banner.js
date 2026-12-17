@@ -1,4 +1,15 @@
 (() => {
+  // Owner decision, Dec 17 2026: Adsterra is off on ayargo.com ("وقف ادستيرا في عيار").
+  // The network rotated creatives that took over the whole tab with no click (a MELBET
+  // gambling page), and an ad that redirects a visitor fails an AdSense review. While this
+  // is false nothing loads at all: no unit script, no iframe, and no empty box is reserved,
+  // so the pages keep their normal length instead of showing blank ad space.
+  const ADS_ENABLED = false;
+  if (!ADS_ENABLED) {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-banner]'), slot => { slot.hidden = true; });
+    return;
+  }
+
   // A country page ships one banner, above the bullion section. The owner asked for a second
   // one under the price table; the same page exists for every market in three languages, so
   // the extra slot is created here instead of being hand-copied into 36 HTML files.
@@ -22,9 +33,6 @@
   // them inside an iframe served from ads.ayargo.com, and the network never drew a creative
   // inside that frame, so no ad appeared at all. Adsterra's script builds the frame it needs
   // itself, so nothing here has to host one.
-  const ADS_ENABLED = true;
-  if (!ADS_ENABLED) { slots.forEach(slot => { slot.hidden = true; }); return; }
-
   // Owner decision, Dec 16 2026: the 320x50 mobile unit is off. In testing it redirected a
   // whole tab to a betting page with no click, so only the 728x90 desktop unit runs for now.
   const UNITS = [
