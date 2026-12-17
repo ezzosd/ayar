@@ -37,6 +37,28 @@
   const queue = [];
   let running = false;
 
+  // A slot that appears after the reader has started reading pushes the page down and shows
+  // up as layout shift. The unit's box is reserved before the network is asked for a creative,
+  // so the ad fills space that already exists; an unfilled unit collapses the box again.
+  const DESKTOP_MIN = 768;
+  function reserve(slot, size) {
+    slot.hidden = false;
+    slot.style.visibility = 'hidden';
+    slot.style.height = size.height + 'px';
+    slot.style.minHeight = size.height + 'px';
+    slot.style.maxWidth = size.width + 'px';
+    slot.style.margin = '16px auto';
+  }
+  function reveal(slot) { slot.style.visibility = 'visible'; }
+  function collapse(slot) {
+    slot.hidden = true;
+    slot.style.visibility = '';
+    slot.style.height = '';
+    slot.style.minHeight = '';
+    slot.style.maxWidth = '';
+    slot.style.margin = '';
+  }
+
   // A creative counts as painted only when an image with real pixels exists in the slot or in
   // the frame the network created there. A frame that stays blank does not count, so an
   // unfilled ad leaves no empty box on the page.
@@ -60,9 +82,9 @@
     const slot = queue.shift();
     if (!slot) { running = false; return; }
     const size = UNITS.find(item => item.width <= document.documentElement.clientWidth * .92);
-    if (!size) { drawNext(); return; }
+    if (!size) { collapse(slot); drawNext(); return; }
     slot.textContent = '';
-    slot.hidden = true;
+    reserve(slot, size);
     // Adsterra reads this global when its script runs, so the units load one at a time.
     window.atOptions = { key: size.key, format: 'iframe', height: size.height, width: size.width, params: {} };
     const script = document.createElement('script');
@@ -76,8 +98,8 @@
       clearTimeout(timer);
       let filled = false;
       try { filled = painted(slot); } catch (e) { filled = false; }
-      if (filled) slot.hidden = false;
-      else { slot.textContent = ''; slot.hidden = true; }
+      if (filled) reveal(slot);
+      else { slot.textContent = ''; collapse(slot); }
       drawNext();
     }
     const poll = setInterval(() => {
@@ -99,6 +121,10 @@
 
   // Each slot asks for its unit only when the reader comes near it, so the banners never hold
   // up the first screen: the script is deferred and a slot keeps no space until an ad paints.
+  // Reserve the desktop unit's box up front; mobile has no unit, so it keeps no space at all.
+  const desktopUnit = UNITS.find(item => item.width <= document.documentElement.clientWidth * .92);
+  if (desktopUnit) slots.forEach(slot => reserve(slot, desktopUnit));
+
   slots.forEach(slot => {
     const anchor = slot.nextElementSibling || slot.parentElement || slot;
     if ('IntersectionObserver' in window) {

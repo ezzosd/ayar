@@ -27,6 +27,7 @@ const COUNTRIES = {
 const KARATS = [
   { k: 24, purity: '99.9%' }, { k: 22, purity: '91.6%' },
   { k: 21, purity: '87.5%', popular: true }, { k: 18, purity: '75.0%' },
+  { k: 14, purity: '58.3%' }, { k: 12, purity: '50.0%' },
 ];
 
 const res = await fetch(API, { headers: { 'user-agent': 'ayargo-prerender' } });
@@ -383,18 +384,36 @@ function dailyExtras(c, slug, hist, days, i) {
   const today = k21of(h);
   const above = vals.filter((x) => x.v < today).length;
   const below = vals.filter((x) => x.v > today).length;
-  out.push(`<h2>موقع سعر اليوم بين ${win.length} يومًا مسجلة</h2>
+  if (win.length >= 3) out.push(`<h2>موقع سعر اليوم بين ${win.length} يومًا مسجلة</h2>
 <p>من ${arDate(win[0])} إلى ${arDate(d)}، كان أعلى سعر مسجل لجرام عيار 21 ${money(hi.v)} يوم ${arDate(hi.d)}، وأدنى سعر ${money(lo.v)} يوم ${arDate(lo.d)}، والمتوسط ${money(avg)}. سعر اليوم ${money(today)} أعلى من أسعار ${above} من الأيام المسجلة وأقل من ${below} منها، وهو أقل من أعلى سعر بـ${fmt(Math.abs(pctOf(today, hi.v)), 2)}% وأعلى من أدنى سعر بـ${fmt(Math.abs(pctOf(today, lo.v)), 2)}%.</p>`);
 
   // 3b) The biggest single-day move inside the window, and how many days rose or fell.
   const moves = [];
   for (let j = 1; j < win.length; j++) moves.push({ d: win[j], v: k21of(hist[win[j]]) - k21of(hist[win[j - 1]]) });
-  if (moves.length > 1) {
+  if (moves.length > 1 && win.length >= 3) {
     const big = moves.reduce((a, b) => (Math.abs(b.v) > Math.abs(a.v) ? b : a));
     const k = win.indexOf(big.d);
     const up = moves.filter((m) => m.v > 0).length, down = moves.filter((m) => m.v < 0).length, flat = moves.length - up - down;
     out.push(`<h2>أكبر حركة يومية في الفترة</h2>
 <p>أكبر تغيّر في يوم واحد بين ${arDate(win[0])} و${arDate(d)} كان يوم ${arDate(big.d)}: ${big.v > 0 ? 'ارتفاع' : 'انخفاض'} ${money(Math.abs(big.v))} للجرام عيار 21 (${fmt(Math.abs(pctOf(k21of(hist[big.d]), k21of(hist[win[k - 1]]))), 2)}%). من ${moves.length} حركة يومية مسجلة، ${up} يومًا صاعدًا و${down} هابطًا${flat ? ` و${flat} دون تغيير` : ''}.</p>`);
+  }
+
+  // 3c) Karat spread for the very first days of a series, where the rolling tables are still short.
+  if (win.length < 5) {
+    const krows = [24, 22, 21, 18, 14, 12].map((k) => {
+      const v = h.g24 * k / 24, d0 = v - h.g24;
+      return `<tr><td>عيار ${k}</td><td class="n">${money(v)}</td><td class="n">${Math.abs(d0) < 0.5 * Math.pow(10, -dec) ? '—' : sgn(d0, dec)}</td><td>${Math.abs(d0) < 0.5 * Math.pow(10, -dec) ? '—' : sgn(pctOf(v, h.g24), 2, '%')}</td></tr>`;
+    }).join('');
+    out.push(`<h2>الفرق بين العيارات في هذا اليوم</h2>
+<div style="overflow-x:auto"><table class="cmp"><thead><tr><th>العيار</th><th>سعر الجرام (${sy})</th><th>الفرق عن عيار 24</th><th>نسبة الفرق</th></tr></thead><tbody>${krows}</tbody></table></div>
+<p>الفرق بين العيارات فرق نقاء فقط، وليس فرقًا في قيمة الذهب نفسه: الجرام عيار 24 أنقى ما يُتعامل به، وكل عيار أقل يأخذ نسبة نقائه من الـ24. أي مبلغ إضافي في فاتورة الصاغة فوق هذه الأرقام هو مصنعية ودمغة وضرائب.</p>`);
+  }
+
+  // 3d) Show the arithmetic behind the day's number, step by step.
+  if (win.length < 5) {
+    const usdGram = h.xau / GRAM_PER_OZ;
+    out.push(`<h2>كيف حُسب هذا الرقم</h2>
+<p>الخطوات التي بُني عليها سعر اليوم، بنفس أرقامه: سعر أونصة الذهب $${fmt(h.xau, 2)} مقسومًا على 31.1034768 جرامًا في الأونصة = $${fmt(usdGram, 2)} لجرام عيار 24 بالدولار. ضربناه في سعر الدولار ${fmt(rate, rd)} ${sy} = ${money(h.g24)} لجرام عيار 24. ثم ${money(k21of(h))} لعيار 21 بعد ضربه في 21/24، لأن عيار 21 يحمل 87.5% من الذهب الخالص. لا يدخل في أي خطوة من هذه الخطوات مصنعية أو دمغة أو ضريبة، ولهذا قد يزيد ما تدفعه عند الصاغة على هذه الأرقام.</p>`);
   }
 
   // 4) Change over longer spans, for both the local gram and the ounce.
@@ -408,6 +427,19 @@ function dailyExtras(c, slug, hist, days, i) {
   }
   if (hrows.length) out.push(`<h2>التغير على مدى أطول</h2>
 <div style="overflow-x:auto"><table class="cmp"><thead><tr><th>المقارنة مع</th><th>عيار 21 يومها (${sy})</th><th>تغيّر عيار 21</th></tr></thead><tbody>${hrows.join('')}</tbody></table></div>`);
+
+  // 5) The same day in the other markets the site tracks, for a like-for-like comparison.
+  const others = Object.entries(built)
+    .filter(([s2, b]) => s2 !== slug && b.hist[d])
+    .map(([s2, b]) => ({ slug: s2, c: b.c, h: b.hist[d] }))
+    .map((x) => ({ ...x, v: k21of(x.h), usd: x.h.g24 / rateOf(x.h) }))
+    .sort((a, b) => b.usd - a.usd);
+  if (others.length) {
+    const rows = others.map((x) => `<tr><td><a href="/gold-price/${x.slug}/${d}/">${x.c.name}</a></td><td class="n">${fmt(x.v, x.c.dec)} ${x.c.sym}</td><td class="n">${fmt(rateOf(x.h), rateDigits(x.c))}</td><td class="n">$${fmt(x.usd, 2)}</td></tr>`).join('');
+    out.push(`<h2>نفس اليوم في الأسواق العربية الأخرى</h2>
+<div style="overflow-x:auto"><table class="cmp"><thead><tr><th>السوق</th><th>عيار 21 محليًا</th><th>عملته للدولار</th><th>عيار 21 بالدولار</th></tr></thead><tbody>${rows}</tbody></table></div>
+<p class="note">السعر بالدولار لكل سوق محسوب من نفس سعر الأونصة مقسومًا على 31.1034768، ولذلك يتقارب بين الأسواق؛ الفرق في السعر المحلي مصدره سعر الصرف في كل بلد. الرابط في كل صف يفتح سجل ذلك اليوم في السوق المذكور.</p>`);
+  }
 
   return out.join('\n');
 }
