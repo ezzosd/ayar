@@ -11,18 +11,18 @@ const SITE = 'https://ayargo.com';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 
 const COUNTRIES = {
-  egypt: { name: 'مصر', cur: 'EGP', sym: 'ج.م', dec: 2 },
-  'saudi-arabia': { name: 'السعودية', cur: 'SAR', sym: 'ر.س', dec: 2 },
-  uae: { name: 'الإمارات', cur: 'AED', sym: 'د.إ', dec: 2 },
-  bahrain: { name: 'البحرين', cur: 'BHD', sym: 'د.ب', dec: 3 },
-  iraq: { name: 'العراق', cur: 'IQD', sym: 'د.ع', dec: 0 },
-  kuwait: { name: 'الكويت', cur: 'KWD', sym: 'د.ك', dec: 3 },
-  qatar: { name: 'قطر', cur: 'QAR', sym: 'ر.ق', dec: 2 },
-  oman: { name: 'عُمان', cur: 'OMR', sym: 'ر.ع', dec: 3 },
-  jordan: { name: 'الأردن', cur: 'JOD', sym: 'د.أ', dec: 3 },
-  algeria: { name: 'الجزائر', cur: 'DZD', sym: 'دج', dec: 2 },
-  morocco: { name: 'المغرب', cur: 'MAD', sym: 'د.م', dec: 2 },
-  sudan: { name: 'السودان', cur: 'SDG', sym: 'ج.س', dec: 2 },
+  egypt: { name: 'مصر', cur: 'EGP', sym: 'ج.م', dec: 2, tax: 0.14, manuf: 0.07, bidSpread: 0.03 },
+  'saudi-arabia': { name: 'السعودية', cur: 'SAR', sym: 'ر.س', dec: 2, tax: 0, manuf: 0.02, bidSpread: 0.02 },
+  uae: { name: 'الإمارات', cur: 'AED', sym: 'د.إ', dec: 2, tax: 0.05, manuf: 0.02, bidSpread: 0.02 },
+  bahrain: { name: 'البحرين', cur: 'BHD', sym: 'د.ب', dec: 3, tax: 0, manuf: 0.02, bidSpread: 0.02 },
+  iraq: { name: 'العراق', cur: 'IQD', sym: 'د.ع', dec: 0, tax: 0, manuf: 0.03, bidSpread: 0.03 },
+  kuwait: { name: 'الكويت', cur: 'KWD', sym: 'د.ك', dec: 3, tax: 0, manuf: 0.02, bidSpread: 0.02 },
+  qatar: { name: 'قطر', cur: 'QAR', sym: 'ر.ق', dec: 2, tax: 0, manuf: 0.02, bidSpread: 0.02 },
+  oman: { name: 'عُمان', cur: 'OMR', sym: 'ر.ع', dec: 3, tax: 0, manuf: 0.02, bidSpread: 0.02 },
+  jordan: { name: 'الأردن', cur: 'JOD', sym: 'د.أ', dec: 3, tax: 0.16, manuf: 0.03, bidSpread: 0.03 },
+  algeria: { name: 'الجزائر', cur: 'DZD', sym: 'دج', dec: 2, tax: 0, manuf: 0.03, bidSpread: 0.03 },
+  morocco: { name: 'المغرب', cur: 'MAD', sym: 'د.م', dec: 2, tax: 0, manuf: 0.03, bidSpread: 0.03 },
+  sudan: { name: 'السودان', cur: 'SDG', sym: 'ج.س', dec: 2, tax: 0, manuf: 0.03, bidSpread: 0.03 },
 };
 const KARATS = [
   { k: 24, purity: '99.9%' }, { k: 22, purity: '91.6%' },
@@ -81,15 +81,20 @@ const symL = (L, c) => L === 'ar' ? c.sym : c.cur;
 
 function karatCards(f, c, L = 'ar') {
   const T = LOC[L];
-  return KARATS.map(k => `
+  return KARATS.map(k => {
+    const gram = f.g24 * k.k / 24;
+    const sell = gram * (1 - (c.bidSpread ?? 0.02));
+    const buy = gram * (1 + (c.manuf ?? 0) * (1 + (c.tax ?? 0)));
+    return `
       <article class="card karat${k.popular ? ' is-popular' : ''}" data-k="${k.k}">
         <div class="k-top"><span class="k-label">${T.label}</span><span class="k-num">${k.k}</span>${k.popular ? `<span class="tag">${T.pop}</span>` : ''}</div>
-        <p class="price">${fmtL(L, f.g24 * k.k / 24, c.dec)} ${symL(L, c)}</p><p class="unit">${T.unit(k.purity)}</p>
+        <p class="price">${fmtL(L, gram, c.dec)} ${symL(L, c)}</p><p class="unit">${T.unit(k.purity)}</p>
         <div class="bid-ask">
-          <div class="bid-ask-row sell"><span>${T.sell}</span><strong class="v-sell">—</strong></div>
-          <div class="bid-ask-row buy"><span>${T.buy}</span><strong class="v-buy">—</strong></div>
+          <div class="bid-ask-row sell"><span>${T.sell}</span><strong class="v-sell">${fmtL(L, sell, c.dec)} ${symL(L, c)}</strong></div>
+          <div class="bid-ask-row buy"><span>${T.buy}</span><strong class="v-buy">${fmtL(L, buy, c.dec)} ${symL(L, c)}</strong></div>
         </div>
-      </article>`).join('');
+      </article>`;
+  }).join('');
 }
 
 const FX_NOTE_SLUGS = new Set(['algeria']);
@@ -178,6 +183,53 @@ for (const L of ['ar', 'en', 'fr']) for (const [slug, c] of Object.entries(COUNT
   writeIfChanged(file, html);
 }
 
+// Static calculator fallbacks use the same defaults and country margins as the browser app.
+function renderHomeCalculatorFallbacks(html, L, c, f) {
+  const money = value => `${fmtL(L, value, c.dec)} ${symL(L, c)}`;
+  const gram21 = f.g24 * 21 / 24;
+
+  // Main calculator defaults: 10 g, 21K, 7% workmanship.
+  const base = gram21 * 10;
+  const workmanship = base * 0.07;
+  const tax = workmanship * (c.tax || 0);
+  const buyTotal = base + workmanship + tax;
+  const sellTotal = base * (1 - (c.bidSpread || 0.02));
+  const spread = buyTotal - sellTotal;
+  const spreadPct = buyTotal > 0 ? spread / buyTotal * 100 : 0;
+  html = replaceIdText(html, 'calcBase', money(base));
+  html = replaceIdText(html, 'calcManufVal', '+' + money(workmanship));
+  html = replaceIdText(html, 'calcTaxVal', '+' + money(tax));
+  html = replaceIdText(html, 'calcBuyTotal', money(buyTotal));
+  html = replaceIdText(html, 'calcSellTotal', money(sellTotal));
+  html = replaceIdText(html, 'calcSpread', '−' + fmtL(L, spread, c.dec) + ' (' + fmtL(L, spreadPct, 1) + '%)');
+
+  // Advanced calculator defaults: 10 g, 21K, official fixed workmanship of 64.41 per gram.
+  const advancedWorkmanship = 64.41 * 10;
+  const advancedTax = advancedWorkmanship * (c.tax || 0);
+  const advancedBuy = base + advancedWorkmanship + advancedTax;
+  const advancedSell = sellTotal;
+  const advancedLoss = advancedBuy - advancedSell;
+  const advancedLossPct = advancedBuy > 0 ? advancedLoss / advancedBuy * 100 : 0;
+  html = replaceIdText(html, 'manufBase', money(base));
+  html = replaceIdText(html, 'manufManuf', '+' + money(advancedWorkmanship));
+  html = replaceIdText(html, 'manufTax', '+' + money(advancedTax));
+  html = replaceIdText(html, 'manufBuy', money(advancedBuy));
+  html = replaceIdText(html, 'manufSell', money(advancedSell));
+  html = replaceIdText(html, 'manufLoss', '−' + fmtL(L, advancedLoss, c.dec) + ' (' + fmtL(L, advancedLossPct, 1) + '%)');
+
+  // The default zakat inputs are 85 g of 21K, below the 85 g pure-gold nisab.
+  const pureWeight = 85 * 21 / 24;
+  const belowNisab = { ar: 'لم يبلغ النصاب', en: 'Below nisab', fr: 'Sous le nisab' }[L];
+  const zakatNote = {
+    ar: `النصاب: 85 جرام خالص. وزنك ${fmtL(L, pureWeight, 2)} جرام.`,
+    en: `Nisab: 85 g of pure gold. Your weight: ${fmtL(L, pureWeight, 2)} g.`,
+    fr: `Nisab : 85 g d’or pur. Votre poids : ${fmtL(L, pureWeight, 2)} g.`,
+  }[L];
+  html = replaceIdText(html, 'zakatResult', belowNisab);
+  html = replaceIdText(html, 'zakatNote', zakatNote);
+  return html;
+}
+
 // 1a) Homepage (Arabic, English, French): the default market (Egypt) in the HTML, so crawlers and the first paint see numbers
 for (const L of ['ar', 'en', 'fr']) {
   const homeFile = path.join(root, LOC[L].prefix.slice(1), 'index.html');
@@ -194,6 +246,7 @@ for (const L of ['ar', 'en', 'fr']) {
   html = html.replace(/(id="ozUsd">)[^<]*/, (_, a) => a + fmtL(L, xau, 2));
   html = stampDates(html, now.toISOString());
   html = upsertHomePageNode(html, L, LOC[L].prefix, now.toISOString());
+  html = renderHomeCalculatorFallbacks(html, L, c, f);
   writeIfChanged(homeFile, html);
 }
 
