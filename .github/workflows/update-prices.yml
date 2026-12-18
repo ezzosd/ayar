@@ -3,6 +3,11 @@ name: Update server-rendered gold prices
 # Fetches current metal prices from the Worker and writes them into the HTML,
 # then refreshes the Egypt daily pages (gold-price/egypt/YYYY-MM-DD/) and sitemap.
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/prerender.mjs'
+      - '.github/workflows/update-prices.yml'
   schedule:
     - cron: '7 */3 * * *'   # every 3 hours
   workflow_dispatch:
