@@ -752,4 +752,24 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/terms.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/terms.html"/>
   </url>
+  <url>
+    <loc>https://ayargo.com/guides/gold-small-bar-premium/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://ayargo.com/guides/allocated-unallocated-gold/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://ayargo.com/guides/regular-gold-buying-plan/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://ayargo.com/guides/silver-industrial-demand/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://ayargo.com/guides/gold-market-weekend-gap/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
 </urlset>
