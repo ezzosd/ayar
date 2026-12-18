@@ -25,8 +25,8 @@ const COUNTRIES = {
   sudan: { name: 'السودان', cur: 'SDG', sym: 'ج.س', dec: 2, tax: 0, manuf: 0.03, bidSpread: 0.03 },
 };
 const KARATS = [
-  { k: 24, purity: '99.9%' }, { k: 22, purity: '91.6%' },
-  { k: 21, purity: '87.5%', popular: true }, { k: 18, purity: '75.0%' },
+  { k: 21, purity: '87.5%', popular: true }, { k: 24, purity: '99.9%' },
+  { k: 22, purity: '91.6%' }, { k: 18, purity: '75.0%' },
   { k: 14, purity: '58.3%' }, { k: 12, purity: '50.0%' },
 ];
 
@@ -63,15 +63,15 @@ const LOCALE = { ar: 'ar-EG-u-nu-latn', en: 'en-US', fr: 'fr-FR' };
 const fmtL = (L, v, d) => new Intl.NumberFormat(L === 'ar' ? 'en-US' : LOCALE[L], { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
 const dateL = (L, iso) => new Intl.DateTimeFormat(LOCALE[L], { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' }).format(new Date(iso + 'T12:00:00Z'));
 const LOC = {
-  ar: { prefix: '', label: 'عيار', pop: 'الأكثر تداولاً', unit: p => `للجرام · نقاء ${p}`, sell: 'البيع للتاجر', buy: 'الشراء من التاجر',
+  ar: { prefix: '', label: 'عيار', pop: 'الأكثر تداولاً', unit: p => `للجرام · خام بدون مصنعية · نقاء\u00A0${p}`, sell: 'البيع للتاجر', buy: 'الشراء من التاجر',
     fx: '<b>تنبيه حول سعر الصرف:</b> الأسعار هنا محسوبة بسعر الصرف المرجعي لمصدر بيانات عيار، وليست بسعر السوق الموازية. قد يكون سعر السوق الموازية أعلى، فيختلف سعر الذهب الفعلي عن هذه الأرقام.',
     note: (n, d, t, g21, g24, g18, extra) => `أسعار ${n} بتاريخ ${d} (وقت السعر من المصدر ${t} بتوقيت القاهرة): جرام الذهب عيار 21 = ${g21}، وعيار 24 = ${g24}، وعيار 18 = ${g18}.${extra.auto ? ' تتحدث الأرقام تلقائيًا فور تحميل الصفحة.' : ''}${extra.link ? ` <a href="${extra.link}">${extra.linkText(n)}</a>` : ''}`,
     arch: n => `أسعار الذهب في ${n} يومًا بيوم`, home: 'أسعار الذهب في مصر' },
-  en: { prefix: '/en', label: 'Karat', pop: 'Most popular', unit: p => `per gram · ${p} purity`, sell: 'Sell to dealer', buy: 'Buy from dealer',
+  en: { prefix: '/en', label: 'Karat', pop: 'Most popular', unit: p => `per gram · raw, no making charge · ${p}\u00A0purity`, sell: 'Sell to dealer', buy: 'Buy from dealer',
     fx: '<b>Note on the exchange rate:</b> Prices here are calculated at the reference exchange rate used by Ayar’s data source, not the parallel-market rate. The parallel-market rate may be higher, so the actual gold price can differ from these figures.',
     note: (n, d, t, g21, g24, g18, extra) => `${n} prices on ${d} (source price time ${t} Cairo time): 21K gold per gram = ${g21}, 24K = ${g24}, 18K = ${g18}.${extra.auto ? ' Figures update automatically once the page loads.' : ''}${extra.link ? ` <a href="${extra.link}">${extra.linkText(n)}</a>` : ''}`,
     arch: n => `${n} gold prices day by day`, home: 'Gold prices in Egypt' },
-  fr: { prefix: '/fr', label: 'Carat', pop: 'Le plus courant', unit: p => `par gramme · pureté ${p}`, sell: 'Vente au négociant', buy: 'Achat chez le négociant',
+  fr: { prefix: '/fr', label: 'Carat', pop: 'Le plus courant', unit: p => `par gramme · brut, sans façon · pureté\u00A0${p}`, sell: 'Vente au négociant', buy: 'Achat chez le négociant',
     fx: '<b>Remarque sur le taux de change :</b> les prix sont calculés au taux de change de référence de la source de données d’Ayar, et non au taux du marché parallèle. Ce dernier peut être plus élevé ; le prix réel de l’or peut donc différer de ces chiffres.',
     note: (n, d, t, g21, g24, g18, extra) => `Prix de l’or – ${n}, le ${d} (heure du cours à la source ${t}, heure du Caire) : gramme d’or 21 carats = ${g21}, 24 carats = ${g24}, 18 carats = ${g18}.${extra.auto ? ' Les chiffres se mettent à jour automatiquement au chargement de la page.' : ''}${extra.link ? ` <a href="${extra.link}">${extra.linkText(n)}</a>` : ''}`,
     arch: n => `Prix de l’or – ${n}, jour après jour`, home: 'Prix de l’or en Égypte' },
@@ -97,6 +97,11 @@ function karatCards(f, c, L = 'ar') {
   }).join('');
 }
 
+const EST_NOTE = {
+  ar: 'أرقام البيع والشراء تقديرية محسوبة من سعر المعدن، وليست عروض أسعار معلنة من محلات صاغة.',
+  en: 'Buy and sell figures are estimates calculated from the metal price, not quoted prices from dealers.',
+  fr: 'Les prix d’achat et de vente sont des estimations calculées à partir du prix du métal, et non des prix affichés par des négociants.',
+};
 const FX_NOTE_SLUGS = new Set(['algeria']);
 const fxNote = L => `<p class="note" style="margin:0 0 10px;padding-inline-start:10px;border-inline-start:3px solid #e9b949;font-size:13px;line-height:1.9">${LOC[L].fx}</p>`;
 
@@ -114,7 +119,7 @@ function ssrBlock(slug, c, f, withLinks, L = 'ar') {
   const T = LOC[L];
   const extra = { auto: true, link: withLinks && L === 'ar' ? `/gold-price/${slug}/archive/` : '', linkText: T.arch };
   return `<!--ay-ssr:karats-->${FX_NOTE_SLUGS.has(slug) ? fxNote(L) : ''}${noteHtml(L, slug, c, f, extra)}<div class="grid" id="karatGrid">${karatCards(f, c, L)}
-    </div><!--/ay-ssr:karats-->`;
+    </div><p class="karat-est-note">${EST_NOTE[L]}</p><!--/ay-ssr:karats-->`;
 }
 
 // The country and home pages carry a hand-written WebPage node with no date. A price page
@@ -239,7 +244,7 @@ for (const L of ['ar', 'en', 'fr']) {
   const re = /<!--ay-ssr:home-->[\s\S]*?<!--\/ay-ssr:home-->/;
   if (!re.test(html)) continue;
   const extra = { auto: false, link: `${LOC[L].prefix}/gold-price/egypt/`, linkText: () => LOC[L].home };
-  const block = `<!--ay-ssr:home-->\n    ${noteHtml(L, 'egypt', c, f, extra)}\n    <div class="grid" id="karatGrid">${karatCards(f, c, L)}\n    </div>\n    <!--/ay-ssr:home-->`;
+  const block = `<!--ay-ssr:home-->\n    ${noteHtml(L, 'egypt', c, f, extra)}\n    <div class="grid" id="karatGrid">${karatCards(f, c, L)}\n    </div><p class="karat-est-note">${EST_NOTE[L]}</p>\n    <!--/ay-ssr:home-->`;
   html = html.replace(re, () => block);
   html = html.replace(/(id="ozLocal">)[^<]*/, (_, a) => a + fmtL(L, f.oz, c.dec));
   html = html.replace(/(id="ozCur">)[^<]*/, (_, a) => a + symL(L, c));

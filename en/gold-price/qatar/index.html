@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="Gold Price Today in Qatar | Ayar">
 <meta name="twitter:description" content="Follow today’s gold price in Qatar in Qatari riyals, including 24K, 22K, 21K and 18K gold, silver and platinum prices, and gold calculators.">
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Gold Price Today in Qatar | Ayar","url":"https://ayargo.com/en/gold-price/qatar/","inLanguage":"en","description":"Follow today’s gold price in Qatar in Qatari riyals, including 24K, 22K, 21K and 18K gold, silver and platinum prices, and gold calculators.","isPartOf":{"@type":"WebSite","name":"عيار","url":"https://ayargo.com/"},"dateModified":"2026-12-18T19:41:40.000Z"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Gold Price Today in Qatar | Ayar","url":"https://ayargo.com/en/gold-price/qatar/","inLanguage":"en","description":"Follow today’s gold price in Qatar in Qatari riyals, including 24K, 22K, 21K and 18K gold, silver and platinum prices, and gold calculators.","isPartOf":{"@type":"WebSite","name":"عيار","url":"https://ayargo.com/"},"dateModified":"2026-12-18T20:35:10.000Z"}</script>
 
 <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js" defer></script>
 
@@ -53,7 +53,7 @@
   .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
   .chips::-webkit-scrollbar{display:none}
   .chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;cursor:pointer;background:var(--surface);border:1px solid var(--line);color:var(--muted);font:inherit;font-size:13.5px;font-weight:600;transition:.2s}
-  .chip .flag{font-size:15px}
+  .chip .flag{font-size:9.5px;font-weight:800;letter-spacing:.6px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:1px 4px;line-height:1.5}
   .chip.is-active{color:#20170a;font-weight:800;border-color:transparent;background:linear-gradient(180deg,var(--gold-soft),var(--gold))}
   .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
   .toggle{font:inherit;font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:10px;cursor:pointer;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
@@ -215,7 +215,15 @@
     #goldChart{height:260px}
     #silverChart{height:200px}
     .silver-chart-wrap{height:200px}
-    .compare-table th:nth-child(4),.compare-table td:nth-child(4){display:none}
+    
+    .compare-table{min-width:0;table-layout:fixed;font-size:11.5px}
+    .compare-table th{font-size:10.5px;line-height:1.45;padding:8px 5px}
+    .bid-ask-row{font-size:10.5px;gap:4px}
+    .bid-ask-row span,.bid-ask-row strong{white-space:nowrap}
+    .compare-table th,.compare-table td{padding:8px 6px}
+    .compare-table .rank{width:30px;font-size:10px;padding-inline:2px}
+    .compare-table .country{gap:4px;font-size:11.5px;white-space:nowrap}
+    .compare-table .total-usd{font-size:12.5px}
     .form-row{grid-template-columns:1fr}
     .chart-tab{padding:5px 9px;font-size:11.5px}
     .bars-grid{grid-template-columns:repeat(2,1fr)}
@@ -225,6 +233,7 @@
     .news-grid{grid-template-columns:1fr}
   }
 
+.ayar-language-wrap{display:inline-flex;align-items:center;gap:6px;margin-inline-start:8px}.ayar-language-select{font-family:inherit;font-size:12px;font-weight:600;line-height:1.4;color:var(--text,#eef1f8);background:var(--surface,#111420);border:1px solid var(--line,#242a3d);border-radius:9px;padding:7px 9px;cursor:pointer;min-height:34px}
 </style>
 <!-- تحديثات هذه النسخة: توحيد النطاق ayargo.com، توضيح حالات البيانات الجزئية والاحتياطية، منع إطلاق التنبيه على البيانات الاحتياطية، تحسين سلامة عرض البريد والتتبع، وتوضيح أن المقارنات والحاسبات استرشادية. -->
 
@@ -250,7 +259,7 @@
 <style id="ayar-layout-stability">
     .header-meta .pill{justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     #modePill{width:132px}
-    #marketStatus{width:126px}
+    #marketStatus{display:none}
     #countryChips{min-height:42px}
     .header-meta{min-height:30px}
   </style>
@@ -265,10 +274,10 @@
       <span class="brand-text"><strong>Ayar</strong><small>Gold, Silver & News</small></span>
     </a>
     <div class="header-meta">
-      <span class="pill demo" id="modePill">…</span>
+      <span class="pill demo" id="modePill">بيانات محدثة</span>
       <span class="pill" id="marketStatus">…</span>
       <span class="updated">Last update: <time id="updatedAt">—</time></span>
-      <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false">☀️ Day mode</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false">☀️ Day mode</button><span class="ayar-language-wrap"><select id="ayar-language-select" class="ayar-language-select" aria-label="Language"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option></select></span>
     </div>
   </div>
 </header>
@@ -294,12 +303,7 @@
 
 
 
-<section class="section" id="telegramBot" aria-labelledby="botCtaTitle">
-    <div class="bot-cta">
-      <p class="bot-cta-text"><strong id="botCtaTitle">🔔 Free alerts on Telegram</strong><small>The Ayar bot sends you the gram price and alerts you when it reaches the price you want.</small></p>
-      <a class="bot-cta-btn" id="botCtaLink" href="https://t.me/AyarPricesBot?start=qa" target="_blank" rel="noopener">Open the Ayar bot</a>
-    </div>
-  </section>
+
   <style>
     .bot-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:11px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(37,160,238,.14),rgba(201,146,43,.14));border:1px solid rgba(37,160,238,.35);margin:14px 0}
     .bot-cta-text{margin:0;font-size:13.5px;line-height:1.6}
@@ -311,66 +315,73 @@
 
   <section class="section">
     <div class="section-head"><h2>Gold — price per gram</h2><span class="hint" id="priceModeHint">Spot price</span></div>
-    <!--ay-ssr:karats--><p class="ay-ssr-note" data-currency="QAR" data-gold-usd="3653.76001" data-fx="3.64" data-source-at="1797622900000" data-checked-at="1797622906063" style="margin:0 0 12px;font-size:13px;color:var(--muted)">Qatar prices on Friday, December 18, 2026 (source price time <time datetime="2026-12-18T19:41:40.000Z">21:41</time> Cairo time): 21K gold per gram = 374.15 QAR, 24K = 427.59 QAR, 18K = 320.70 QAR. <span class="ay-price-check">Price fetched on <time datetime="2026-12-18T19:41:46.063Z">Friday, December 18, 2026, 21:41</time>.</span></p><div class="grid" id="karatGrid">
+    <!--ay-ssr:karats--><p class="ay-ssr-note" data-currency="QAR" data-gold-usd="3653.040039" data-fx="3.64" data-source-at="1797626110000" data-checked-at="1797626114053" style="margin:0 0 12px;font-size:13px;color:var(--muted)">Qatar prices on Friday, December 18, 2026 (source price time <time datetime="2026-12-18T20:35:10.000Z">22:35</time> Cairo time): 21K gold per gram = 374.07 QAR, 24K = 427.51 QAR, 18K = 320.63 QAR. <span class="ay-price-check">Price fetched on <time datetime="2026-12-18T20:35:14.053Z">Friday, December 18, 2026, 22:35</time>.</span></p><div class="grid" id="karatGrid">
+      <article class="card karat is-popular" data-k="21">
+        <div class="k-top"><span class="k-label">Karat</span><span class="k-num">21</span><span class="tag">Most popular</span></div>
+        <p class="price">374.07 QAR</p><p class="unit">per gram · raw, no making charge · 87.5% purity</p>
+        <div class="bid-ask">
+          <div class="bid-ask-row sell"><span>Sell to dealer</span><strong class="v-sell">366.59 QAR</strong></div>
+          <div class="bid-ask-row buy"><span>Buy from dealer</span><strong class="v-buy">381.55 QAR</strong></div>
+        </div>
+      </article>
       <article class="card karat" data-k="24">
         <div class="k-top"><span class="k-label">Karat</span><span class="k-num">24</span></div>
-        <p class="price">427.59 QAR</p><p class="unit">per gram · 99.9% purity</p>
+        <p class="price">427.51 QAR</p><p class="unit">per gram · raw, no making charge · 99.9% purity</p>
         <div class="bid-ask">
-          <div class="bid-ask-row sell"><span>Sell to dealer</span><strong class="v-sell">419.04 QAR</strong></div>
-          <div class="bid-ask-row buy"><span>Buy from dealer</span><strong class="v-buy">436.15 QAR</strong></div>
+          <div class="bid-ask-row sell"><span>Sell to dealer</span><strong class="v-sell">418.96 QAR</strong></div>
+          <div class="bid-ask-row buy"><span>Buy from dealer</span><strong class="v-buy">436.06 QAR</strong></div>
         </div>
       </article>
       <article class="card karat" data-k="22">
         <div class="k-top"><span class="k-label">Karat</span><span class="k-num">22</span></div>
-        <p class="price">391.96 QAR</p><p class="unit">per gram · 91.6% purity</p>
+        <p class="price">391.88 QAR</p><p class="unit">per gram · raw, no making charge · 91.6% purity</p>
         <div class="bid-ask">
-          <div class="bid-ask-row sell"><span>Sell to dealer</span><strong class="v-sell">384.12 QAR</strong></div>
-          <div class="bid-ask-row buy"><span>Buy from dealer</span><strong class="v-buy">399.80 QAR</strong></div>
-        </div>
-      </article>
-      <article class="card karat is-popular" data-k="21">
-        <div class="k-top"><span class="k-label">Karat</span><span class="k-num">21</span><span class="tag">Most popular</span></div>
-        <p class="price">374.15 QAR</p><p class="unit">per gram · 87.5% purity</p>
-        <div class="bid-ask">
-          <div class="bid-ask-row sell"><span>Sell to dealer</span><strong class="v-sell">366.66 QAR</strong></div>
-          <div class="bid-ask-row buy"><span>Buy from dealer</span><strong class="v-buy">381.63 QAR</strong></div>
+          <div class="bid-ask-row sell"><span>Sell to dealer</span><strong class="v-sell">384.05 QAR</strong></div>
+          <div class="bid-ask-row buy"><span>Buy from dealer</span><strong class="v-buy">399.72 QAR</strong></div>
         </div>
       </article>
       <article class="card karat" data-k="18">
         <div class="k-top"><span class="k-label">Karat</span><span class="k-num">18</span></div>
-        <p class="price">320.70 QAR</p><p class="unit">per gram · 75.0% purity</p>
+        <p class="price">320.63 QAR</p><p class="unit">per gram · raw, no making charge · 75.0% purity</p>
         <div class="bid-ask">
-          <div class="bid-ask-row sell"><span>Sell to dealer</span><strong class="v-sell">314.28 QAR</strong></div>
-          <div class="bid-ask-row buy"><span>Buy from dealer</span><strong class="v-buy">327.11 QAR</strong></div>
+          <div class="bid-ask-row sell"><span>Sell to dealer</span><strong class="v-sell">314.22 QAR</strong></div>
+          <div class="bid-ask-row buy"><span>Buy from dealer</span><strong class="v-buy">327.05 QAR</strong></div>
         </div>
       </article>
       <article class="card karat" data-k="14">
         <div class="k-top"><span class="k-label">Karat</span><span class="k-num">14</span></div>
-        <p class="price">249.43 QAR</p><p class="unit">per gram · 58.3% purity</p>
+        <p class="price">249.38 QAR</p><p class="unit">per gram · raw, no making charge · 58.3% purity</p>
         <div class="bid-ask">
-          <div class="bid-ask-row sell"><span>Sell to dealer</span><strong class="v-sell">244.44 QAR</strong></div>
-          <div class="bid-ask-row buy"><span>Buy from dealer</span><strong class="v-buy">254.42 QAR</strong></div>
+          <div class="bid-ask-row sell"><span>Sell to dealer</span><strong class="v-sell">244.39 QAR</strong></div>
+          <div class="bid-ask-row buy"><span>Buy from dealer</span><strong class="v-buy">254.37 QAR</strong></div>
         </div>
       </article>
       <article class="card karat" data-k="12">
         <div class="k-top"><span class="k-label">Karat</span><span class="k-num">12</span></div>
-        <p class="price">213.80 QAR</p><p class="unit">per gram · 50.0% purity</p>
+        <p class="price">213.76 QAR</p><p class="unit">per gram · raw, no making charge · 50.0% purity</p>
         <div class="bid-ask">
-          <div class="bid-ask-row sell"><span>Sell to dealer</span><strong class="v-sell">209.52 QAR</strong></div>
-          <div class="bid-ask-row buy"><span>Buy from dealer</span><strong class="v-buy">218.07 QAR</strong></div>
+          <div class="bid-ask-row sell"><span>Sell to dealer</span><strong class="v-sell">209.48 QAR</strong></div>
+          <div class="bid-ask-row buy"><span>Buy from dealer</span><strong class="v-buy">218.03 QAR</strong></div>
         </div>
       </article>
-    </div><!--/ay-ssr:karats-->
+    </div><p class="karat-est-note">Buy and sell figures are estimates calculated from the metal price, not quoted prices from dealers.</p><!--/ay-ssr:karats-->
+  </section>
+
+  <section class="section" id="telegramBot" aria-labelledby="botCtaTitle">
+    <div class="bot-cta">
+      <p class="bot-cta-text"><strong id="botCtaTitle">🔔 Free alerts on Telegram</strong><small>The Ayar bot sends you the gram price and alerts you when it reaches the price you want.</small></p>
+      <a class="bot-cta-btn" id="botCtaLink" href="https://t.me/AyarPricesBot?start=qa" target="_blank" rel="noopener">Open the Ayar bot</a>
+    </div>
   </section>
 
   <section class="hero" aria-label="Current gold price summary" aria-live="polite">
     <div>
       <p class="eyebrow">24K gold ounce</p>
       <div class="hero-price">
-        <span class="big" id="ozLocal">13,299.69</span>
+        <span class="big" id="ozLocal">13,297.07</span>
         <span class="cur" id="ozCur">QAR</span>
       </div>
-      <p class="hero-sub"><span id="ozUsd">3,653.76</span> US dollars per ounce</p>
+      <p class="hero-sub"><span id="ozUsd">3,653.04</span> US dollars per ounce</p>
     </div>
     <div class="hero-side">
       <span class="change flat" id="ozChange">—</span>
@@ -568,16 +579,16 @@
   </section>
 
   <section class="section">
-    <div class="section-head"><h2>Compare prices between countries</h2><span class="hint">Where is gold cheaper?</span></div>
+    <div class="section-head"><h2>Compare prices between countries</h2><span class="hint">Price per gram in local currency</span></div>
     <div class="compare-card">
       <div class="compare-summary" id="compareSummary"></div>
       <div class="compare-table-wrap">
         <table class="compare-table">
-          <thead><tr><th>#</th><th>Country</th><th>21K price per gram</th><th>+ Taxes</th><th>Final price</th></tr></thead>
+          <thead><tr><th>Country</th><th>21K price per gram</th></tr></thead>
           <tbody id="compareBody"></tbody>
         </table>
       </div>
-      <p class="compare-note">An estimated USD comparison based on the site's default tax and workmanship rates. It is not a shop quotation and may not reflect actual fees in each country.</p>
+      <p class="compare-note">A reference comparison of the gold gram in local currency. It is not a shop quotation or a price ranking, and excludes workmanship and tax.</p>
     </div>
   </section>
 
@@ -688,22 +699,22 @@
   const CUR_DECIMALS = { EGP:2, SAR:2, AED:2, BHD:3, IQD:0, KWD:3, QAR:2, OMR:3, JOD:3, DZD:2, MAD:2 };
 
   const COUNTRIES = [
-    { code:'EG', name:'مصر',      flag:'🇪🇬', cur:'EGP', symbol:'ج.م', rate:RATE_ORIENTATION_REFERENCE.EGP, tax:0.14, manuf:0.07, bidSpread:0.03 },
-    { code:'SA', name:'السعودية', flag:'🇸🇦', cur:'SAR', symbol:'ر.س', rate:RATE_ORIENTATION_REFERENCE.SAR, tax:0,    manuf:0.02, bidSpread:0.02 },
-    { code:'AE', name:'الإمارات', flag:'🇦🇪', cur:'AED', symbol:'د.إ', rate:RATE_ORIENTATION_REFERENCE.AED, tax:0.05, manuf:0.02, bidSpread:0.02 },
-    { code:'BH', name:'البحرين',  flag:'🇧🇭', cur:'BHD', symbol:'د.ب', rate:RATE_ORIENTATION_REFERENCE.BHD, tax:0,    manuf:0.02, bidSpread:0.02 },
-    { code:'IQ', name:'العراق',   flag:'🇮🇶', cur:'IQD', symbol:'د.ع', rate:RATE_ORIENTATION_REFERENCE.IQD, tax:0,    manuf:0.03, bidSpread:0.03 },
-    { code:'KW', name:'الكويت',   flag:'🇰🇼', cur:'KWD', symbol:'د.ك', rate:RATE_ORIENTATION_REFERENCE.KWD, tax:0,    manuf:0.02, bidSpread:0.02 },
-    { code:'QA', name:'قطر',      flag:'🇶🇦', cur:'QAR', symbol:'ر.ق', rate:RATE_ORIENTATION_REFERENCE.QAR, tax:0,    manuf:0.02, bidSpread:0.02 },
-    { code:'OM', name:'عُمان',    flag:'🇴🇲', cur:'OMR', symbol:'ر.ع', rate:RATE_ORIENTATION_REFERENCE.OMR, tax:0,    manuf:0.02, bidSpread:0.02 },
-    { code:'JO', name:'الأردن',   flag:'🇯🇴', cur:'JOD', symbol:'د.أ', rate:RATE_ORIENTATION_REFERENCE.JOD, tax:0.16, manuf:0.03, bidSpread:0.03 },
-    { code:'DZ', name:'الجزائر',  flag:'🇩🇿', cur:'DZD', symbol:'دج', rate:NaN, tax:0, manuf:0.03, bidSpread:0.03 },
-    { code:'MA', name:'المغرب',   flag:'🇲🇦', cur:'MAD', symbol:'د.م', rate:NaN, tax:0, manuf:0.03, bidSpread:0.03 }
+    { code:'EG', name:'مصر',      flag:'EG', cur:'EGP', symbol:'ج.م', rate:RATE_ORIENTATION_REFERENCE.EGP, tax:0.14, manuf:0.07, bidSpread:0.03, taxOn:'manuf' },
+    { code:'SA', name:'السعودية', flag:'SA', cur:'SAR', symbol:'ر.س', rate:RATE_ORIENTATION_REFERENCE.SAR, tax:0,    manuf:0.02, bidSpread:0.02 },
+    { code:'AE', name:'الإمارات', flag:'AE', cur:'AED', symbol:'د.إ', rate:RATE_ORIENTATION_REFERENCE.AED, tax:0.05, manuf:0.02, bidSpread:0.02 },
+    { code:'BH', name:'البحرين',  flag:'BH', cur:'BHD', symbol:'د.ب', rate:RATE_ORIENTATION_REFERENCE.BHD, tax:0,    manuf:0.02, bidSpread:0.02 },
+    { code:'IQ', name:'العراق',   flag:'IQ', cur:'IQD', symbol:'د.ع', rate:RATE_ORIENTATION_REFERENCE.IQD, tax:0,    manuf:0.03, bidSpread:0.03 },
+    { code:'KW', name:'الكويت',   flag:'KW', cur:'KWD', symbol:'د.ك', rate:RATE_ORIENTATION_REFERENCE.KWD, tax:0,    manuf:0.02, bidSpread:0.02 },
+    { code:'QA', name:'قطر',      flag:'QA', cur:'QAR', symbol:'ر.ق', rate:RATE_ORIENTATION_REFERENCE.QAR, tax:0,    manuf:0.02, bidSpread:0.02 },
+    { code:'OM', name:'عُمان',    flag:'OM', cur:'OMR', symbol:'ر.ع', rate:RATE_ORIENTATION_REFERENCE.OMR, tax:0,    manuf:0.02, bidSpread:0.02 },
+    { code:'JO', name:'الأردن',   flag:'JO', cur:'JOD', symbol:'د.أ', rate:RATE_ORIENTATION_REFERENCE.JOD, tax:0.16, manuf:0.03, bidSpread:0.03 },
+    { code:'DZ', name:'الجزائر',  flag:'DZ', cur:'DZD', symbol:'دج', rate:NaN, tax:0, manuf:0.03, bidSpread:0.03 },
+    { code:'MA', name:'المغرب',   flag:'MA', cur:'MAD', symbol:'د.م', rate:NaN, tax:0, manuf:0.03, bidSpread:0.03 }
   ];
 
   const KARATS = [
-    { k:24, purity:'99.9%' }, { k:22, purity:'91.6%' },
-    { k:21, purity:'87.5%', popular:true }, { k:18, purity:'75.0%' },
+    { k:21, purity:'87.5%', popular:true }, { k:24, purity:'99.9%' },
+    { k:22, purity:'91.6%' }, { k:18, purity:'75.0%' },
     { k:14, purity:'58.3%' }, { k:12, purity:'50.0%' }
   ];
 
@@ -1078,7 +1089,7 @@
     const platinumOzLocal = market.platinumOz * c.rate;
     const platinumGram950 = market.platinumOz / GRAM_PER_OZ * c.rate * 0.95;
     el('platinumGram').textContent = fmtMoney(platinumGram950, c);
-    el('platinumUnit').textContent = c.symbol + ' للجرام · نقاء 950';
+    el('platinumUnit').textContent = c.symbol + ' للجرام · خام بدون مصنعية · نقاء 950';
     el('platinumOz').textContent = fmtMoney(platinumOzLocal, c) + ' ' + c.symbol;
     el('platinumKilo').textContent = fmtMoney(platinumGram950 * 1000, c) + ' ' + c.symbol;
     el('platinumUsd').textContent = nf(2,2).format(market.platinumOz) + ' $';
@@ -1139,24 +1150,12 @@
     const tbody = el('compareBody'), summary = el('compareSummary');
     const usdGram21 = (market.goldOz / GRAM_PER_OZ) * (21/24);
     if (!Number.isFinite(usdGram21) || usdGram21 <= 0 || !COUNTRIES.every(c => Number.isFinite(c.rate) && c.rate > 0)) return;
-    const rows = COUNTRIES.map(c => {
-      const gram21Local = usdGram21 * c.rate;
-      const adds = gram21Local * ((c.manuf||0) + (c.tax||0));
-      return { c, gram21Local, adds, totalUSD: (gram21Local + adds) / c.rate };
-    }).sort((a,b) => a.totalUSD - b.totalUSD);
-    const cheapest = rows[0], priciest = rows[rows.length-1];
-    const diffPct = ((priciest.totalUSD - cheapest.totalUSD) / cheapest.totalUSD) * 100;
-    summary.innerHTML = `
-      <div class="cmp-sum-item cheapest"><span>🏆 الأرخص</span><strong>${cheapest.c.flag} ${cheapest.c.name}</strong><small>${nf(2,2).format(cheapest.totalUSD)} $</small></div>
-      <div class="cmp-sum-item priciest"><span>📈 الأغلى</span><strong>${priciest.c.flag} ${priciest.c.name}</strong><small>${nf(2,2).format(priciest.totalUSD)} $</small></div>
-      <div class="cmp-sum-item diff"><span>💡 الفرق</span><strong>${nf(1,1).format(diffPct)}%</strong></div>`;
-    tbody.innerHTML = rows.map((r,i) => `
-      <tr class="${i===0?'is-cheapest':''}">
-        <td class="rank">${i===0?'🥇':i+1}</td>
+    const rows = COUNTRIES.map(c => ({ c, gram21Local: usdGram21 * c.rate }));
+    summary.innerHTML = `<p style="margin:2px 0 0;font-size:12px;line-height:1.9;color:var(--muted)">We use one reference price for the raw gold gram in USD (<b>${nf(2,2).format(usdGram21)} $</b> for 21K), then convert it into each country’s local currency. Differences in the second column come from the exchange rate only, and the table is a reference, not a ranking of shop prices.</p>`;
+    tbody.innerHTML = rows.map(r => `
+      <tr>
         <td class="country"><span class="flag">${r.c.flag}</span>${r.c.name}</td>
         <td>${fmtMoney(r.gram21Local, r.c)} ${r.c.symbol}</td>
-        <td>+${fmtMoney(r.adds, r.c)} ${r.c.symbol}</td>
-        <td class="total-usd">${nf(2,2).format(r.totalUSD)} $</td>
       </tr>`).join('');
   }
 
@@ -1254,14 +1253,14 @@
       const n = karatNodes[k.k]; if (!n) return;
       const gram = goldGram24 * k.k/24;
       n.price.textContent = fmtMoney(fmtPriceMode(gram, c), c);
-      n.unit.textContent = c.symbol + ' · عيار ' + k.k;
-      n.sell.textContent = fmtMoney(gram*(1-(c.bidSpread||.02)), c) + ' ' + c.symbol;
-      n.buy.textContent = fmtMoney(gram*(1+(c.manuf||0)*(1+(c.tax||0))), c) + ' ' + c.symbol;
+      n.unit.textContent = (state.showManufacturing ? 'per gram · incl. making charge and tax · ' : 'per gram · raw, no making charge · ') + k.purity + '\u00A0purity';
+      n.sell.textContent = '≈ ' + fmtMoney(gram*(1-(c.bidSpread||.02)), c) + ' ' + c.symbol;
+      n.buy.textContent = '≈ ' + fmtMoney(gram*(1+(c.manuf||0)*(1+(c.tax||0))), c) + ' ' + c.symbol;
     });
 
     const silverGram = market.silverOz / GRAM_PER_OZ * rate;
     el('silverGram').textContent = fmtMoney(silverGram, c);
-    el('silverUnit').textContent = c.symbol + ' للجرام · نقاء 99.9%';
+    el('silverUnit').textContent = c.symbol + ' للجرام · خام بدون مصنعية · نقاء 99.9%';
     el('silverOz').textContent = fmtMoney(market.silverOz * rate, c) + ' ' + c.symbol;
     el('silverKilo').textContent = fmtMoney(silverGram*1000, c) + ' ' + c.symbol;
 
@@ -1280,8 +1279,6 @@
     updateZakat(goldGram24, c);
 
     const st = el('marketStatus');
-    if (isMarketOpen()) { st.textContent = 'جلسة التداول: مفتوحة'; st.className = 'pill'; }
-    else { st.textContent = 'جلسة التداول: مغلقة'; st.className = 'pill demo'; }
 
     const mp = el('modePill');
     const cacheAge = state.lastUpdate ? (Date.now() - state.lastUpdate.getTime()) : Infinity;

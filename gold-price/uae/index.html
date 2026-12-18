@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="سعر الذهب اليوم في الإمارات بالعملة المحلية | عيار">
 <meta name="twitter:description" content="تابع سعر الذهب اليوم في الإمارات بالدرهم الإماراتي، وأسعار جرام الذهب عيار 24 و22 و21 و18، مع أسعار الفضة والبلاتين وحاسبات الذهب من عيار.">
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"سعر الذهب اليوم في الإمارات بالعملة المحلية | عيار","url":"https://ayargo.com/gold-price/uae/","inLanguage":"ar","description":"تابع سعر الذهب اليوم في الإمارات بالدرهم الإماراتي، وأسعار جرام الذهب عيار 24 و22 و21 و18، مع أسعار الفضة والبلاتين وحاسبات الذهب من عيار.","isPartOf":{"@type":"WebSite","name":"عيار","url":"https://ayargo.com/"},"dateModified":"2026-12-18T19:41:40.000Z"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"سعر الذهب اليوم في الإمارات بالعملة المحلية | عيار","url":"https://ayargo.com/gold-price/uae/","inLanguage":"ar","description":"تابع سعر الذهب اليوم في الإمارات بالدرهم الإماراتي، وأسعار جرام الذهب عيار 24 و22 و21 و18، مع أسعار الفضة والبلاتين وحاسبات الذهب من عيار.","isPartOf":{"@type":"WebSite","name":"عيار","url":"https://ayargo.com/"},"dateModified":"2026-12-18T20:35:10.000Z"}</script>
 
 <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js" defer></script>
 
@@ -53,7 +53,7 @@
   .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
   .chips::-webkit-scrollbar{display:none}
   .chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;cursor:pointer;background:var(--surface);border:1px solid var(--line);color:var(--muted);font:inherit;font-size:13.5px;font-weight:600;transition:.2s}
-  .chip .flag{font-size:15px}
+  .chip .flag{font-size:9.5px;font-weight:800;letter-spacing:.6px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:1px 4px;line-height:1.5}
   .chip.is-active{color:#20170a;font-weight:800;border-color:transparent;background:linear-gradient(180deg,var(--gold-soft),var(--gold))}
   .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
   .toggle{font:inherit;font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:10px;cursor:pointer;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
@@ -215,7 +215,15 @@
     #goldChart{height:260px}
     #silverChart{height:200px}
     .silver-chart-wrap{height:200px}
-    .compare-table th:nth-child(4),.compare-table td:nth-child(4){display:none}
+    
+    .compare-table{min-width:0;table-layout:fixed;font-size:11.5px}
+    .compare-table th{font-size:10.5px;line-height:1.45;padding:8px 5px}
+    .bid-ask-row{font-size:10.5px;gap:4px}
+    .bid-ask-row span,.bid-ask-row strong{white-space:nowrap}
+    .compare-table th,.compare-table td{padding:8px 6px}
+    .compare-table .rank{width:30px;font-size:10px;padding-inline:2px}
+    .compare-table .country{gap:4px;font-size:11.5px;white-space:nowrap}
+    .compare-table .total-usd{font-size:12.5px}
     .form-row{grid-template-columns:1fr}
     .chart-tab{padding:5px 9px;font-size:11.5px}
     .bars-grid{grid-template-columns:repeat(2,1fr)}
@@ -238,6 +246,7 @@ html[data-theme="light"] .news-card:hover{box-shadow:0 8px 24px rgba(31,45,70,.1
 .theme-toggle:hover{border-color:var(--gold)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 
+.ayar-language-wrap{display:inline-flex;align-items:center;gap:6px;margin-inline-start:8px}.ayar-language-select{font-family:inherit;font-size:12px;font-weight:600;line-height:1.4;color:var(--text,#eef1f8);background:var(--surface,#111420);border:1px solid var(--line,#242a3d);border-radius:9px;padding:7px 9px;cursor:pointer;min-height:34px}
 </style>
 <!-- تحديثات هذه النسخة: توحيد النطاق ayargo.com، توضيح حالات البيانات الجزئية والاحتياطية، منع إطلاق التنبيه على البيانات الاحتياطية، تحسين سلامة عرض البريد والتتبع، وتوضيح أن المقارنات والحاسبات استرشادية. -->
 
@@ -262,7 +271,7 @@ html[data-theme="light"] .news-card:hover{box-shadow:0 8px 24px rgba(31,45,70,.1
 <style id="ayar-layout-stability">
     .header-meta .pill{justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     #modePill{width:132px}
-    #marketStatus{width:126px}
+    #marketStatus{display:none}
     #countryChips{min-height:42px}
     .header-meta{min-height:30px}
   </style>
@@ -277,10 +286,10 @@ html[data-theme="light"] .news-card:hover{box-shadow:0 8px 24px rgba(31,45,70,.1
       <span class="brand-text"><strong>عيار</strong><small>الذهب والفضة والأخبار</small></span>
     </a>
     <div class="header-meta">
-      <span class="pill demo" id="modePill">…</span>
+      <span class="pill demo" id="modePill">بيانات محدثة</span>
       <span class="pill" id="marketStatus">…</span>
       <span class="updated">آخر تحديث: <time id="updatedAt">—</time></span>
-      <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false">☀️ الوضع النهاري</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false">☀️ الوضع النهاري</button><span class="ayar-language-wrap"><select id="ayar-language-select" class="ayar-language-select" aria-label="Language"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option></select></span>
     </div>
   </div>
 </header>
@@ -306,12 +315,7 @@ html[data-theme="light"] .news-card:hover{box-shadow:0 8px 24px rgba(31,45,70,.1
 
 
 
-<section class="section" id="telegramBot" aria-labelledby="botCtaTitle">
-    <div class="bot-cta">
-      <p class="bot-cta-text"><strong id="botCtaTitle">🔔 تنبيه مجاني على تيليجرام</strong><small>بوت عيار يرسل لك سعر الجرام وينبّهك عند وصول السعر الذي تريده.</small></p>
-      <a class="bot-cta-btn" id="botCtaLink" href="https://t.me/AyarPricesBot?start=ae" target="_blank" rel="noopener">افتح بوت عيار</a>
-    </div>
-  </section>
+
   <style>
     .bot-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:11px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(37,160,238,.14),rgba(201,146,43,.14));border:1px solid rgba(37,160,238,.35);margin:14px 0}
     .bot-cta-text{margin:0;font-size:13.5px;line-height:1.6}
@@ -323,66 +327,73 @@ html[data-theme="light"] .news-card:hover{box-shadow:0 8px 24px rgba(31,45,70,.1
 
   <section class="section">
     <div class="section-head"><h2>الذهب — سعر الجرام</h2><span class="hint" id="priceModeHint">سعر الخام</span></div>
-    <!--ay-ssr:karats--><p class="ay-ssr-note" data-currency="AED" data-gold-usd="3653.76001" data-fx="3.6725" data-source-at="1797622900000" data-checked-at="1797622906063" style="margin:0 0 12px;font-size:13px;color:var(--muted)">أسعار الإمارات بتاريخ الجمعة، 18 ديسمبر 2026 (وقت السعر من المصدر <time datetime="2026-12-18T19:41:40.000Z">21:41</time> بتوقيت القاهرة): جرام الذهب عيار 21 = 377.49 د.إ، وعيار 24 = 431.41 د.إ، وعيار 18 = 323.56 د.إ. <a href="/gold-price/uae/archive/">أسعار الذهب في الإمارات يومًا بيوم</a> <span class="ay-price-check">جُلب السعر في <time datetime="2026-12-18T19:41:46.063Z">الجمعة، 18 ديسمبر 2026, 21:41</time>.</span></p><div class="grid" id="karatGrid">
+    <!--ay-ssr:karats--><p class="ay-ssr-note" data-currency="AED" data-gold-usd="3653.040039" data-fx="3.6725" data-source-at="1797626110000" data-checked-at="1797626114053" style="margin:0 0 12px;font-size:13px;color:var(--muted)">أسعار الإمارات بتاريخ الجمعة، 18 ديسمبر 2026 (وقت السعر من المصدر <time datetime="2026-12-18T20:35:10.000Z">22:35</time> بتوقيت القاهرة): جرام الذهب عيار 21 = 377.41 د.إ، وعيار 24 = 431.33 د.إ، وعيار 18 = 323.50 د.إ. <a href="/gold-price/uae/archive/">أسعار الذهب في الإمارات يومًا بيوم</a> <span class="ay-price-check">جُلب السعر في <time datetime="2026-12-18T20:35:14.053Z">الجمعة، 18 ديسمبر 2026, 22:35</time>.</span></p><div class="grid" id="karatGrid">
+      <article class="card karat is-popular" data-k="21">
+        <div class="k-top"><span class="k-label">عيار</span><span class="k-num">21</span><span class="tag">الأكثر تداولاً</span></div>
+        <p class="price">377.41 د.إ</p><p class="unit">للجرام · خام بدون مصنعية · نقاء 87.5%</p>
+        <div class="bid-ask">
+          <div class="bid-ask-row sell"><span>البيع للتاجر</span><strong class="v-sell">369.86 د.إ</strong></div>
+          <div class="bid-ask-row buy"><span>الشراء من التاجر</span><strong class="v-buy">385.34 د.إ</strong></div>
+        </div>
+      </article>
       <article class="card karat" data-k="24">
         <div class="k-top"><span class="k-label">عيار</span><span class="k-num">24</span></div>
-        <p class="price">431.41 د.إ</p><p class="unit">للجرام · نقاء 99.9%</p>
+        <p class="price">431.33 د.إ</p><p class="unit">للجرام · خام بدون مصنعية · نقاء 99.9%</p>
         <div class="bid-ask">
-          <div class="bid-ask-row sell"><span>البيع للتاجر</span><strong class="v-sell">422.78 د.إ</strong></div>
-          <div class="bid-ask-row buy"><span>الشراء من التاجر</span><strong class="v-buy">440.47 د.إ</strong></div>
+          <div class="bid-ask-row sell"><span>البيع للتاجر</span><strong class="v-sell">422.70 د.إ</strong></div>
+          <div class="bid-ask-row buy"><span>الشراء من التاجر</span><strong class="v-buy">440.39 د.إ</strong></div>
         </div>
       </article>
       <article class="card karat" data-k="22">
         <div class="k-top"><span class="k-label">عيار</span><span class="k-num">22</span></div>
-        <p class="price">395.46 د.إ</p><p class="unit">للجرام · نقاء 91.6%</p>
+        <p class="price">395.38 د.إ</p><p class="unit">للجرام · خام بدون مصنعية · نقاء 91.6%</p>
         <div class="bid-ask">
-          <div class="bid-ask-row sell"><span>البيع للتاجر</span><strong class="v-sell">387.55 د.إ</strong></div>
-          <div class="bid-ask-row buy"><span>الشراء من التاجر</span><strong class="v-buy">403.77 د.إ</strong></div>
-        </div>
-      </article>
-      <article class="card karat is-popular" data-k="21">
-        <div class="k-top"><span class="k-label">عيار</span><span class="k-num">21</span><span class="tag">الأكثر تداولاً</span></div>
-        <p class="price">377.49 د.إ</p><p class="unit">للجرام · نقاء 87.5%</p>
-        <div class="bid-ask">
-          <div class="bid-ask-row sell"><span>البيع للتاجر</span><strong class="v-sell">369.94 د.إ</strong></div>
-          <div class="bid-ask-row buy"><span>الشراء من التاجر</span><strong class="v-buy">385.41 د.إ</strong></div>
+          <div class="bid-ask-row sell"><span>البيع للتاجر</span><strong class="v-sell">387.48 د.إ</strong></div>
+          <div class="bid-ask-row buy"><span>الشراء من التاجر</span><strong class="v-buy">403.69 د.إ</strong></div>
         </div>
       </article>
       <article class="card karat" data-k="18">
         <div class="k-top"><span class="k-label">عيار</span><span class="k-num">18</span></div>
-        <p class="price">323.56 د.إ</p><p class="unit">للجرام · نقاء 75.0%</p>
+        <p class="price">323.50 د.إ</p><p class="unit">للجرام · خام بدون مصنعية · نقاء 75.0%</p>
         <div class="bid-ask">
-          <div class="bid-ask-row sell"><span>البيع للتاجر</span><strong class="v-sell">317.09 د.إ</strong></div>
-          <div class="bid-ask-row buy"><span>الشراء من التاجر</span><strong class="v-buy">330.35 د.إ</strong></div>
+          <div class="bid-ask-row sell"><span>البيع للتاجر</span><strong class="v-sell">317.03 د.إ</strong></div>
+          <div class="bid-ask-row buy"><span>الشراء من التاجر</span><strong class="v-buy">330.29 د.إ</strong></div>
         </div>
       </article>
       <article class="card karat" data-k="14">
         <div class="k-top"><span class="k-label">عيار</span><span class="k-num">14</span></div>
-        <p class="price">251.66 د.إ</p><p class="unit">للجرام · نقاء 58.3%</p>
+        <p class="price">251.61 د.إ</p><p class="unit">للجرام · خام بدون مصنعية · نقاء 58.3%</p>
         <div class="bid-ask">
-          <div class="bid-ask-row sell"><span>البيع للتاجر</span><strong class="v-sell">246.62 د.إ</strong></div>
-          <div class="bid-ask-row buy"><span>الشراء من التاجر</span><strong class="v-buy">256.94 د.إ</strong></div>
+          <div class="bid-ask-row sell"><span>البيع للتاجر</span><strong class="v-sell">246.58 د.إ</strong></div>
+          <div class="bid-ask-row buy"><span>الشراء من التاجر</span><strong class="v-buy">256.89 د.إ</strong></div>
         </div>
       </article>
       <article class="card karat" data-k="12">
         <div class="k-top"><span class="k-label">عيار</span><span class="k-num">12</span></div>
-        <p class="price">215.71 د.إ</p><p class="unit">للجرام · نقاء 50.0%</p>
+        <p class="price">215.66 د.إ</p><p class="unit">للجرام · خام بدون مصنعية · نقاء 50.0%</p>
         <div class="bid-ask">
-          <div class="bid-ask-row sell"><span>البيع للتاجر</span><strong class="v-sell">211.39 د.إ</strong></div>
-          <div class="bid-ask-row buy"><span>الشراء من التاجر</span><strong class="v-buy">220.24 د.إ</strong></div>
+          <div class="bid-ask-row sell"><span>البيع للتاجر</span><strong class="v-sell">211.35 د.إ</strong></div>
+          <div class="bid-ask-row buy"><span>الشراء من التاجر</span><strong class="v-buy">220.19 د.إ</strong></div>
         </div>
       </article>
-    </div><!--/ay-ssr:karats-->
+    </div><p class="karat-est-note">أرقام البيع والشراء تقديرية محسوبة من سعر المعدن، وليست عروض أسعار معلنة من محلات صاغة.</p><!--/ay-ssr:karats-->
+  </section>
+
+  <section class="section" id="telegramBot" aria-labelledby="botCtaTitle">
+    <div class="bot-cta">
+      <p class="bot-cta-text"><strong id="botCtaTitle">🔔 تنبيه مجاني على تيليجرام</strong><small>بوت عيار يرسل لك سعر الجرام وينبّهك عند وصول السعر الذي تريده.</small></p>
+      <a class="bot-cta-btn" id="botCtaLink" href="https://t.me/AyarPricesBot?start=ae" target="_blank" rel="noopener">افتح بوت عيار</a>
+    </div>
   </section>
 
   <section class="hero" aria-label="ملخص سعر الذهب الحالي" aria-live="polite">
     <div>
       <p class="eyebrow">أونصة الذهب عيار 24</p>
       <div class="hero-price">
-        <span class="big" id="ozLocal">13,418.43</span>
+        <span class="big" id="ozLocal">13,415.79</span>
         <span class="cur" id="ozCur">د.إ</span>
       </div>
-      <p class="hero-sub"><span id="ozUsd">3,653.76</span> دولار أمريكي للأونصة</p>
+      <p class="hero-sub"><span id="ozUsd">3,653.04</span> دولار أمريكي للأونصة</p>
     </div>
     <div class="hero-side">
       <span class="change flat" id="ozChange">—</span>
@@ -397,15 +408,15 @@ html[data-theme="light"] .news-card:hover{box-shadow:0 8px 24px rgba(31,45,70,.1
 <!--ay-insights:start-->
 <section class="section" id="ay-country-history" aria-label="سعر الذهب في الإمارات يومًا بيوم">
   <div class="section-head"><h2>سعر الذهب في الإمارات خلال 16 يومًا مسجلة</h2><span class="hint">من الخميس، 3 ديسمبر 2026 إلى الجمعة، 18 ديسمبر 2026</span></div>
-  <p>من الخميس، 3 ديسمبر 2026 إلى الجمعة، 18 ديسمبر 2026، انتقل جرام عيار 21 في الإمارات من 386.56 د.إ إلى 377.49 د.إ (<bdi dir="ltr">−2.35%</bdi>)، وانتقلت الأونصة من $3,741.58 إلى $3,653.76 (<bdi dir="ltr">−2.35%</bdi>). أعلى سعر مسجل لعيار 21 في الفترة 396.53 د.إ يوم الأربعاء، 9 ديسمبر 2026، وأدنى سعر 377.49 د.إ يوم الجمعة، 18 ديسمبر 2026، والمتوسط 385.81 د.إ. سعر آخر يوم مسجل 377.49 د.إ أقل من المتوسط بـ 2.16%.</p>
-  <div class="compare-table-wrap"><table class="compare-table"><thead><tr><th>اليوم</th><th>عيار 21 (د.إ)</th><th>تغيّر يومي</th><th>الأونصة ($)</th></tr></thead><tbody><tr><td style="white-space:nowrap">2026-12-18</td><td class="n">377.49 د.إ</td><td><bdi dir="ltr">−1.10%</bdi></td><td class="n">$3,653.76</td></tr><tr><td style="white-space:nowrap">2026-12-17</td><td class="n">381.70 د.إ</td><td><bdi dir="ltr">+0.86%</bdi></td><td class="n">$3,694.56</td></tr><tr><td style="white-space:nowrap">2026-12-16</td><td class="n">378.46 د.إ</td><td><bdi dir="ltr">−1.13%</bdi></td><td class="n">$3,663.17</td></tr><tr><td style="white-space:nowrap">2026-12-15</td><td class="n">382.77 د.إ</td><td><bdi dir="ltr">+1.14%</bdi></td><td class="n">$3,704.91</td></tr><tr><td style="white-space:nowrap">2026-12-14</td><td class="n">378.46 د.إ</td><td><bdi dir="ltr">−1.83%</bdi></td><td class="n">$3,663.20</td></tr><tr><td style="white-space:nowrap">2026-12-13</td><td class="n">385.51 د.إ</td><td>دون تغيير</td><td class="n">$3,731.42</td></tr><tr><td style="white-space:nowrap">2026-12-12</td><td class="n">385.51 د.إ</td><td><bdi dir="ltr">+0.24%</bdi></td><td class="n">$3,731.42</td></tr><tr><td style="white-space:nowrap">2026-12-11</td><td class="n">384.60 د.إ</td><td><bdi dir="ltr">+0.76%</bdi></td><td class="n">$3,722.63</td></tr><tr><td style="white-space:nowrap">2026-12-10</td><td class="n">381.69 د.إ</td><td><bdi dir="ltr">−3.74%</bdi></td><td class="n">$3,694.46</td></tr><tr><td style="white-space:nowrap">2026-12-09</td><td class="n">396.53 د.إ</td><td><bdi dir="ltr">+2.09%</bdi></td><td class="n">$3,838.08</td></tr><tr><td style="white-space:nowrap">2026-12-08</td><td class="n">388.41 د.إ</td><td><bdi dir="ltr">−0.49%</bdi></td><td class="n">$3,759.48</td></tr><tr><td style="white-space:nowrap">2026-12-07</td><td class="n">390.32 د.إ</td><td><bdi dir="ltr">−0.45%</bdi></td><td class="n">$3,777.94</td></tr><tr><td style="white-space:nowrap">2026-12-06</td><td class="n">392.09 د.إ</td><td>دون تغيير</td><td class="n">$3,795.15</td></tr><tr><td style="white-space:nowrap">2026-12-05</td><td class="n">392.09 د.إ</td><td><bdi dir="ltr">+0.32%</bdi></td><td class="n">$3,795.15</td></tr><tr><td style="white-space:nowrap">2026-12-04</td><td class="n">390.85 د.إ</td><td><bdi dir="ltr">+1.11%</bdi></td><td class="n">$3,783.08</td></tr><tr><td style="white-space:nowrap">2026-12-03</td><td class="n">386.56 د.إ</td><td>—</td><td class="n">$3,741.58</td></tr></tbody></table></div>
+  <p>من الخميس، 3 ديسمبر 2026 إلى الجمعة، 18 ديسمبر 2026، انتقل جرام عيار 21 في الإمارات من 386.56 د.إ إلى 377.41 د.إ (<bdi dir="ltr">−2.37%</bdi>)، وانتقلت الأونصة من $3,741.58 إلى $3,653.04 (<bdi dir="ltr">−2.37%</bdi>). أعلى سعر مسجل لعيار 21 في الفترة 396.53 د.إ يوم الأربعاء، 9 ديسمبر 2026، وأدنى سعر 377.41 د.إ يوم الجمعة، 18 ديسمبر 2026، والمتوسط 385.81 د.إ. سعر آخر يوم مسجل 377.41 د.إ أقل من المتوسط بـ 2.18%.</p>
+  <div class="compare-table-wrap"><table class="compare-table"><thead><tr><th>اليوم</th><th>عيار 21 (د.إ)</th><th>تغيّر يومي</th><th>الأونصة ($)</th></tr></thead><tbody><tr><td style="white-space:nowrap">2026-12-18</td><td class="n">377.41 د.إ</td><td><bdi dir="ltr">−1.12%</bdi></td><td class="n">$3,653.04</td></tr><tr><td style="white-space:nowrap">2026-12-17</td><td class="n">381.70 د.إ</td><td><bdi dir="ltr">+0.86%</bdi></td><td class="n">$3,694.56</td></tr><tr><td style="white-space:nowrap">2026-12-16</td><td class="n">378.46 د.إ</td><td><bdi dir="ltr">−1.13%</bdi></td><td class="n">$3,663.17</td></tr><tr><td style="white-space:nowrap">2026-12-15</td><td class="n">382.77 د.إ</td><td><bdi dir="ltr">+1.14%</bdi></td><td class="n">$3,704.91</td></tr><tr><td style="white-space:nowrap">2026-12-14</td><td class="n">378.46 د.إ</td><td><bdi dir="ltr">−1.83%</bdi></td><td class="n">$3,663.20</td></tr><tr><td style="white-space:nowrap">2026-12-13</td><td class="n">385.51 د.إ</td><td>دون تغيير</td><td class="n">$3,731.42</td></tr><tr><td style="white-space:nowrap">2026-12-12</td><td class="n">385.51 د.إ</td><td><bdi dir="ltr">+0.24%</bdi></td><td class="n">$3,731.42</td></tr><tr><td style="white-space:nowrap">2026-12-11</td><td class="n">384.60 د.إ</td><td><bdi dir="ltr">+0.76%</bdi></td><td class="n">$3,722.63</td></tr><tr><td style="white-space:nowrap">2026-12-10</td><td class="n">381.69 د.إ</td><td><bdi dir="ltr">−3.74%</bdi></td><td class="n">$3,694.46</td></tr><tr><td style="white-space:nowrap">2026-12-09</td><td class="n">396.53 د.إ</td><td><bdi dir="ltr">+2.09%</bdi></td><td class="n">$3,838.08</td></tr><tr><td style="white-space:nowrap">2026-12-08</td><td class="n">388.41 د.إ</td><td><bdi dir="ltr">−0.49%</bdi></td><td class="n">$3,759.48</td></tr><tr><td style="white-space:nowrap">2026-12-07</td><td class="n">390.32 د.إ</td><td><bdi dir="ltr">−0.45%</bdi></td><td class="n">$3,777.94</td></tr><tr><td style="white-space:nowrap">2026-12-06</td><td class="n">392.09 د.إ</td><td>دون تغيير</td><td class="n">$3,795.15</td></tr><tr><td style="white-space:nowrap">2026-12-05</td><td class="n">392.09 د.إ</td><td><bdi dir="ltr">+0.32%</bdi></td><td class="n">$3,795.15</td></tr><tr><td style="white-space:nowrap">2026-12-04</td><td class="n">390.85 د.إ</td><td><bdi dir="ltr">+1.11%</bdi></td><td class="n">$3,783.08</td></tr><tr><td style="white-space:nowrap">2026-12-03</td><td class="n">386.56 د.إ</td><td>—</td><td class="n">$3,741.58</td></tr></tbody></table></div>
   <h2>الذهب مقابل العملة</h2>
-  <p>سعر الصرف ثابت عند 3.67 AED للدولار طوال الفترة المسجلة، فالسعر المحلي يتحرك مع الأونصة العالمية بنفس النسبة: تغيّر الاثنان <bdi dir="ltr">−2.35%</bdi> تقريبًا. لا يظهر فرق بين السعر بالدولار والسعر بالعملة المحلية إلا إذا تغيّر سعر الصرف.</p>
+  <p>سعر الصرف ثابت عند 3.67 AED للدولار طوال الفترة المسجلة، فالسعر المحلي يتحرك مع الأونصة العالمية بنفس النسبة: تغيّر الاثنان <bdi dir="ltr">−2.37%</bdi> تقريبًا. لا يظهر فرق بين السعر بالدولار والسعر بالعملة المحلية إلا إذا تغيّر سعر الصرف.</p>
   <h2>الفرق بين العيارات بالد.إ</h2>
-  <div class="compare-table-wrap"><table class="compare-table"><thead><tr><th>العيار</th><th>سعر الجرام</th><th>الفرق عن عيار 24</th><th>نسبة الفرق</th></tr></thead><tbody><tr><td>عيار 24</td><td class="n">431.41 د.إ</td><td class="n">—</td><td>—</td></tr><tr><td>عيار 22</td><td class="n">395.46 د.إ</td><td class="n"><bdi dir="ltr">−35.95</bdi></td><td><bdi dir="ltr">−8.33%</bdi></td></tr><tr><td>عيار 21</td><td class="n">377.49 د.إ</td><td class="n"><bdi dir="ltr">−53.93</bdi></td><td><bdi dir="ltr">−12.50%</bdi></td></tr><tr><td>عيار 18</td><td class="n">323.56 د.إ</td><td class="n"><bdi dir="ltr">−107.85</bdi></td><td><bdi dir="ltr">−25.00%</bdi></td></tr></tbody></table></div>
-  <p>الفرق بين العيارات فرق نقاء فقط: عيار 21 أرخص من عيار 24 بـ 53.93 د.إ للجرام، وعيار 18 أرخص من عيار 21 بـ 53.93 د.إ. أي فرق إضافي في فاتورة الصاغة هو مصنعية ودمغة وضرائب، وليست قيمة ذهب.</p>
+  <div class="compare-table-wrap"><table class="compare-table"><thead><tr><th>العيار</th><th>سعر الجرام</th><th>الفرق عن عيار 24</th><th>نسبة الفرق</th></tr></thead><tbody><tr><td>عيار 24</td><td class="n">431.33 د.إ</td><td class="n">—</td><td>—</td></tr><tr><td>عيار 22</td><td class="n">395.38 د.إ</td><td class="n"><bdi dir="ltr">−35.94</bdi></td><td><bdi dir="ltr">−8.33%</bdi></td></tr><tr><td>عيار 21</td><td class="n">377.41 د.إ</td><td class="n"><bdi dir="ltr">−53.92</bdi></td><td><bdi dir="ltr">−12.50%</bdi></td></tr><tr><td>عيار 18</td><td class="n">323.50 د.إ</td><td class="n"><bdi dir="ltr">−107.83</bdi></td><td><bdi dir="ltr">−25.00%</bdi></td></tr></tbody></table></div>
+  <p>الفرق بين العيارات فرق نقاء فقط: عيار 21 أرخص من عيار 24 بـ 53.92 د.إ للجرام، وعيار 18 أرخص من عيار 21 بـ 53.92 د.إ. أي فرق إضافي في فاتورة الصاغة هو مصنعية ودمغة وضرائب، وليست قيمة ذهب.</p>
   <h2>الجرام بالدولار</h2>
-  <p>جرام عيار 24 يساوي 117.47 دولار، وهو سعر الأونصة ($3,653.76) مقسومًا على 31.1034768 جرامًا ومضروبًا في سعر الصرف (3.67). لأن كل الأسعار هنا مبنية على السعر العالمي نفسه، لا يظهر فرق بين سوق عربي وآخر إلا من سعر الصرف؛ فرق السعر الحقيقي عند الصاغة هو المصنعية والضريبة، وهي خارج هذه الأرقام.</p>
+  <p>جرام عيار 24 يساوي 117.45 دولار، وهو سعر الأونصة ($3,653.04) مقسومًا على 31.1034768 جرامًا ومضروبًا في سعر الصرف (3.67). لأن كل الأسعار هنا مبنية على السعر العالمي نفسه، لا يظهر فرق بين سوق عربي وآخر إلا من سعر الصرف؛ فرق السعر الحقيقي عند الصاغة هو المصنعية والضريبة، وهي خارج هذه الأرقام.</p>
   <p><a href="/gold-price/uae/archive/">أرشيف الإمارات يومًا بيوم</a> · <a href="/gold-price/uae/">السعر الحي في الإمارات</a> · <a href="/news/">أخبار الذهب والعملات</a></p>
 </section>
 <!--ay-insights:end-->
@@ -591,16 +602,16 @@ html[data-theme="light"] .news-card:hover{box-shadow:0 8px 24px rgba(31,45,70,.1
   </section>
 
   <section class="section">
-    <div class="section-head"><h2>مقارنة الأسعار بين الدول</h2><span class="hint">أين الذهب أرخص؟</span></div>
+    <div class="section-head"><h2>مقارنة الأسعار بين الدول</h2><span class="hint">سعر الجرام بالعملة المحلية</span></div>
     <div class="compare-card">
       <div class="compare-summary" id="compareSummary"></div>
       <div class="compare-table-wrap">
         <table class="compare-table">
-          <thead><tr><th>#</th><th>الدولة</th><th>سعر الجرام 21</th><th>+ ضرائب</th><th>السعر النهائي</th></tr></thead>
+          <thead><tr><th>الدولة</th><th>سعر الجرام 21</th></tr></thead>
           <tbody id="compareBody"></tbody>
         </table>
       </div>
-      <p class="compare-note">مقارنة تقديرية موحّدة بالدولار اعتماداً على نسب الضريبة والمصنعية الافتراضية داخل الموقع؛ ليست عرض سعر من متجر ولا تمثل بالضرورة الرسوم الفعلية في كل دولة.</p>
+      <p class="compare-note">مقارنة مرجعية لسعر جرام الذهب بالعملة المحلية. ليست تسعيرة محل ولا ترتيب أسعار، ولا تشمل مصنعية ولا ضريبة.</p>
     </div>
   </section>
 
@@ -711,22 +722,22 @@ html[data-theme="light"] .news-card:hover{box-shadow:0 8px 24px rgba(31,45,70,.1
   const CUR_DECIMALS = { EGP:2, SAR:2, AED:2, BHD:3, IQD:0, KWD:3, QAR:2, OMR:3, JOD:3, DZD:2, MAD:2 };
 
   const COUNTRIES = [
-    { code:'EG', name:'مصر',      flag:'🇪🇬', cur:'EGP', symbol:'ج.م', rate:RATE_ORIENTATION_REFERENCE.EGP, tax:0.14, manuf:0.07, bidSpread:0.03 },
-    { code:'SA', name:'السعودية', flag:'🇸🇦', cur:'SAR', symbol:'ر.س', rate:RATE_ORIENTATION_REFERENCE.SAR, tax:0,    manuf:0.02, bidSpread:0.02 },
-    { code:'AE', name:'الإمارات', flag:'🇦🇪', cur:'AED', symbol:'د.إ', rate:RATE_ORIENTATION_REFERENCE.AED, tax:0.05, manuf:0.02, bidSpread:0.02 },
-    { code:'BH', name:'البحرين',  flag:'🇧🇭', cur:'BHD', symbol:'د.ب', rate:RATE_ORIENTATION_REFERENCE.BHD, tax:0,    manuf:0.02, bidSpread:0.02 },
-    { code:'IQ', name:'العراق',   flag:'🇮🇶', cur:'IQD', symbol:'د.ع', rate:RATE_ORIENTATION_REFERENCE.IQD, tax:0,    manuf:0.03, bidSpread:0.03 },
-    { code:'KW', name:'الكويت',   flag:'🇰🇼', cur:'KWD', symbol:'د.ك', rate:RATE_ORIENTATION_REFERENCE.KWD, tax:0,    manuf:0.02, bidSpread:0.02 },
-    { code:'QA', name:'قطر',      flag:'🇶🇦', cur:'QAR', symbol:'ر.ق', rate:RATE_ORIENTATION_REFERENCE.QAR, tax:0,    manuf:0.02, bidSpread:0.02 },
-    { code:'OM', name:'عُمان',    flag:'🇴🇲', cur:'OMR', symbol:'ر.ع', rate:RATE_ORIENTATION_REFERENCE.OMR, tax:0,    manuf:0.02, bidSpread:0.02 },
-    { code:'JO', name:'الأردن',   flag:'🇯🇴', cur:'JOD', symbol:'د.أ', rate:RATE_ORIENTATION_REFERENCE.JOD, tax:0.16, manuf:0.03, bidSpread:0.03 },
-    { code:'DZ', name:'الجزائر',  flag:'🇩🇿', cur:'DZD', symbol:'دج', rate:NaN, tax:0, manuf:0.03, bidSpread:0.03 },
-    { code:'MA', name:'المغرب',   flag:'🇲🇦', cur:'MAD', symbol:'د.م', rate:NaN, tax:0, manuf:0.03, bidSpread:0.03 }
+    { code:'EG', name:'مصر',      flag:'EG', cur:'EGP', symbol:'ج.م', rate:RATE_ORIENTATION_REFERENCE.EGP, tax:0.14, manuf:0.07, bidSpread:0.03, taxOn:'manuf' },
+    { code:'SA', name:'السعودية', flag:'SA', cur:'SAR', symbol:'ر.س', rate:RATE_ORIENTATION_REFERENCE.SAR, tax:0,    manuf:0.02, bidSpread:0.02 },
+    { code:'AE', name:'الإمارات', flag:'AE', cur:'AED', symbol:'د.إ', rate:RATE_ORIENTATION_REFERENCE.AED, tax:0.05, manuf:0.02, bidSpread:0.02 },
+    { code:'BH', name:'البحرين',  flag:'BH', cur:'BHD', symbol:'د.ب', rate:RATE_ORIENTATION_REFERENCE.BHD, tax:0,    manuf:0.02, bidSpread:0.02 },
+    { code:'IQ', name:'العراق',   flag:'IQ', cur:'IQD', symbol:'د.ع', rate:RATE_ORIENTATION_REFERENCE.IQD, tax:0,    manuf:0.03, bidSpread:0.03 },
+    { code:'KW', name:'الكويت',   flag:'KW', cur:'KWD', symbol:'د.ك', rate:RATE_ORIENTATION_REFERENCE.KWD, tax:0,    manuf:0.02, bidSpread:0.02 },
+    { code:'QA', name:'قطر',      flag:'QA', cur:'QAR', symbol:'ر.ق', rate:RATE_ORIENTATION_REFERENCE.QAR, tax:0,    manuf:0.02, bidSpread:0.02 },
+    { code:'OM', name:'عُمان',    flag:'OM', cur:'OMR', symbol:'ر.ع', rate:RATE_ORIENTATION_REFERENCE.OMR, tax:0,    manuf:0.02, bidSpread:0.02 },
+    { code:'JO', name:'الأردن',   flag:'JO', cur:'JOD', symbol:'د.أ', rate:RATE_ORIENTATION_REFERENCE.JOD, tax:0.16, manuf:0.03, bidSpread:0.03 },
+    { code:'DZ', name:'الجزائر',  flag:'DZ', cur:'DZD', symbol:'دج', rate:NaN, tax:0, manuf:0.03, bidSpread:0.03 },
+    { code:'MA', name:'المغرب',   flag:'MA', cur:'MAD', symbol:'د.م', rate:NaN, tax:0, manuf:0.03, bidSpread:0.03 }
   ];
 
   const KARATS = [
-    { k:24, purity:'99.9%' }, { k:22, purity:'91.6%' },
-    { k:21, purity:'87.5%', popular:true }, { k:18, purity:'75.0%' },
+    { k:21, purity:'87.5%', popular:true }, { k:24, purity:'99.9%' },
+    { k:22, purity:'91.6%' }, { k:18, purity:'75.0%' },
     { k:14, purity:'58.3%' }, { k:12, purity:'50.0%' }
   ];
 
@@ -1134,7 +1145,7 @@ html[data-theme="light"] .news-card:hover{box-shadow:0 8px 24px rgba(31,45,70,.1
     const platinumOzLocal = market.platinumOz * c.rate;
     const platinumGram950 = market.platinumOz / GRAM_PER_OZ * c.rate * 0.95;
     el('platinumGram').textContent = fmtMoney(platinumGram950, c);
-    el('platinumUnit').textContent = c.symbol + ' للجرام · نقاء 950';
+    el('platinumUnit').textContent = c.symbol + ' للجرام · خام بدون مصنعية · نقاء 950';
     el('platinumOz').textContent = fmtMoney(platinumOzLocal, c) + ' ' + c.symbol;
     el('platinumKilo').textContent = fmtMoney(platinumGram950 * 1000, c) + ' ' + c.symbol;
     el('platinumUsd').textContent = Number.isFinite(market.platinumOz) && market.platinumOz > 0 ? nf(2,2).format(market.platinumOz) + ' $' : '—';
@@ -1195,24 +1206,12 @@ html[data-theme="light"] .news-card:hover{box-shadow:0 8px 24px rgba(31,45,70,.1
     const tbody = el('compareBody'), summary = el('compareSummary');
     const usdGram21 = (market.goldOz / GRAM_PER_OZ) * (21/24);
     if (!Number.isFinite(usdGram21) || usdGram21 <= 0 || !COUNTRIES.every(c => Number.isFinite(c.rate) && c.rate > 0)) return;
-    const rows = COUNTRIES.map(c => {
-      const gram21Local = usdGram21 * c.rate;
-      const adds = gram21Local * ((c.manuf||0) + (c.tax||0));
-      return { c, gram21Local, adds, totalUSD: (gram21Local + adds) / c.rate };
-    }).sort((a,b) => a.totalUSD - b.totalUSD);
-    const cheapest = rows[0], priciest = rows[rows.length-1];
-    const diffPct = ((priciest.totalUSD - cheapest.totalUSD) / cheapest.totalUSD) * 100;
-    summary.innerHTML = `
-      <div class="cmp-sum-item cheapest"><span>🏆 الأرخص</span><strong>${cheapest.c.flag} ${cheapest.c.name}</strong><small>${nf(2,2).format(cheapest.totalUSD)} $</small></div>
-      <div class="cmp-sum-item priciest"><span>📈 الأغلى</span><strong>${priciest.c.flag} ${priciest.c.name}</strong><small>${nf(2,2).format(priciest.totalUSD)} $</small></div>
-      <div class="cmp-sum-item diff"><span>💡 الفرق</span><strong>${nf(1,1).format(diffPct)}%</strong></div>`;
-    tbody.innerHTML = rows.map((r,i) => `
-      <tr class="${i===0?'is-cheapest':''}">
-        <td class="rank">${i===0?'🥇':i+1}</td>
+    const rows = COUNTRIES.map(c => ({ c, gram21Local: usdGram21 * c.rate }));
+    summary.innerHTML = `<p style="margin:2px 0 0;font-size:12px;line-height:1.9;color:var(--muted)">نستخدم سعرًا مرجعيًا واحدًا لجرام الذهب الخام بالدولار (<b>${nf(2,2).format(usdGram21)} $</b> لعيار 21)، ثم نحوّله إلى العملة المحلية لكل دولة. الفروق في العمود الثاني مصدرها سعر الصرف فقط، والجدول مرجعي وليس ترتيب أسعار محلات.</p>`;
+    tbody.innerHTML = rows.map(r => `
+      <tr>
         <td class="country"><span class="flag">${r.c.flag}</span>${r.c.name}</td>
         <td>${fmtMoney(r.gram21Local, r.c)} ${r.c.symbol}</td>
-        <td>+${fmtMoney(r.adds, r.c)} ${r.c.symbol}</td>
-        <td class="total-usd">${nf(2,2).format(r.totalUSD)} $</td>
       </tr>`).join('');
   }
 
@@ -1310,14 +1309,14 @@ html[data-theme="light"] .news-card:hover{box-shadow:0 8px 24px rgba(31,45,70,.1
       const n = karatNodes[k.k]; if (!n) return;
       const gram = goldGram24 * k.k/24;
       n.price.textContent = fmtMoney(fmtPriceMode(gram, c), c);
-      n.unit.textContent = c.symbol + ' · عيار ' + k.k;
-      n.sell.textContent = fmtMoney(gram*(1-(c.bidSpread||.02)), c) + ' ' + c.symbol;
-      n.buy.textContent = fmtMoney(gram*(1+(c.manuf||0)*(1+(c.tax||0))), c) + ' ' + c.symbol;
+      n.unit.textContent = (state.showManufacturing ? 'للجرام · شامل المصنعية والضريبة · نقاء\u00A0' : 'للجرام · خام بدون مصنعية · نقاء\u00A0') + k.purity;
+      n.sell.textContent = '≈ ' + fmtMoney(gram*(1-(c.bidSpread||.02)), c) + ' ' + c.symbol;
+      n.buy.textContent = '≈ ' + fmtMoney(gram*(1+(c.manuf||0)*(1+(c.tax||0))), c) + ' ' + c.symbol;
     });
 
     const silverGram = market.silverOz / GRAM_PER_OZ * rate;
     el('silverGram').textContent = fmtMoney(silverGram, c);
-    el('silverUnit').textContent = c.symbol + ' للجرام · نقاء 99.9%';
+    el('silverUnit').textContent = c.symbol + ' للجرام · خام بدون مصنعية · نقاء 99.9%';
     el('silverOz').textContent = fmtMoney(market.silverOz * rate, c) + ' ' + c.symbol;
     el('silverKilo').textContent = fmtMoney(silverGram*1000, c) + ' ' + c.symbol;
 
@@ -1336,8 +1335,6 @@ html[data-theme="light"] .news-card:hover{box-shadow:0 8px 24px rgba(31,45,70,.1
     updateZakat(goldGram24, c);
 
     const st = el('marketStatus');
-    if (isMarketOpen()) { st.textContent = 'جلسة التداول: مفتوحة'; st.className = 'pill'; }
-    else { st.textContent = 'جلسة التداول: مغلقة'; st.className = 'pill demo'; }
 
     const mp = el('modePill');
     const cacheAge = state.lastUpdate ? (Date.now() - state.lastUpdate.getTime()) : Infinity;
