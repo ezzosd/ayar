@@ -197,6 +197,79 @@ for (const L of ['ar', 'en', 'fr']) {
   writeIfChanged(homeFile, html);
 }
 
+// 1a-extra) Render the other homepage market figures into the HTML as well.
+// This gives crawlers and no-JavaScript readers useful fallback figures;
+// the browser app still refreshes them from the live Worker after startup.
+function replaceIdText(html, id, value) {
+  const re = new RegExp('(id="' + id + '"[^>]*>)[^<]*');
+  return html.replace(re, (_, prefix) => prefix + value);
+}
+
+{
+  const homeFile = path.join(root, 'index.html');
+  const c = COUNTRIES.egypt;
+  const rate = data.currencies?.[c.cur];
+  if (fs.existsSync(homeFile) && rate > 0) {
+    let html = fs.readFileSync(homeFile, 'utf8');
+    const silverGram999 = xag / GRAM_PER_OZ * rate;
+    const silverOzLocal = xag * rate;
+    const silverPurities = [
+      { key: '999', purity: 0.999, label: '999', desc: 'فضة نقية', badge: 'الأنقى' },
+      { key: '925', purity: 0.925, label: '925', desc: 'فضة إسترليني', badge: 'الأشهر' },
+      { key: '800', purity: 0.800, label: '800', desc: 'فضة قياسية', badge: '' },
+    ];
+    const silverCards = silverPurities.map(s => {
+      const gram = silverGram999 * s.purity;
+      const badge = s.badge ? '<span class="s-badge">' + s.badge + '</span>' : '';
+      const className = 'card silver-card' + (s.key === '999' ? ' is-999' : '');
+      return '<article class="' + className + '" data-sp="' + s.key + '">' + badge +
+        '<div class="s-purity">' + s.label + '</div><div class="s-purity-label">' + s.desc + '</div>' +
+        '<p class="s-price">' + fmt(gram, c.dec) + ' ج.م</p><p class="s-unit">للجرام</p>' +
+        '<p class="s-kilo">الكيلو: ' + fmt(gram * 1000, c.dec) + ' ج.م</p></article>';
+    }).join('');
+
+    const gridStart = '<!--ay-ssr:silver-grid:start-->';
+    const gridEnd = '<!--ay-ssr:silver-grid:end-->';
+    const gridStartAt = html.indexOf(gridStart);
+    const gridEndAt = html.indexOf(gridEnd, gridStartAt);
+    if (gridStartAt !== -1 && gridEndAt !== -1) {
+      html = html.slice(0, gridStartAt + gridStart.length) + silverCards + html.slice(gridEndAt);
+    } else {
+      const emptyGrid = '<div class="grid silver-grid" id="silverGrid"></div>';
+      const filledGrid = '<div class="grid silver-grid" id="silverGrid">' + gridStart + silverCards + gridEnd + '</div>';
+      html = html.replace(emptyGrid, filledGrid);
+    }
+
+    html = replaceIdText(html, 'silverGram', fmt(silverGram999, c.dec));
+    html = replaceIdText(html, 'silverUnit', 'ج.م للجرام · نقاء 99.9%');
+    html = replaceIdText(html, 'silverOz', fmt(silverOzLocal, c.dec) + ' ج.م');
+    html = replaceIdText(html, 'silverKilo', fmt(silverGram999 * 1000, c.dec) + ' ج.م');
+
+    // The homepage's server-rendered default market is Egypt; live JS switches to the visitor's market.
+    html = replaceIdText(html, 'fxBig', fmt(rate, 2) + ' ج.م');
+    html = replaceIdText(html, 'fx100', fmt(rate * 100, 2) + ' ج.م');
+    html = replaceIdText(html, 'fxLocal', fmt(1 / rate, 4) + ' دولار');
+
+    const calcBase = silverGram999 * 0.925 * 100;
+    const calcManuf = calcBase * 0.15;
+    html = replaceIdText(html, 'silverCalcBase', fmt(calcBase, c.dec) + ' ج.م');
+    html = replaceIdText(html, 'silverCalcManufVal', '+' + fmt(calcManuf, c.dec) + ' ج.م');
+    html = replaceIdText(html, 'silverCalcTotal', fmt(calcBase + calcManuf, c.dec) + ' ج.م');
+    html = replaceIdText(html, 'silverCalcNote', 'سعر جرام 925: ' + fmt(silverGram999 * 0.925, c.dec) + ' ج.م');
+
+    const xpt = Number(data?.metals?.XPT?.price);
+    if (Number.isFinite(xpt) && xpt > 0) {
+      const platinumGram950 = xpt / GRAM_PER_OZ * rate * 0.95;
+      html = replaceIdText(html, 'platinumGram', fmt(platinumGram950, c.dec));
+      html = replaceIdText(html, 'platinumUnit', 'ج.م للجرام · نقاء 950');
+      html = replaceIdText(html, 'platinumOz', fmt(xpt * rate, c.dec) + ' ج.م');
+      html = replaceIdText(html, 'platinumKilo', fmt(platinumGram950 * 1000, c.dec) + ' ج.م');
+      html = replaceIdText(html, 'platinumUsd', fmt(xpt, 2) + ' USD');
+    }
+    writeIfChanged(homeFile, html);
+  }
+}
+
 // 1b) Recorded gold series (Worker D1) and outside headlines. All best-effort: a failure never blocks the price update.
 const WK = 'https://ayar-proxy.ezzoabdo17.workers.dev';
 async function getJson(u) { try { const r = await fetch(u, { headers: { 'user-agent': 'ayargo-prerender' } }); return r.ok ? await r.json() : null; } catch { return null; } }
