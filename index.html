@@ -1449,7 +1449,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     const w = parseFloat(el('manufWeight').value) || 0;
     const k = parseInt(el('manufKarat').value, 10) || 21;
     const mode = el('manufMode').value;
-    let useOfficial = el('manufOfficial').checked;\n    if (useOfficial && state.code !== 'EG') { el('manufOfficial').checked = false; useOfficial = false; }
+    let useOfficial = el('manufOfficial').checked;
+    if (useOfficial && state.code !== 'EG') { el('manufOfficial').checked = false; useOfficial = false; }
     const rate = MANUF_RATES[k] || MANUF_RATES[21];
     const valueInput = el('manufValue');
 
