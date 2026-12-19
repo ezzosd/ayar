@@ -696,7 +696,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </label>
         <label style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12.5px;color:var(--muted);cursor:pointer">
           <input type="checkbox" id="manufOfficial" checked>
-          استخدام المتوسط الرسمي للعيار
+          استخدام القيم الافتراضية لمصر (قابلة للتعديل)
         </label>
         <div class="calc-breakdown">
           <div class="calc-row"><span>سعر الخام</span><strong id="manufBase">55,715.05 ج.م</strong></div>
@@ -1449,7 +1449,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     const w = parseFloat(el('manufWeight').value) || 0;
     const k = parseInt(el('manufKarat').value, 10) || 21;
     const mode = el('manufMode').value;
-    const useOfficial = el('manufOfficial').checked;
+    let useOfficial = el('manufOfficial').checked;\n    if (useOfficial && state.code !== 'EG') { el('manufOfficial').checked = false; useOfficial = false; }
     const rate = MANUF_RATES[k] || MANUF_RATES[21];
     const valueInput = el('manufValue');
 
