@@ -803,10 +803,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     18: { fixed: 96.64, pct: 7 }
   };
 
-  const NEWS_FALLBACK = [
-    { tag:'أخبار', tagClass:'', title:'جارٍ تحميل الأخبار…', body:'سيتم تحديث الأخبار تلقائيًا عند توفر الاتصال.', source:'عيار', date:'' }
-  ];
-
   // لا نعرض أرقاماً ثابتة كأنها أسعار سوق حالية.
   const market = { goldOz: NaN, silverOz: NaN, platinumOz: NaN };
   function defaultCountryCode() {
@@ -976,7 +972,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     const grid = el('newsGrid'); if (!grid) return;
     const AR = /[\u0600-\u06FF]/;
     news = (news || []).filter(n => n && AR.test(n.title || ''));
-    if (!news.length) { grid.innerHTML = '<div class="news-empty">📰 لا توجد أخبار جديدة حالياً.</div>'; return; }
+    if (!news.length) { renderNewsNote(NEWS_TXT[newsLang()].none, '', ''); return; }
     const D = s => String(s || '').replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[۰-۹]/g, c => '۰۱۲۳۴۵۶۷۸۹'.indexOf(c));
     const newsTime = n => {
       if (n.publishedAt != null) { const v = typeof n.publishedAt === 'number' ? (n.publishedAt < 1e11 ? n.publishedAt * 1000 : n.publishedAt) : Date.parse(n.publishedAt); if (isFinite(v)) return v; }
@@ -1022,28 +1018,88 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     if (status) {
       const newest = Math.max(...news.map(newsTime).filter(isFinite));
       const days = isFinite(newest) ? Math.floor((Date.now() - newest) / 864e5) : null;
-      if (isFallback) { status.textContent = '⚠️ أخبار محفوظة'; status.style.color = 'var(--amber)'; }
+      if (isFallback) { status.textContent = NEWS_TXT[newsLang()].stale; status.style.color = 'var(--amber)'; }
       else if (days === null) { status.textContent = ''; }
       else { status.textContent = 'آخر خبر: ' + ageText(newest); status.style.color = days <= 1 ? 'var(--green)' : 'var(--amber)'; }
     }
   }
 
+  const NEWS_TXT = {
+    ar: { none:'\ud83d\udcf0 \u0644\u0627 \u062a\u0648\u062c\u062f \u0639\u0646\u0627\u0648\u064a\u0646 \u062c\u062f\u064a\u062f\u0629 \u0627\u0644\u0622\u0646.',
+          unavailable:'\u26a0\ufe0f \u062a\u0639\u0630\u0651\u0631 \u062a\u062d\u062f\u064a\u062b \u0627\u0644\u0623\u062e\u0628\u0627\u0631 \u0627\u0644\u0622\u0646.',
+          stale:'\u26a0\ufe0f \u0627\u0644\u062a\u062d\u062f\u064a\u062b \u0627\u0644\u0645\u0628\u0627\u0634\u0631 \u063a\u064a\u0631 \u0645\u062a\u0627\u062d \u2014 \u0646\u0639\u0631\u0636 \u0622\u062e\u0631 \u0627\u0644\u0639\u0646\u0627\u0648\u064a\u0646 \u0627\u0644\u0645\u0646\u0634\u0648\u0631\u0629.',
+          auto:'\u062a\u062d\u062f\u064a\u062b \u062a\u0644\u0642\u0627\u0626\u064a', all:'\u0643\u0644 \u0627\u0644\u0623\u062e\u0628\u0627\u0631',
+          loading:'\u062c\u0627\u0631\u064d \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0623\u062e\u0628\u0627\u0631\u2026', updating:'\u062c\u0627\u0631\u064d \u0627\u0644\u062a\u062d\u062f\u064a\u062b\u2026' },
+    en: { none:'\ud83d\udcf0 No new headlines right now.',
+          unavailable:'\u26a0\ufe0f News update is unavailable right now.',
+          stale:'\u26a0\ufe0f Live update unavailable \u2014 showing the last published headlines.',
+          auto:'Auto-updating', all:'All news',
+          loading:'Loading news\u2026', updating:'Updating\u2026' },
+    fr: { none:'\ud83d\udcf0 Aucun nouvel article pour le moment.',
+          unavailable:'\u26a0\ufe0f La mise \u00e0 jour des actualit\u00e9s est indisponible pour le moment.',
+          stale:'\u26a0\ufe0f Mise \u00e0 jour en direct indisponible \u2014 voici les derniers articles publi\u00e9s.',
+          auto:'Mise \u00e0 jour auto', all:'Tout voir',
+          loading:'Chargement des actualit\u00e9s\u2026', updating:'Mise \u00e0 jour\u2026' }
+  };
+  function newsLang() { const p = location.pathname; return p.indexOf('/en/') === 0 ? 'en' : p.indexOf('/fr/') === 0 ? 'fr' : 'ar'; }
+  function setNewsStatus(text, color) { const s = el('newsStatus'); if (s) { s.textContent = text; s.style.color = color || 'var(--muted)'; } }
+  function renderNewsNote(msg, linkText, href) {
+    const grid = el('newsGrid'); if (!grid) return;
+    grid.innerHTML = '<div class="news-empty">' + msg + (href ? ' <a href="' + href + '">' + linkText + '</a>' : '') + '</div>';
+  }
+  let newsRetryId = null;
+  function clearNewsRetry() { if (newsRetryId) { clearTimeout(newsRetryId); newsRetryId = null; } }
+  function scheduleNewsRetry() { if (newsRetryId) return; newsRetryId = setTimeout(function () { newsRetryId = null; fetchNews(); }, 90000); }
+  const NEWS_MONTHS = { '\u064a\u0646\u0627\u064a\u0631':1, '\u0641\u0628\u0631\u0627\u064a\u0631':2, '\u0645\u0627\u0631\u0633':3, '\u0623\u0628\u0631\u064a\u0644':4, '\u0645\u0627\u064a\u0648':5, '\u064a\u0648\u0646\u064a\u0648':6, '\u064a\u0648\u0644\u064a\u0648':7, '\u0623\u063a\u0633\u0637\u0633':8, '\u0633\u0628\u062a\u0645\u0628\u0631':9, '\u0623\u0643\u062a\u0648\u0628\u0631':10, '\u0646\u0648\u0641\u0645\u0628\u0631':11, '\u062f\u064a\u0633\u0645\u0628\u0631':12 };
+  function newsDateFromText(text) {
+    const m = String(text || '').match(/(\d{1,2})\s+([^\s\d]+)\s+(\d{4})/);
+    if (!m) return NaN;
+    const mo = NEWS_MONTHS[m[2].replace(/[\u060c,]/g, '')];
+    if (!mo) return NaN;
+    const d = new Date(+m[3], mo - 1, +m[1], 12);
+    return d.getTime();
+  }
+  async function loadPublishedNews() {
+    try {
+      const res = await fetchWithTimeout('/news/', 12000);
+      if (!res.ok) return [];
+      const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+      const out = [];
+      const NOW = Date.now(), MAX_AGE = 48 * 3600 * 1000, MAX_AHEAD = 24 * 3600 * 1000;
+      Array.prototype.forEach.call(doc.querySelectorAll('ul.news li'), function (li) {
+        const a = li.querySelector('a[href^="http"]');
+        if (!a) return;
+        const href = a.getAttribute('href') || '';
+        if (!/^https?:\/\//.test(href) || href.indexOf('ayargo.com') > -1) return;
+        const title = (a.textContent || '').trim();
+        if (!title) return;
+        const meta = li.querySelector('.m'), metaText = meta ? (meta.textContent || '').trim() : '', parts = metaText.split('\u00b7');
+        const dateText = parts.slice(1).join(' \u00b7 ').trim(), publishedAt = newsDateFromText(dateText);
+        if (!isFinite(publishedAt)) return;
+        if (NOW - publishedAt > MAX_AGE || publishedAt - NOW > MAX_AHEAD) return;
+        out.push({ tag:'', tagClass:'', title: title, body:'', source: (parts[0] || '').trim(), sourceUrl: href, date: dateText, publishedAt: publishedAt });
+      });
+      return out.slice(0, 8);
+    } catch (_) { return []; }
+  }
   async function fetchNews() {
     if (newsFetching) return;
     newsFetching = true;
-    const grid = el('newsGrid'), status = el('newsStatus');
-    if (grid && !grid.querySelector('.news-card')) grid.innerHTML = '<div class="news-loading">جارٍ تحميل الأخبار…</div>';
-    if (status) { status.textContent = 'جارٍ التحديث…'; status.style.color = 'var(--muted)'; }
+    const T = NEWS_TXT[newsLang()], grid = el('newsGrid');
+    if (grid && !grid.querySelector('.news-card') && !grid.querySelector('.news-empty')) grid.innerHTML = '<div class="news-loading">' + T.loading + '</div>';
+    setNewsStatus(T.updating);
+    let items = [];
     try {
       const res = await fetchWithTimeout(NEWS_API_URL, 12000);
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const news = await res.json();
-      if (!Array.isArray(news) || news.length === 0) renderNewsCards(NEWS_FALLBACK, true);
-      else renderNewsCards(news, false);
-    } catch (err) {
-      console.warn('[ayar] News fetch failed:', err.message);
-      renderNewsCards(NEWS_FALLBACK, true);
-    } finally { newsFetching = false; }
+      if (Array.isArray(news) && news.length) items = news;
+    } catch (err) { console.warn('[ayar] News fetch failed:', err.message); }
+    if (items.length) { renderNewsCards(items, false); clearNewsRetry(); newsFetching = false; return; }
+    const saved = await loadPublishedNews();
+    if (saved.length) { renderNewsCards(saved, true); scheduleNewsRetry(); }
+    else { renderNewsNote(T.unavailable, T.all, '/news/'); setNewsStatus(T.auto); scheduleNewsRetry(); }
+    newsFetching = false;
   }
   function startNewsAutoRefresh() { stopNewsAutoRefresh(); newsIntervalId = setInterval(fetchNews, NEWS_REFRESH_MS); }
   function stopNewsAutoRefresh() { if (newsIntervalId) { clearInterval(newsIntervalId); newsIntervalId = null; } }
