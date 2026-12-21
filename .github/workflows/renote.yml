@@ -13,6 +13,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: continue from the branch state
+        run: |
+          git fetch origin content/notes-v3 || true
+          git checkout origin/content/notes-v3 -- data/news-i18n.json scripts/renote.mjs || true
       - name: regenerate near-duplicate notes
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
