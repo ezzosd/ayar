@@ -799,10 +799,24 @@ if (built.egypt) {
   let notesMap = {};
   try { notesMap = JSON.parse(fs.readFileSync(path.join(root, 'data', 'news-i18n.json'), 'utf8')).items || {}; } catch (_) {}
   const noteKey = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(16); };
+  // Two outlets often carry the same story with the same price. Keep the first
+  // and drop the rest, so the list never shows one event twice.
+  const SUBJ = ['ذهب','فضة','دولار','يورو','دينار','ريال','درهم','جنيه','أوقية'];
+  const newsSig = s => ({
+    nums: new Set((String(s).match(/\d{4,5}/g) || []).filter(n => !(n >= '2020' && n <= '2030'))),
+    subj: SUBJ.filter(k => String(s).includes(k)).join(','),
+  });
+  const seenSig = [];
+  const uniqItems = items.filter(it => {
+    const a = newsSig(it.title);
+    const dup = seenSig.some(b => a.subj && a.subj === b.subj && [...a.nums].some(n => b.nums.has(n)));
+    if (!dup) seenSig.push(a);
+    return !dup;
+  });
   const mark = /<!--ay-headlines-->[\s\S]*?<!--\/ay-headlines-->/;
   let headlines;
   if (items.length) {
-    headlines = '<!--ay-headlines-->\n<ul class="news">' + items.slice(0, 20).map(x => {
+    headlines = '<!--ay-headlines-->\n<ul class="news">' + uniqItems.slice(0, 20).map(x => {
       const note = (notesMap[noteKey(x.sourceUrl)] || {}).noteAr || '';
       return `<li><a href="${esc(x.sourceUrl)}" target="_blank" rel="noopener nofollow external">${esc(x.title)}</a><div class="m">${esc(x.source || '')}${x.publishedAt ? ' · ' + arDate(cairoDate(new Date(x.publishedAt))) : ''}</div>${note ? `<p class="news-note"><span class="nl">تعليق عيار</span>${esc(note)}</p>` : ''}</li>`;
     }).join('\n') + '</ul>\n<!--/ay-headlines-->';
