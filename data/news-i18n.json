@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-21T11:24:22.021Z",
+ "generatedAt": "2026-12-21T11:27:33.526Z",
  "items": {
   "7295bb3e": {
    "ar": "تراجع سعر الدولار مقابل الجنيه خلال التعاملات الصباحية",
@@ -396,6 +396,40 @@
    "noteEn": "Local currency valuation dictates raw metal import costs, which directly shapes the final retail price for consumers.",
    "noteFr": "La valorisation de la monnaie locale dicte le coût d'importation du métal brut, façonnant ainsi le prix de détail final.",
    "noteSource": "ai"
+  },
+  "7719ee29": {
+   "ar": "استقرار سعر الدينار الكويتى اليوم الإثنين 21 ديسمبر بمنتصف التعاملات",
+   "en": "The stability of the Kuwaiti dinar price today, Monday, December 21, in the middle of trading",
+   "fr": "La stabilité du cours du dinar koweïtien aujourd'hui, lundi 21 décembre, en pleine séance",
+   "noteAr": "تكلفة الاستيراد وسعر الصرف المربوط هما ما يحدد القيمة الفعلية للعملة داخل الأسواق المحلية.",
+   "noteEn": "Import costs and the pegged exchange rate determine the actual value of the currency in local markets.",
+   "noteFr": "Les coûts d'importation et le taux de change fixe déterminent la valeur réelle de la monnaie sur les marchés locaux.",
+   "noteSource": "ai",
+   "tagAr": "العملات",
+   "tagEn": "Currencies",
+   "tagFr": "Devises",
+   "source": "اليوم السابع",
+   "sourceEn": "Youm7",
+   "sourceFr": "Youm7",
+   "sourceUrl": "https://www.youm7.com/story/2026/12/21/%D8%A7%D8%B3%D8%AA%D9%82%D8%B1%D8%A7%D8%B1-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D8%A7%D8%B1-%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA%D9%89-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A5%D8%AB%D9%86%D9%8A%D9%86-21-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-%D8%A8%D9%85%D9%86%D8%AA%D8%B5%D9%81-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA/7663424",
+   "publishedAt": "2026-12-21T11:09:00.000Z"
+  },
+  "139bd68b": {
+   "ar": "سعر اليورو يتراجع أمام الجنيه بمنتصف تعاملات اليوم الإثنين 21 ديسمبر 2026 بالبنوك",
+   "en": "The price of the euro declines against the Egyptian pound at midday trading today, Monday, December 21, 2026, in banks",
+   "fr": "Le prix de l’euro baisse face à la livre égyptienne à midi aujourd’hui, lundi 21 décembre 2026, dans les banques",
+   "noteAr": "تحديد قيمة الصرف في البنوك يعتمد على حجم المعاملات النقدية والسيولة المتاحة بالسوق المحلي.",
+   "noteEn": "Exchange valuation in banks depends on cash transaction volumes and available domestic liquidity.",
+   "noteFr": "L'évaluation des changes dans les banques dépend des volumes de transactions et de la liquidité.",
+   "noteSource": "ai",
+   "tagAr": "العملات",
+   "tagEn": "Currencies",
+   "tagFr": "Devises",
+   "source": "اليوم السابع",
+   "sourceEn": "Youm7",
+   "sourceFr": "Youm7",
+   "sourceUrl": "https://www.youm7.com/story/2026/12/21/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D9%8A%D9%88%D8%B1%D9%88-%D9%8A%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-%D8%A3%D9%85%D8%A7%D9%85-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A8%D9%85%D9%86%D8%AA%D8%B5%D9%81-%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A5%D8%AB%D9%86%D9%8A%D9%86-21/7663416",
+   "publishedAt": "2026-12-21T11:04:00.000Z"
   }
  },
  "notesV": 5
