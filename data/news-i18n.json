@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-21T21:08:00.416Z",
+ "generatedAt": "2026-12-21T22:32:04.508Z",
  "items": {
   "7295bb3e": {
    "ar": "تراجع سعر الدولار مقابل الجنيه خلال التعاملات الصباحية",
@@ -691,6 +691,40 @@
    "sourceFr": "Youm7",
    "sourceUrl": "https://www.youm7.com/story/2026/12/21/%D8%B9%D9%8A%D8%A7%D8%B1-24-%D8%A8%D8%AF%D9%88%D9%86-%D9%85%D8%B5%D9%86%D8%B9%D9%8A%D8%A9-%D8%A8%D9%80-6560-%D8%AC%D9%86%D9%8A%D9%87%D8%A7-%D8%AA%D8%B9%D8%B1%D9%81-%D8%B9%D9%84%D9%89-%D8%B3%D8%B9%D8%B1/7663951",
    "publishedAt": "2026-12-21T20:00:00.000Z"
+  },
+  "8d55f7e9": {
+   "ar": "ثبات سعر الدولار مقابل الجنيه اليوم الثلاثاء 22 ديسمبر 2026",
+   "en": "The stability of the price of the dollar against the Egyptian pound today, Tuesday, December 22, 2026",
+   "fr": "La stabilité du prix du dollar face à la livre égyptienne aujourd'hui, mardi 22 décembre 2026",
+   "noteAr": "سعر الصرف بيحدد تكلفة الذهب المستورد، فتحرك العملة المحلية بيظهر في الأسعار بعدها.",
+   "noteEn": "The exchange rate sets the cost of imported gold, so a move in the local currency shows up in prices later.",
+   "noteFr": "Le taux de change fixe le coût de l'or importé : une variation de la monnaie locale apparaît ensuite dans les prix.",
+   "noteSource": "library",
+   "tagAr": "العملات",
+   "tagEn": "Currencies",
+   "tagFr": "Devises",
+   "source": "اليوم السابع",
+   "sourceEn": "Youm7",
+   "sourceFr": "Youm7",
+   "sourceUrl": "https://www.youm7.com/story/2026/12/22/%D8%AB%D8%A8%D8%A7%D8%AA-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A7%D8%B1-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-22-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026/7663860",
+   "publishedAt": "2026-12-21T22:00:00.000Z"
+  },
+  "4814714e": {
+   "ar": "سعر الذهب عيار 14 اليوم الثلاثاء 22 ديسمبر يصل إلى 3827 جنيهًا",
+   "en": "The price of 14 karat gold today, Tuesday, December 22, reaches 3827 pounds",
+   "fr": "Le prix de l'or 14 carats aujourd'hui, mardi 22 décembre, atteint 3827 livres",
+   "noteAr": "تفاوت عيار الذهب في المصنوعات يحدد القيمة الفعلية المدفوعة بغض النظر عن السعر الأساسي المعروض.",
+   "noteEn": "Craftsmanship fees determine the actual amount paid regardless of the baseline market price displayed.",
+   "noteFr": "Les frais de fabrication déterminent le montant réel payé indépendamment du prix de base affiché.",
+   "noteSource": "ai",
+   "tagAr": "الذهب",
+   "tagEn": "Gold",
+   "tagFr": "Or",
+   "source": "اليوم السابع",
+   "sourceEn": "Youm7",
+   "sourceFr": "Youm7",
+   "sourceUrl": "https://www.youm7.com/story/2026/12/22/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%B9%D9%8A%D8%A7%D8%B1-14-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-22-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-%D9%8A%D8%B5%D9%84-%D8%A5%D9%84%D9%89/7663955",
+   "publishedAt": "2026-12-21T22:00:00.000Z"
   }
  },
  "notesV": 5
