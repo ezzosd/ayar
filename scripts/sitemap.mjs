@@ -62,8 +62,17 @@ function gitDate(root, rel) {
   } catch { return ''; }
 }
 
+// A shallow clone (fetch-depth 1) reports HEAD's date for every file, so its git dates say
+// nothing. When the history is shallow, keep the date the sitemap already published for a URL.
+function hasFullHistory(root) {
+  try {
+    return execFileSync('git', ['rev-parse', '--is-shallow-repository'], { cwd: root, encoding: 'utf8' }).trim() !== 'true';
+  } catch { return false; }
+}
+
 export function buildSitemap(root, today, previous = new Map()) {
   const all = walk(root, '', []).sort();
+  const fullHistory = hasFullHistory(root);
   const files = new Set(all);
   const pages = all.filter((rel) => !DAILY.test(rel));
 
@@ -83,7 +92,7 @@ export function buildSitemap(root, today, previous = new Map()) {
   const rows = pages.sort((a, b) => order(a).localeCompare(order(b))).map((rel) => {
     // A shallow CI checkout (fetch-depth 1) reports HEAD for every file, so fall back
     // to the date already published for that URL instead of stamping everything today.
-    const lastmod = PRICE_DRIVEN.test(rel) ? today : (gitDate(root, rel) || previous.get(urlFor(rel)) || today);
+    const lastmod = PRICE_DRIVEN.test(rel) ? today : ((fullHistory && gitDate(root, rel)) || previous.get(urlFor(rel)) || today);
     const alts = alternates(rel, files);
     const lines = [`  <url>`, `    <loc>${urlFor(rel)}</loc>`, `    <lastmod>${lastmod}</lastmod>`];
     for (const [lang, href] of alts) lines.push(`    <xhtml:link rel="alternate" hreflang="${lang}" href="${href}"/>`);
