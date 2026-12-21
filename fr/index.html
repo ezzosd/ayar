@@ -692,6 +692,48 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </article>
 
       <article class="card">
+        <h3 class="card-title">Calculateur d’or d’occasion</h3>
+        <div class="form-row">
+          <label class="field">Poids (grammes)<input type="number" id="scrapWeight" value="10" min="0" step="0.01" inputmode="decimal"></label>
+          <label class="field">Carat<select id="scrapKarat"><option value="24">24</option><option value="22">22</option><option value="21" selected>21</option><option value="18">18</option><option value="14">14</option><option value="12">12</option></select></label>
+        </div>
+        <label class="field" style="margin-top:10px">Décote estimée à la vente (%)<input type="number" id="scrapDeduction" value="2" min="0" max="30" step="0.1" inputmode="decimal"></label>
+        <div class="calc-breakdown">
+          <div class="calc-row"><span>Poids d’or pur</span><strong id="scrapPure">—</strong></div>
+          <div class="calc-row"><span>Valeur avant décote</span><strong id="scrapBase">—</strong></div>
+          <div class="calc-row total-sell"><span>Valeur de vente estimée</span><strong id="scrapValue">—</strong></div>
+        </div>
+        <p class="unit" id="scrapNote">La décote est une estimation modifiable, pas un prix d’achat ferme chez les bijoutiers.</p>
+      </article>
+<article class="card">
+        <h3 class="card-title">Calculateur de gain et de perte</h3>
+        <div class="form-row">
+          <label class="field">Poids (grammes)<input type="number" id="profitWeight" value="10" min="0" step="0.01" inputmode="decimal"></label>
+          <label class="field">Carat<select id="profitKarat"><option value="24">24</option><option value="22">22</option><option value="21" selected>21</option><option value="18">18</option><option value="14">14</option><option value="12">12</option></select></label>
+        </div>
+        <label class="field" style="margin-top:10px">Coût total d’achat (<span class="profitCurrency">monnaie locale</span>)<input type="number" id="profitCost" value="0" min="0" step="0.01" inputmode="decimal"></label>
+        <div class="calc-breakdown">
+          <div class="calc-row"><span>Valeur de vente estimée aujourd’hui</span><strong id="profitCurrent">—</strong></div>
+          <div class="calc-row total-buy"><span>Gain / perte</span><strong id="profitResult">—</strong></div>
+          <div class="calc-row"><span>Rendement</span><strong id="profitPercent">—</strong></div>
+        </div>
+        <p class="unit" id="profitNote">La valeur de vente est calculée après l’écart de rachat estimé sur le marché sélectionné.</p>
+      </article>
+<article class="card">
+        <h3 class="card-title">Convertisseur de carats</h3>
+        <div class="form-row">
+          <label class="field">Poids (grammes)<input type="number" id="karatWeight" value="10" min="0" step="0.01" inputmode="decimal"></label>
+          <label class="field">Du carat<select id="karatFrom"><option>24</option><option>22</option><option selected>21</option><option>18</option><option>14</option><option>12</option></select></label>
+          <label class="field">Vers le carat<select id="karatTo"><option selected>24</option><option>22</option><option>21</option><option>18</option><option>14</option><option>12</option></select></label>
+        </div>
+        <div class="calc-breakdown">
+          <div class="calc-row"><span>Teneur en or pur</span><strong id="karatPure">—</strong></div>
+          <div class="calc-row total-buy"><span>Poids équivalent au carat visé</span><strong id="karatResult">—</strong></div>
+        </div>
+        <p class="unit">La conversion est arithmétique selon la pureté du carat ; elle n’indique ni les alliages ni le coût de fabrication.</p>
+      </article>
+
+      <article class="card">
         <h3 class="card-title">Calculateur de zakat</h3>
         <div class="form-row">
           <label class="field">Poids (grammes)<input type="number" id="zakatWeight" value="85" min="0" step="0.1" inputmode="decimal"></label>
@@ -757,6 +799,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     { code:'DZ', name:'الجزائر',  flag:'DZ', cur:'DZD', symbol:'دج', rate:NaN, tax:0, manuf:0.03, bidSpread:0.03 },
     { code:'MA', name:'المغرب',   flag:'MA', cur:'MAD', symbol:'د.م', rate:NaN, tax:0, manuf:0.03, bidSpread:0.03 },
   ];
+
+  // The English and French pages show ISO currency codes instead of Arabic symbols.
+  const SYM_BY_CUR = { SDG:'SDG', EGP:'EGP', SAR:'SAR', AED:'AED', BHD:'BHD', IQD:'IQD', KWD:'KWD', QAR:'QAR', OMR:'OMR', JOD:'JOD', DZD:'DZD', MAD:'MAD' };
+  COUNTRIES.forEach(function (c) { c.symbol = SYM_BY_CUR[c.cur] || c.cur; });
 
   const KARATS = [
     { k:21, purity:'87.5%', popular:true }, { k:24, purity:'99.9%' },
@@ -1513,6 +1559,37 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     el('manufNote').textContent = `${T.est} ${k}: ${perGram} · ${T.basis} ${nf(0,0).format(estimatePct)}% ${T.ofRaw} · ${T.notOfficial}${taxPct > 0 ? ' · ' + T.tax + ' ' + nf(0,0).format(taxPct) + '% ' + T.onManuf : ''} · ` + estNote();
   }
 
+  function updateExtraCalculators(goldGram24, c) {
+    const scrapW = Math.max(0, parseFloat(el('scrapWeight').value) || 0);
+    const scrapK = parseFloat(el('scrapKarat').value) || 21;
+    const deduction = Math.min(30, Math.max(0, parseFloat(el('scrapDeduction').value) || 0));
+    const scrapBase = goldGram24 * scrapK / 24 * scrapW;
+    el('scrapPure').textContent = nf(2,2).format(scrapW * scrapK / 24) + ' g';
+    el('scrapBase').textContent = fmtMoney(scrapBase, c) + ' ' + c.symbol;
+    el('scrapValue').textContent = fmtMoney(scrapBase * (1 - deduction / 100) * (1 - (c.bidSpread || 0)), c) + ' ' + c.symbol;
+    el('scrapNote').textContent = 'Votre décote : ' + nf(1,1).format(deduction) + '%, plus l’écart de rachat de référence de ' + nf(1,1).format((c.bidSpread || 0) * 100) + '%. Cela n’inclut pas le contrôle des pierres.';
+
+    const profitW = Math.max(0, parseFloat(el('profitWeight').value) || 0);
+    const profitK = parseFloat(el('profitKarat').value) || 21;
+    const cost = Math.max(0, parseFloat(el('profitCost').value) || 0);
+    const current = goldGram24 * profitK / 24 * profitW * (1 - (c.bidSpread || 0));
+    const profit = current - cost;
+    const roi = cost > 0 ? profit / cost * 100 : 0;
+    el('profitCurrent').textContent = fmtMoney(current, c) + ' ' + c.symbol;
+    el('profitResult').textContent = (profit > 0 ? '+' : '') + fmtMoney(profit, c) + ' ' + c.symbol;
+    el('profitPercent').textContent = cost > 0 ? (roi > 0 ? '+' : '') + nf(2,2).format(roi) + '%' : 'Saisissez le coût d’achat';
+    el('profitResult').parentElement.className = 'calc-row ' + (profit >= 0 ? 'total-buy' : 'spread');
+    document.querySelectorAll('.profitCurrency').forEach(n => n.textContent = c.symbol);
+
+    const kw = Math.max(0, parseFloat(el('karatWeight').value) || 0);
+    const kFrom = parseFloat(el('karatFrom').value) || 24;
+    const kTo = parseFloat(el('karatTo').value) || 24;
+    const pure = kw * kFrom / 24;
+    const equivalent = pure * 24 / kTo;
+    el('karatPure').textContent = nf(3,3).format(pure) + ' g';
+    el('karatResult').textContent = nf(3,3).format(equivalent) + ' g au carat ' + kTo;
+  }
+
   function updateZakat(goldGram24, c) {
     const w = parseFloat(el('zakatWeight').value) || 0;
     const k = parseInt(el('zakatKarat').value, 10) || 24;
@@ -1576,6 +1653,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     updateBars(goldGram24, c);
     updateComparison();
     updateManufCalculator(goldGram24, c);
+    updateExtraCalculators(goldGram24, c);
     updateZakat(goldGram24, c);
 
     const st = el('marketStatus');
@@ -2096,6 +2174,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       updateManufCalculator(market.goldOz / GRAM_PER_OZ * c.rate, c);
     });
 
+    ['scrapWeight','scrapDeduction','profitWeight','profitCost','karatWeight'].forEach(id => {
+      el(id).addEventListener('input', () => updateExtraCalculators(market.goldOz / GRAM_PER_OZ * byCode(state.code).rate, byCode(state.code)));
+    });
+    ['scrapKarat','profitKarat','karatFrom','karatTo'].forEach(id => {
+      el(id).addEventListener('change', () => updateExtraCalculators(market.goldOz / GRAM_PER_OZ * byCode(state.code).rate, byCode(state.code)));
+    });
     ['zakatWeight','zakatKarat'].forEach(id => {
       el(id).addEventListener(id === 'zakatKarat' ? 'change' : 'input', () => {
         const c = byCode(state.code);
