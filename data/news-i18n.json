@@ -14,10 +14,11 @@
    "sourceEn": "Youm7",
    "sourceFr": "Youm7",
    "notesV": 5,
-   "noteAr": "سعر الصرف المحلي يحدد تكلفة استيراد السبائك، ومع هبوط العملة تتبدل كلفة المواد الخام.",
-   "noteEn": "The local exchange rate dictates bullion import costs, and currency drops alter raw material expenses.",
-   "noteFr": "Le taux de change local détermine le coût d'importation, et la baisse des devises modifie les dépenses.",
-   "noteSource": "ai"
+   "noteAr": "انخفاض العملة الأمريكية يعني تراجع المبالغ الإضافية التي يدفعها المشتري فوق سعر الذهب الخام في محلات الصاغة.",
+   "noteEn": "The decline of the US currency means a drop in the extra amounts paid by buyers above the raw gold price in local shops.",
+   "noteFr": "La baisse de la monnaie américaine signifie une diminution des montants supplémentaires payés par l'acheteur au-dessus du prix de l'or brut dans les bijouteries.",
+   "noteSource": "ai",
+   "noteAngle": true
   },
   "cedd8c61": {
    "ar": "سعر الدينار الكويتى اليوم الإثنين 21 ديسمبر 2026 في البنوك",
@@ -32,10 +33,11 @@
    "sourceEn": "Youm7",
    "sourceFr": "Youm7",
    "notesV": 5,
-   "noteAr": "سعر الصرف المعلن في البنوك يحدد تكلفة تحويل العملات، وهذا ينعكس مباشرة على قيمة مشتريات المعدن الثمين.",
-   "noteEn": "The official exchange rate in banks determines currency conversion costs, directly impacting the value of precious metal purchases.",
-   "noteFr": "Le taux de change officiel dans les banques détermine les coûts de conversion, impactant directement la valeur des achats de métaux.",
-   "noteSource": "ai"
+   "noteAr": "إقبال الشارين المتزايد في السوق المحلي يفرض على التجار رفع قيم المعدن النفيس بغض النظر عن تحركات العملات الخارجية.",
+   "noteEn": "Rising local buyer demand forces merchants to increase the value of the precious metal regardless of external currency movements.",
+   "noteFr": "La demande croissante des acheteurs sur le marché local force les commerçants à augmenter la valeur du métal précieux indépendamment des mouvements des devises étrangères.",
+   "noteSource": "ai",
+   "noteAngle": true
   },
   "b7b8aa14": {
    "ar": "أسعار الذهب في الإمارات تستقر عند مستويات منخفضة بعد خسائر الأوقية العالمية",
@@ -86,10 +88,11 @@
    "sourceEn": "Youm7",
    "sourceFr": "Youm7",
    "notesV": 5,
-   "noteAr": "قيمة العملة الأجنبية مقابل العملة المحلية تحكم تكلفة استيراد السبائك الخام وتحدد السعر النهائي للجرام.",
-   "noteEn": "The value of foreign currency against the local currency governs bullion import costs and determines the final gram price.",
-   "noteFr": "La valeur de la devise étrangère face à la monnaie locale régit les coûts d'importation des lingots et fixe le prix final.",
-   "noteSource": "ai"
+   "noteAr": "إقبال الأفراد على الشراء يرفع قيمة ما تملكه في محفظتك.",
+   "noteEn": "Strong local demand increases the real value of your personal holdings.",
+   "noteFr": "Une forte demande locale augmente la valeur réelle de vos avoirs personnels.",
+   "noteSource": "ai",
+   "noteAngle": true
   },
   "1a2fc06f": {
    "ar": "أسعار الذهب في البحرين تحافظ على مستوياتها المنخفضة بعد تراجع الأوقية",
@@ -158,10 +161,11 @@
    "sourceEn": "Youm7",
    "sourceFr": "Youm7",
    "notesV": 5,
-   "noteAr": "قيمة المصنعية المضافة تحدد السعر النهائي للجرام داخل المحلات وتفسر تباين التكلفة بين تاجر وآخر.",
-   "noteEn": "Added manufacturing fees determine the final gram price inside shops and explain the cost variation between jewelers.",
-   "noteFr": "Les frais de fabrication ajoutés déterminent le prix final du gramme en boutique et expliquent l'écart entre marchands.",
-   "noteSource": "ai"
+   "noteAr": "تكاليف التصنيع والأدمغة ترفع الفاتورة النهائية للمشتري مقارنة بالسعر الصافي للجرام.",
+   "noteEn": "Manufacturing and stamping costs increase the final bill for the buyer compared to the net gram price.",
+   "noteFr": "Les coûts de fabrication et de poinçonnage augmentent la facture finale pour l'acheteur par rapport au prix net du gramme.",
+   "noteSource": "ai",
+   "noteAngle": true
   },
   "33c37658": {
    "ar": "أسعار الذهب في قطر تستقر بعد تراجع الأوقية العالمية ومخاوف تشديد السياسة النقدية",
@@ -176,10 +180,11 @@
    "sourceEn": "Youm7",
    "sourceFr": "Youm7",
    "notesV": 5,
-   "noteAr": "تكلفة الشحن وتأمين السبائك تحدد هامش السعر المحلي مقارنة بالسعر العالمي الفوري.",
-   "noteEn": "Bullion shipping costs and insurance determine the local price margin compared to the global spot price.",
-   "noteFr": "Les coûts d'expédition et d'assurance des lingots déterminent la marge de prix locale par rapport au prix au comptant mondial.",
-   "noteSource": "ai"
+   "noteAr": "تغير السعر بين شروق الشمس وغروبها يربك حسابات من يخطط لشراء هدية ذهبية اليوم.",
+   "noteEn": "Price changes between sunrise and sunset confuse those planning to buy a gold gift today.",
+   "noteFr": "La variation des prix entre le lever et le coucher du soleil perturbe les calculs de ceux qui prévoient d'acheter un cadeau en or aujourd'hui.",
+   "noteSource": "ai",
+   "noteAngle": true
   },
   "8d469fc7": {
    "ar": "سعر الدولار تحت سقف الـ 55 جنيها في البنوك اليوم الإثنين",
@@ -194,10 +199,11 @@
    "sourceEn": "Youm7",
    "sourceFr": "Youm7",
    "notesV": 5,
-   "noteAr": "سعر الصرف الرسمي في البنوك يحدد تكلفة استيراد السبائك، مما ينعكس مباشرة على قيمة الجرام المعروض.",
-   "noteEn": "The official exchange rate in banks determines the import cost of bullion, directly reflecting on the final gram value.",
-   "noteFr": "Le taux de change officiel dans les banques détermine le coût d'importation des lingots, se reflétant directement sur la valeur du gramme.",
-   "noteSource": "ai"
+   "noteAr": "تراجع الورقة الأمريكية يقلل تكلفة استيراد الخام، لينعكس ذلك هبوطاً على أسعار المشغولات داخل السوق.",
+   "noteEn": "The decline in the US currency reduces the cost of raw material imports, leading to lower prices for finished jewelry in the local market.",
+   "noteFr": "La baisse de la devise américaine réduit le coût d'importation des matières premières, entraînant une baisse des prix des bijoux finis sur le marché local.",
+   "noteSource": "ai",
+   "noteAngle": true
   },
   "3af367c9": {
    "ar": "الذهب ترتفع أسعاره مع ترقب بيانات التضخم الأمريكية وتقييم قوة الدولار",
@@ -212,10 +218,11 @@
    "sourceEn": "Investing.com",
    "sourceFr": "Investing.com",
    "notesV": 5,
-   "noteAr": "قوة العملة الأمريكية تحدد تكلفة المعدن للمشترين بالعملات الأخرى، وهو ما ينعكس فورا على حركة الأسواق.",
-   "noteEn": "The strength of the US currency determines metal costs for foreign buyers, directly shifting market movements.",
-   "noteFr": "La force de la monnaie américaine détermine le coût du métal pour les acheteurs, influençant directement le marché.",
-   "noteSource": "ai"
+   "noteAr": "صعود الورقة الخضراء يثقل كاهل المشتري المحلي ويرفع قيمة كل جرام ذهب في السوق.",
+   "noteEn": "The rise of the greenbelt burdens the local buyer and increases the value of every gram of gold in the market.",
+   "noteFr": "La hausse du billet vert pèse sur l'acheteur local et augmente la valeur de chaque gramme d'or sur le marché.",
+   "noteSource": "ai",
+   "noteAngle": true
   },
   "7b5ea066": {
    "ar": "اعرف سعر الدولار بكام في البنوك مقابل الجنيه اليوم الإثنين",
@@ -230,10 +237,11 @@
    "sourceEn": "Youm7",
    "sourceFr": "Youm7",
    "notesV": 5,
-   "noteAr": "سعر الصرف الأجنبي يحدد تكلفة استيراد المواد الخام، وهذا ينعكس مباشرة على الفاتورة النهائية للمشتري المحلي.",
-   "noteEn": "The foreign exchange rate determines the import cost of raw materials, directly impacting the final bill for the local buyer.",
-   "noteFr": "Le taux de change détermine le coût d'importation des matières premières, ce qui influence directement la facture finale de l'acheteur local.",
-   "noteSource": "ai"
+   "noteAr": "تكلفة المصنعية والدمغة ترفع السعر النهائي للجرام فوق قيمته الأصلية عند الشراء.",
+   "noteEn": "Manufacturing fees and stamps raise the final price of the gram above its original value upon purchase.",
+   "noteFr": "Les frais de fabrication et les taxes augmentent le prix final du gramme au-delà de sa valeur d'origine lors de l'achat.",
+   "noteSource": "ai",
+   "noteAngle": true
   },
   "2dbb946": {
    "ar": "ثبات سعر الدولار مقابل الجنيه اليوم الإثنين 21 ديسمبر 2926",
@@ -248,10 +256,11 @@
    "sourceEn": "Youm7",
    "sourceFr": "Youm7",
    "notesV": 5,
-   "noteAr": "سعر الصرف هو المحدد الأساسي لتكلفة استيراد السبائك الخام وتحديد سعر البيع بالأسواق المحلية.",
-   "noteEn": "The exchange rate dictates raw bullion import costs and directly shapes local retail pricing.",
-   "noteFr": "Le taux de change détermine le coût d'importation des lingots et fixe les prix de détail.",
-   "noteSource": "ai"
+   "noteAr": "غياب الحركة في سعر الصرف المحلي يخلق حالة من التوازن الواضح عند دفع قيمة المعدن الثمين.",
+   "noteEn": "The absence of movement in the local exchange rate creates clear stability when paying for the precious metal.",
+   "noteFr": "L'absence de mouvement sur le taux de change local crée un équilibre évident lors du paiement du métal précieux.",
+   "noteSource": "ai",
+   "noteAngle": true
   },
   "3af1a64c": {
    "ar": "الذهب تحت ضغط الدولار القوي..والدعم عند 3400-3500 دولار",
@@ -266,10 +275,11 @@
    "sourceEn": "Investing.com",
    "sourceFr": "Investing.com",
    "notesV": 5,
-   "noteAr": "سعر صرف العملة الخضراء يحدد تكلفة المعدن الأصفر للمشترين بالعملات الأخرى، وهو ما يفرض حركة سعرية هبوطية مستمرة.",
-   "noteEn": "The exchange rate of the green currency determines the metal cost for foreign buyers, driving persistent downward price movements.",
-   "noteFr": "Le taux de change de la devise verte fixe le coût du métal pour les acheteurs étrangers, dictant des mouvements baissiers.",
-   "noteSource": "ai"
+   "noteAr": "تكاليف زينة الأعراس ترتفع حين يصعد المعدن النفيس ليضع أعباء إضافية على العائلات.",
+   "noteEn": "Wedding decoration costs rise when the precious metal climbs, putting extra burdens on families.",
+   "noteFr": "Les coûts des décorations de mariage augmentent lorsque le métal précieux grimpe, alourdissant les charges des familles.",
+   "noteSource": "ai",
+   "noteAngle": true
   },
   "c6af6b27": {
    "ar": "بعد تثبيت الفائدة.. أيهما أفضل.. أذون الخزانة أم الشهادات البنكية؟",
@@ -302,10 +312,11 @@
    "sourceEn": "Youm7",
    "sourceFr": "Youm7",
    "notesV": 5,
-   "noteAr": "تضاف تكلفة المصنعية والدمغة فوق السعر الأساسي للجرام، مما يجعل السعر الفعلي بالمحل أعلى من السعر المعلن.",
-   "noteEn": "Manufacturing fees and taxes are added to the base gram price, making the actual retail cost higher.",
-   "noteFr": "Les frais de fabrication et taxes s'ajoutent au prix de base, augmentant le coût final en magasin.",
-   "noteSource": "ai"
+   "noteAr": "تكدس المشغولات في واجهات الصاغة مع تراجع الإقبال يدفع التجار نحو تجميد الأسعار مؤقتاً لتنشيط حركة البيع.",
+   "noteEn": "Accumulation of jewelry in shopfronts amid low demand prompts traders to freeze prices temporarily to stimulate sales.",
+   "noteFr": "L'accumulation de bijoux en vitrine face à une faible demande pousse les marchands à geler temporairement les prix.",
+   "noteSource": "ai",
+   "noteAngle": true
   },
   "577777f7": {
    "ar": "سعر الدولار يستهل تعاملات الأسبوع بتراجع أمام الجنيه",
@@ -320,10 +331,11 @@
    "sourceEn": "Youm7",
    "sourceFr": "Youm7",
    "notesV": 5,
-   "noteAr": "سعر الصرف هو المحرك الأساسي لتكلفة الاستيراد، وانخفاض العملة المحلية يخفض سعر المعدن بالأسواق.",
-   "noteEn": "Exchange rates directly dictate import costs, and a weaker local currency pulls down bullion prices.",
-   "noteFr": "Le taux de change détermine le coût des importations, et la baisse de la monnaie réduit les prix.",
-   "noteSource": "ai"
+   "noteAr": "انخفاض العملة الخضراء يخفف العبء المالي عند تدبير المعدن الثمين للمشتري.",
+   "noteEn": "The decline in the greenback eases the financial burden when acquiring precious metal for the buyer.",
+   "noteFr": "La baisse du billet vert allège la charge financière lors de l'acquisition du métal précieux pour l'acheteur.",
+   "noteSource": "ai",
+   "noteAngle": true
   },
   "8c18d757": {
    "ar": "سعر الذهب اليوم في مصر.. استقرار عيار 21 عند 5790 جنيها بالتعاملات المسائية",
@@ -338,10 +350,11 @@
    "sourceEn": "Youm7",
    "sourceFr": "Youm7",
    "notesV": 5,
-   "noteAr": "تكلفة الدمغة والمصنعية تحدد السعر النهائي للجرام داخل المحلات بغض النظر عن استقرار الشاشات.",
-   "noteEn": "Manufacturing and stamping fees determine the final gram price inside local shops regardless of screen stability.",
-   "noteFr": "Les frais de fabrication déterminent le prix final du gramme en magasin indépendamment de la stabilité des écrans.",
-   "noteSource": "ai"
+   "noteAr": "توازن حركة الإقبال المحلي على الشراء والتخلص من الحلي يحافظ على استقرار الأسعار داخل السوق المصري.",
+   "noteEn": "The balance of local demand and supply keeps prices stable in the Egyptian market.",
+   "noteFr": "L'équilibre de la demande et de l'offre locales maintient la stabilité des prix sur le marché égyptien.",
+   "noteSource": "ai",
+   "noteAngle": true
   },
   "6db98594": {
    "ar": "تراجع سعر الدولار مقابل الجنيه فى نهاية تعاملات اليوم الأحد",
@@ -356,10 +369,11 @@
    "sourceEn": "Youm7",
    "sourceFr": "Youm7",
    "notesV": 5,
-   "noteAr": "قيمة الجنيه أمام العملات الأجنبية تحدد تكلفة استيراد السبائك الخام، وهذا ينعكس مباشرة على السعر النهائي للجرام.",
-   "noteEn": "The local currency exchange rate determines the cost of importing raw bullion, which directly impacts the final gram price.",
-   "noteFr": "Le taux de change local détermine le coût d'importation des lingots bruts, ce qui impacte directement le prix final.",
-   "noteSource": "ai"
+   "noteAr": "تراجع الدولار أمام الجنيه يقلل تكلفة شراء المعدن من الخارج، وهو ما ينعكس عادة بهدوء على سعر الجرام في السوق المحلي.",
+   "noteEn": "A weaker dollar makes imported metal cheaper to buy, and that usually eases the local gram price quietly.",
+   "noteFr": "Un dollar plus faible rend le métal importé moins cher, ce qui allège discrètement le prix du gramme ici.",
+   "noteSource": "edited",
+   "noteAngle": true
   },
   "2f93def8": {
    "ar": "سعر الريال السعودى أمام الجنيه اليوم الإثنين 21-12-2026",
@@ -374,10 +388,11 @@
    "sourceUrl": "https://www.youm7.com/story/2026/12/21/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%89-%D8%A3%D9%85%D8%A7%D9%85-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A5%D8%AB%D9%86%D9%8A%D9%86-21-12-2026/7663323",
    "publishedAt": "2026-12-21T10:18:00.000Z",
    "notesV": 5,
-   "noteAr": "سعر الصرف المعلن يحدد تكلفة استيراد السبائك، وهو ما ينعكس مباشرة على السعر النهائي للجرام في السوق المحلية.",
-   "noteEn": "The announced exchange rate determines bullion import costs, directly impacting the final price per gram in the local market.",
-   "noteFr": "Le taux de change annoncé détermine le coût d'importation des lingots, impactant directement le prix final du gramme sur le marché local.",
-   "noteSource": "ai"
+   "noteAr": "صعود العملة السعودية يرفع مباشرة تكلفة غرام المعدن الأصفر داخل السوق المحلي اليوم.",
+   "noteEn": "The rise in the Saudi currency directly increases the local cost of gold per gram today.",
+   "noteFr": "La hausse de la monnaie saoudienne augmente directement le coût local de l'or par gramme aujourd'hui.",
+   "noteSource": "ai",
+   "noteAngle": true
   },
   "9be303c": {
    "ar": "تعرف على سعر الدولار مقابل الجنيه خلال منتصف تعاملات اليوم",
@@ -392,18 +407,19 @@
    "sourceUrl": "https://www.youm7.com/story/2026/12/21/%D8%AA%D8%B9%D8%B1%D9%81-%D8%B9%D9%84%D9%89-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A7%D8%B1-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%AE%D9%84%D8%A7%D9%84-%D9%85%D9%86%D8%AA%D8%B5%D9%81-%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85/7663310",
    "publishedAt": "2026-12-21T10:14:00.000Z",
    "notesV": 5,
-   "noteAr": "تحديد قيمة العملة المحلية يفرض تكلفة استيراد المعدن الخام، وهو ما يصنع الفارق بسعر البيع النهائي للمستهلك.",
-   "noteEn": "Local currency valuation dictates raw metal import costs, which directly shapes the final retail price for consumers.",
-   "noteFr": "La valorisation de la monnaie locale dicte le coût d'importation du métal brut, façonnant ainsi le prix de détail final.",
-   "noteSource": "ai"
+   "noteAr": "كلما هبط سعر صرف الجنيه أمام العملة الخضراء، زادت كلفة اقتناء جرام الذهب داخل محلات الصاغة.",
+   "noteEn": "Whenever the local currency drops against the greenback, the cost of acquiring gold grams in local shops increases.",
+   "noteFr": "Chaque baisse de la monnaie locale face au billet vert renchérit le coût d'achat du gramme d'or dans les boutiques.",
+   "noteSource": "ai",
+   "noteAngle": true
   },
   "7719ee29": {
    "ar": "استقرار سعر الدينار الكويتى اليوم الإثنين 21 ديسمبر بمنتصف التعاملات",
    "en": "The stability of the Kuwaiti dinar price today, Monday, December 21, in the middle of trading",
    "fr": "La stabilité du cours du dinar koweïtien aujourd'hui, lundi 21 décembre, en pleine séance",
-   "noteAr": "سعر الصرف المعلن يحدد تكلفة استيراد السبائك المقومة بالعملات الأجنبية في السوق المحلي.",
-   "noteEn": "The declared exchange rate determines the import cost of bullion denominated in foreign currencies locally.",
-   "noteFr": "Le taux de change officiel détermine le coût d'importation des lingots libellés en devises étrangères.",
+   "noteAr": "استقرار سعر الصرف يمنع أي مفاجآت سعرية مفاجئة عند شراء المشغولات الذهبية اليوم.",
+   "noteEn": "Exchange rate stability prevents any sudden price surprises when purchasing gold jewelry today.",
+   "noteFr": "La stabilité du taux de change évite toute surprise de prix inattendue lors de l'achat de bijoux en or aujourd'hui.",
    "noteSource": "ai",
    "tagAr": "العملات",
    "tagEn": "Currencies",
@@ -412,15 +428,16 @@
    "sourceEn": "Youm7",
    "sourceFr": "Youm7",
    "sourceUrl": "https://www.youm7.com/story/2026/12/21/%D8%A7%D8%B3%D8%AA%D9%82%D8%B1%D8%A7%D8%B1-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D8%A7%D8%B1-%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA%D9%89-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A5%D8%AB%D9%86%D9%8A%D9%86-21-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-%D8%A8%D9%85%D9%86%D8%AA%D8%B5%D9%81-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA/7663424",
-   "publishedAt": "2026-12-21T11:09:00.000Z"
+   "publishedAt": "2026-12-21T11:09:00.000Z",
+   "noteAngle": true
   },
   "139bd68b": {
    "ar": "سعر اليورو يتراجع أمام الجنيه بمنتصف تعاملات اليوم الإثنين 21 ديسمبر 2026 بالبنوك",
    "en": "The price of the euro declines against the Egyptian pound at midday trading today, Monday, December 21, 2026, in banks",
    "fr": "Le prix de l’euro baisse face à la livre égyptienne à midi aujourd’hui, lundi 21 décembre 2026, dans les banques",
-   "noteAr": "سعر الصرف المعلن في البنوك يحدد تكلفة استيراد السبائك الخام بالعملة المحلية.",
-   "noteEn": "The official exchange rate in banks determines the local currency cost for importing bullion.",
-   "noteFr": "Le taux de change officiel dans les banques détermine le coût d'importation des lingots.",
+   "noteAr": "تباين حركة الشراء والبيع داخل السوق الداخلي يدفع التجار لتعديل الأسعار بغض النظر عن اتجاهات العملات.",
+   "noteEn": "Local supply and demand dynamics drive traders to adjust prices regardless of currency trends.",
+   "noteFr": "La dynamique de l'offre et de la demande locales pousse les commerçants à ajuster les prix.",
    "noteSource": "ai",
    "tagAr": "العملات",
    "tagEn": "Currencies",
@@ -429,15 +446,16 @@
    "sourceEn": "Youm7",
    "sourceFr": "Youm7",
    "sourceUrl": "https://www.youm7.com/story/2026/12/21/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D9%8A%D9%88%D8%B1%D9%88-%D9%8A%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-%D8%A3%D9%85%D8%A7%D9%85-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A8%D9%85%D9%86%D8%AA%D8%B5%D9%81-%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A5%D8%AB%D9%86%D9%8A%D9%86-21/7663416",
-   "publishedAt": "2026-12-21T11:04:00.000Z"
+   "publishedAt": "2026-12-21T11:04:00.000Z",
+   "noteAngle": true
   },
   "51acf5de": {
    "ar": "سعر الدولار ينهى تعاملات اليوم الإثنين على تراجع في كافة البنوك",
    "en": "The price of the dollar ends trading today, Monday, with a decline in all banks",
    "fr": "Le prix du dollar se termine aujourd'hui, lundi, avec une baisse dans toutes les banques",
-   "noteAr": "انخفاض سعر العملة الأمريكية يقلل تكلفة استيراد السبائك الخام بالعملة المحلية، مما ينعكس مباشرة على تسعير المحلات.",
-   "noteEn": "The decline in the US currency reduces the import cost of raw bullion in local currency, directly impacting retail pricing.",
-   "noteFr": "La baisse de la devise américaine réduit le coût d'importation des lingots bruts en monnaie locale, impactant directement les prix de détail.",
+   "noteAr": "مع تراجع العملة الأمريكية، تفقد تجهيزات حفلات الزواج بعضاً من تكلفتها المرتفعة على العائلات.",
+   "noteEn": "As the US currency retreats, wedding preparations shed some of their high costs for families.",
+   "noteFr": "Alors que la devise américaine recule, les préparatifs de mariage perdent une partie de leur coût élevé pour les familles.",
    "noteSource": "ai",
    "tagAr": "العملات",
    "tagEn": "Currencies",
@@ -446,15 +464,16 @@
    "sourceEn": "Youm7",
    "sourceFr": "Youm7",
    "sourceUrl": "https://www.youm7.com/story/2026/12/21/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A7%D8%B1-%D9%8A%D9%86%D9%87%D9%89-%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A5%D8%AB%D9%86%D9%8A%D9%86-%D8%B9%D9%84%D9%89-%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-%D9%81%D9%8A-%D9%83%D8%A7%D9%81%D8%A9/7663732",
-   "publishedAt": "2026-12-21T14:03:00.000Z"
+   "publishedAt": "2026-12-21T14:03:00.000Z",
+   "noteAngle": true
   },
   "85ecc0a5": {
    "ar": "هبوط مفاجئ في أسعار الذهب اليوم بمصر.. عيار 21 يتراجع 65 جنيها",
    "en": "A sudden drop in gold prices today in Egypt... 21 karat falls by 65 pounds",
    "fr": "Une baisse soudaine des prix de l'or aujourd'hui en Egypte... 21 carats chute de 65 livres",
-   "noteAr": "قيمة المصنعية المضافة تحدد السعر النهائي للجرام داخل المحال، وهذا ما يصنع تباينا بين تكلفة الشاشة وسعر الفاتورة.",
-   "noteEn": "The added workshop fees determine the final cost per gram inside shops, creating a gap between the screen price and the invoice.",
-   "noteFr": "Les frais de fabrication ajoutés déterminent le coût final par gramme en boutique, créant un écart entre le prix affiché et la facture.",
+   "noteAr": "هدوء رغبة الشراء محلياً يضغط على التجار لخفض الأصفار سريعاً داخل واجهات العرض.",
+   "noteEn": "A slowdown in local buying appetite forces traders to quickly cut prices across display windows.",
+   "noteFr": "Un ralentissement de l'appétit d'achat local force les commerçants à réduire rapidement les prix en vitrine.",
    "noteSource": "ai",
    "tagAr": "الذهب",
    "tagEn": "Gold",
@@ -463,7 +482,8 @@
    "sourceEn": "Youm7",
    "sourceFr": "Youm7",
    "sourceUrl": "https://www.youm7.com/story/2026/12/21/%D9%87%D8%A8%D9%88%D8%B7-%D9%85%D9%81%D8%A7%D8%AC%D8%A6-%D9%81%D9%8A-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A8%D9%85%D8%B5%D8%B1-%D8%B9%D9%8A%D8%A7%D8%B1-21-%D9%8A%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9/7663597",
-   "publishedAt": "2026-12-21T13:00:00.000Z"
+   "publishedAt": "2026-12-21T13:00:00.000Z",
+   "noteAngle": true
   },
   "640bba49": {
    "ar": "البنك المركزي المصري ينظم ندوة افتراضية تحت عنوان \"تعزيز الشمول المالي في إفريقيا\"",
@@ -486,9 +506,9 @@
    "ar": "سعر الدولار يتراجع أمام الجنيه في البنوك اليوم الإثنين",
    "en": "The price of the dollar declines against the Egyptian pound in banks today, Monday",
    "fr": "Le prix du dollar baisse par rapport à la livre égyptienne dans les banques aujourd'hui lundi",
-   "noteAr": "سعر الصرف الرسمي يحدد قيمة الجنيه مقابل العملات الأجنبية، وهو ما ينعكس مباشرة على تكلفة استيراد السبائك الخام.",
-   "noteEn": "The official exchange rate determines the local currency value, which directly impacts the import cost of raw bullion.",
-   "noteFr": "Le taux de change officiel fixe la valeur de la monnaie locale, impactant directement le coût d'importation des lingots bruts.",
+   "noteAr": "شح المعروض المتاح وزيادة رغبة الأفراد في البيع يخلقان ضغطاً هبوطياً يلمسه المشتري فوراً في محلات الصاغة.",
+   "noteEn": "Scarce available supply and increased public willingness to sell create downward pressure immediately felt by buyers in local jewelry shops.",
+   "noteFr": "La rareté de l'offre disponible et la propension accrue du public à vendre créent une pression à la baisse immédiatement ressentie par l'acheteur.",
    "noteSource": "ai",
    "tagAr": "العملات",
    "tagEn": "Currencies",
@@ -497,7 +517,8 @@
    "sourceEn": "Youm7",
    "sourceFr": "Youm7",
    "sourceUrl": "https://www.youm7.com/story/2026/12/21/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A7%D8%B1-%D9%8A%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-%D8%A3%D9%85%D8%A7%D9%85-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D9%81%D9%8A-%D8%A7%D9%84%D8%A8%D9%86%D9%88%D9%83-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A5%D8%AB%D9%86%D9%8A%D9%86/7663547",
-   "publishedAt": "2026-12-21T12:25:00.000Z"
+   "publishedAt": "2026-12-21T12:25:00.000Z",
+   "noteAngle": true
   },
   "a47fa8b4": {
    "ar": "التضخم في المغرب يرتفع إلى 2.9 بالمئة في نوفمبر",
@@ -520,9 +541,9 @@
    "ar": "اعرف سعر الدولار بكام مقابل الجنيه في بنك الإسكندرية اليوم الإثنين",
    "en": "Find out how much the dollar is worth against the Egyptian pound at the Bank of Alexandria today, Monday",
    "fr": "Découvrez la valeur du dollar par rapport à la livre égyptienne à la Banque d'Alexandrie aujourd'hui lundi.",
-   "noteAr": "سعر الصرف المعلن يحدد تكلفة استيراد السبائك الخام بالعملة المحلية، مما ينعكس بشكل مباشر على تسعير الجرامات.",
-   "noteEn": "The declared exchange rate determines the local currency cost of importing bullion, directly impacting gram pricing.",
-   "noteFr": "Le taux de change officiel détermine le coût d'importation des lingots, influençant directement le prix des grammes.",
+   "noteAr": "الفجوة بين سعر الشراء وسعر البيع تعني أنك تخسر جزءاً من أموالك بمجرد إتمام معاملة الشراء والبيع في نفس اليوم.",
+   "noteEn": "The gap between the buying and selling price means you lose a portion of your money as soon as you complete a transaction.",
+   "noteFr": "L'écart entre le prix d'achat et de vente signifie que vous perdez une partie de votre argent dès que vous effectuez une transaction.",
    "noteSource": "ai",
    "tagAr": "العملات",
    "tagEn": "Currencies",
@@ -531,7 +552,8 @@
    "sourceEn": "Youm7",
    "sourceFr": "Youm7",
    "sourceUrl": "https://www.youm7.com/story/2026/12/21/%D8%A7%D8%B9%D8%B1%D9%81-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A7%D8%B1-%D8%A8%D9%83%D8%A7%D9%85-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D9%81%D9%8A-%D8%A8%D9%86%D9%83-%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9-%D8%A7%D9%84%D9%8A%D9%88%D9%85/7663842",
-   "publishedAt": "2026-12-21T16:20:00.000Z"
+   "publishedAt": "2026-12-21T16:20:00.000Z",
+   "noteAngle": true
   },
   "3af34da6": {
    "ar": "عاجل: خسائر الذهب تتجاوز الـ 1% وسط صعود جماعي لمؤشرات وول ستريت..والسندات تحكم",
@@ -554,9 +576,9 @@
    "ar": "سعر الذهب اليوم.. انخفاض جديد 5 جنيهات بعيار 21 مستهل التعاملات المسائية",
    "en": "The price of gold today...a new low of 5 pounds, 21 karat, at the beginning of evening trading",
    "fr": "Le prix de l'or aujourd'hui... un nouveau plus bas de 5 livres, 21 carats, au début de la soirée.",
-   "noteAr": "تكلفة العرض والطلب المحلي تحدد هامش التراجع الفعلي للجرام داخل المحلات مقارنة بسعر الصاغة العالمي.",
-   "noteEn": "Local supply and demand costs determine the actual decline margin for the gram inside shops.",
-   "noteFr": "Les coûts de l'offre et de la demande locales déterminent la marge de baisse réelle du gramme.",
+   "noteAr": "المشغولات تفقد جزءاً من قيمتها عند إعادة البيع بسبب المصنعية، بينما السبائك تحافظ على كامل الوزن.",
+   "noteEn": "Jewellery loses part of its value upon resale due to craftsmanship fees, whereas bullion retains its full weight.",
+   "noteFr": "Les bijoux perdent une partie de leur valeur à la revente en raison des frais de fabrication, tandis que les lingots conservent leur poids total.",
    "noteSource": "ai",
    "tagAr": "الذهب",
    "tagEn": "Gold",
@@ -565,7 +587,8 @@
    "sourceEn": "Youm7",
    "sourceFr": "Youm7",
    "sourceUrl": "https://www.youm7.com/story/2026/12/21/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%86%D8%AE%D9%81%D8%A7%D8%B6-%D8%AC%D8%AF%D9%8A%D8%AF-5-%D8%AC%D9%86%D9%8A%D9%87%D8%A7%D8%AA-%D8%A8%D8%B9%D9%8A%D8%A7%D8%B1-21-%D9%85%D8%B3%D8%AA%D9%87%D9%84/7663786",
-   "publishedAt": "2026-12-21T15:27:00.000Z"
+   "publishedAt": "2026-12-21T15:27:00.000Z",
+   "noteAngle": true
   }
  },
  "notesV": 5

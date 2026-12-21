@@ -291,7 +291,18 @@ export async function runNewsIntl() {
       if (await alive(it.url)) checked.push(it);
     }
     summary[lang] = { found: pool.length, kept: checked.length };
-    if (checked.length) store[lang] = checked;
+    if (checked.length) {
+      // A headline that was on the page before keeps the note it was given, so a
+      // refresh never leaves a note under a different headline and never drops one.
+      const before = new Map((Array.isArray(store[lang]) ? store[lang] : []).filter(x => x && x.url).map(x => [x.url, x]));
+      for (const it of checked) {
+        const old = before.get(it.url);
+        if (!old) continue;
+        if (old.noteEn) it.noteEn = old.noteEn;
+        if (old.noteFr) it.noteFr = old.noteFr;
+      }
+      store[lang] = checked;
+    }
   }
 
   store.generatedAt = new Date().toISOString();
