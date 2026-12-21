@@ -1,0 +1,163 @@
+// Translates the news headlines once, at fetch time, and stores ar/en/fr in
+// data/news-i18n.json. The English and French pages read that file, so a
+// headline is translated a single time and never per visitor. No paid service.
+// Run: node scripts/news-i18n.mjs   (also imported by scripts/prerender.mjs)
+import fs from 'node:fs';
+import path from 'node:path';
+
+const WK = 'https://ayar-proxy.ezzoabdo17.workers.dev';
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const FILE = path.join(root, 'data', 'news-i18n.json');
+const KEEP_DAYS = 14, MAX_ITEMS = 300;
+
+// The outlets' own names as each outlet writes them, so the English and French
+// pages carry no Arabic script. An unknown outlet keeps its name unchanged.
+const SOURCE = {
+  'اليوم السابع': { en: 'Youm7', fr: 'Youm7' },
+  'سكاي نيوز عربية': { en: 'Sky News Arabia', fr: 'Sky News Arabia' },
+  'Investing.com': { en: 'Investing.com', fr: 'Investing.com' }
+};
+
+const TAG = {
+  'الذهب': { en: 'Gold', fr: 'Or' },
+  'العملات': { en: 'Currencies', fr: 'Devises' },
+  'اقتصاد': { en: 'Economy', fr: 'Économie' },
+  'أخبار': { en: 'News', fr: 'News' }
+};
+
+export function newsKey(s) {
+  let h = 5381;
+  for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+  return h.toString(16);
+}
+
+const AR = /[\u0600-\u06FF]/;
+
+// Egyptian news says "الجنيه" for the Egyptian pound; without the qualifier the
+// French engine renders it as "livre sterling", which is a different currency.
+function preprocess(t) {
+  return String(t).replace(/الجنيه(?!\s*الإسترليني)/g, 'الجنيه المصري');
+}
+
+const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; ayar-news/1.0)' };
+
+// Free engines, tried in order. No key, no paid tier.
+async function engineGtx(t, tl) {
+  const u = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=ar&tl=' + tl +
+    '&dt=t&q=' + encodeURIComponent(t);
+  const r = await fetch(u, { headers: UA });
+  if (!r.ok) throw new Error('gtx HTTP ' + r.status);
+  const j = await r.json();
+  return (j[0] || []).map(s => s[0]).join('').trim();
+}
+async function engineClients5(t, tl) {
+  const u = 'https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=ar&tl=' + tl + '&q=' + encodeURIComponent(t);
+  const r = await fetch(u, { headers: UA });
+  if (!r.ok) throw new Error('clients5 HTTP ' + r.status);
+  const j = await r.json();
+  const v = Array.isArray(j) ? j[0] : j;
+  return String(typeof v === 'string' ? v : (Array.isArray(v) ? v[0] : '') || '').trim();
+}
+async function engineMyMemory(t, tl) {
+  const u = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(t) + '&langpair=ar|' + tl;
+  const r = await fetch(u, { headers: UA });
+  if (!r.ok) throw new Error('mymemory HTTP ' + r.status);
+  const j = await r.json();
+  return String((j && j.responseData && j.responseData.translatedText) || '').trim();
+}
+
+async function translate(text, tl) {
+  const src = preprocess(text);
+  let last = '';
+  for (const engine of [engineGtx, engineClients5, engineMyMemory]) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const out = await engine(src, tl);
+        if (out && !AR.test(out)) return out;
+        last = 'empty or untranslated result';
+        break;
+      } catch (e) {
+        last = e.message;
+        if (/429|5\d\d/.test(e.message)) await new Promise(r => setTimeout(r, 1500 * (attempt + 1)));
+        else break;
+      }
+    }
+  }
+  throw new Error(last || 'translation failed');
+}
+
+async function main() {
+  let items = [];
+  try {
+    const r = await fetch(WK + '/api/news', { headers: { 'User-Agent': 'ayar-news/1.0' } });
+    if (!r.ok) throw new Error('news HTTP ' + r.status);
+    const j = await r.json();
+    items = (Array.isArray(j) ? j : j.items || []).filter(x => x && x.title && /^https?:\/\//.test(x.sourceUrl || ''));
+  } catch (e) {
+    console.error('news-i18n: could not read the news feed:', e.message);
+    return { translated: 0, total: 0, kept: 0 };
+  }
+
+  let store = { generatedAt: null, items: {} };
+  try { store = JSON.parse(fs.readFileSync(FILE, 'utf8')); } catch (_) {}
+  if (!store || typeof store.items !== 'object' || !store.items) store = { generatedAt: null, items: {} };
+
+  const cutoff = Date.now() - KEEP_DAYS * 864e5;
+  const next = {};
+  for (const [k, v] of Object.entries(store.items)) {
+    const t = Date.parse(v.publishedAt || '');
+    if (isFinite(t) && t < cutoff) continue;
+    next[k] = v;
+  }
+
+  let translated = 0, failed = 0;
+  for (const it of items) {
+    const key = newsKey(it.sourceUrl);
+    const have = next[key];
+    const src = SOURCE[it.source] || null;
+    if (have && have.en && have.fr) {
+      have.sourceEn = have.sourceEn || (src ? src.en : it.source || '');
+      have.sourceFr = have.sourceFr || (src ? src.fr : it.source || '');
+      continue;
+    }
+    try {
+      const en = await translate(it.title, 'en');
+      const fr = await translate(it.title, 'fr');
+      const tag = TAG[it.tag] || null;
+      next[key] = {
+        ar: it.title, en, fr,
+        tagAr: it.tag || '', tagEn: tag ? tag.en : '', tagFr: tag ? tag.fr : '',
+        source: it.source || '', sourceEn: src ? src.en : (it.source || ''), sourceFr: src ? src.fr : (it.source || ''),
+        sourceUrl: it.sourceUrl, publishedAt: it.publishedAt || ''
+      };
+      translated++;
+    } catch (e) {
+      failed++;
+      console.error('news-i18n: skipped one headline (' + e.message + ')');
+    }
+    await new Promise(r => setTimeout(r, 250));
+  }
+
+  const keys = Object.keys(next);
+  if (keys.length > MAX_ITEMS) {
+    keys.sort((a, b) => Date.parse(next[b].publishedAt || 0) - Date.parse(next[a].publishedAt || 0));
+    for (const k of keys.slice(MAX_ITEMS)) delete next[k];
+  }
+
+  store.generatedAt = new Date().toISOString();
+  store.items = next;
+  fs.mkdirSync(path.dirname(FILE), { recursive: true });
+  const body = JSON.stringify(store, null, 1);
+  let old = null;
+  try { old = fs.readFileSync(FILE, 'utf8'); } catch (_) {}
+  if (old !== body) fs.writeFileSync(FILE, body + '\n');
+  const kept = Object.keys(next).length;
+  const ready = Object.values(next).filter(v => v.en && v.fr).length;
+  console.log(`news-i18n: ${items.length} headlines in feed, ${translated} newly translated, ${failed} failed, ${ready} bilingual of ${kept} stored`);
+  return { translated, failed, total: items.length, kept, ready };
+}
+
+if (process.argv[1] && process.argv[1].endsWith('news-i18n.mjs')) {
+  main().catch(e => { console.error('news-i18n:', e.message); process.exit(0); });
+}
+export { main as runNewsI18n };

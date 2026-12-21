@@ -833,3 +833,11 @@ ${headlines}
   console.log('sitemap urls:', sm.count);
 }
 console.log('changed files:', dirty.length, dirty.slice(0, 20).join(', '));
+
+// News headline translations (ar/en/fr), cached so each headline is translated once.
+try {
+  const { runNewsI18n } = await import("./news-i18n.mjs");
+  await runNewsI18n();
+} catch (e) {
+  console.error("news-i18n skipped:", e.message);
+}
