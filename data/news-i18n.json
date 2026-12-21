@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-21T19:37:45.860Z",
+ "generatedAt": "2026-12-21T21:08:00.416Z",
  "items": {
   "7295bb3e": {
    "ar": "تراجع سعر الدولار مقابل الجنيه خلال التعاملات الصباحية",
@@ -657,6 +657,40 @@
    "sourceFr": "Youm7",
    "sourceUrl": "https://www.youm7.com/story/2026/12/21/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D9%85%D8%B3%D8%A7%D8%A1-%D8%A7%D9%84%D8%A5%D8%AB%D9%86%D9%8A%D9%86-21-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026/7663924",
    "publishedAt": "2026-12-21T17:00:00.000Z"
+  },
+  "e95a618a": {
+   "ar": "أسعار الذهب اليوم في مصر مع ختام التعاملات.. عيار 21 يخسر 70 جنيها ويسجل 5740 جنيها",
+   "en": "Gold prices today in Egypt at the end of trading... 21 karat loses 70 pounds and records 5,740 pounds",
+   "fr": "Prix ​​de l'or aujourd'hui en Egypte à la fin des échanges... Le 21 carats perd 70 livres et enregistre 5 740 livres",
+   "noteAr": "قيمة المصنعية المضافة تحدد السعر النهائي للجرام داخل المحلات، مما يجعل التكلفة الفعلية تختلف عن السعر المعلن.",
+   "noteEn": "The added workshop fees determine the final gram price inside local shops, causing the actual cost to vary.",
+   "noteFr": "Les frais de fabrication déterminent le prix final du gramme en boutique, faisant varier le coût réel.",
+   "noteSource": "ai",
+   "tagAr": "الذهب",
+   "tagEn": "Gold",
+   "tagFr": "Or",
+   "source": "اليوم السابع",
+   "sourceEn": "Youm7",
+   "sourceFr": "Youm7",
+   "sourceUrl": "https://www.youm7.com/story/2026/12/21/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D9%85%D8%B9-%D8%AE%D8%AA%D8%A7%D9%85-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%B9%D9%8A%D8%A7%D8%B1-21/7663933",
+   "publishedAt": "2026-12-21T21:00:00.000Z"
+  },
+  "def89dbe": {
+   "ar": "عيار 24 بدون مصنعية بـ 6560 جنيها.. تعرف على سعر الذهب اليوم الاثنين",
+   "en": "24 karat, without manufacturing, for 6560 pounds. Find out the price of gold today, Monday",
+   "fr": "24 carats, sans fabrication, pour 6560 livres. Découvrez le prix de l'or aujourd'hui, lundi",
+   "noteAr": "تكلفة تصنيع المشغولات ترفع السعر الفعلي للجرام داخل المحلات فوق السعر المعلن للأوقية.",
+   "noteEn": "The manufacturing fees increase the actual retail price of gold per gram above the baseline.",
+   "noteFr": "Les frais de fabrication augmentent le prix réel de l'or par gramme par rapport au cours de base.",
+   "noteSource": "ai",
+   "tagAr": "الذهب",
+   "tagEn": "Gold",
+   "tagFr": "Or",
+   "source": "اليوم السابع",
+   "sourceEn": "Youm7",
+   "sourceFr": "Youm7",
+   "sourceUrl": "https://www.youm7.com/story/2026/12/21/%D8%B9%D9%8A%D8%A7%D8%B1-24-%D8%A8%D8%AF%D9%88%D9%86-%D9%85%D8%B5%D9%86%D8%B9%D9%8A%D8%A9-%D8%A8%D9%80-6560-%D8%AC%D9%86%D9%8A%D9%87%D8%A7-%D8%AA%D8%B9%D8%B1%D9%81-%D8%B9%D9%84%D9%89-%D8%B3%D8%B9%D8%B1/7663951",
+   "publishedAt": "2026-12-21T20:00:00.000Z"
   }
  },
  "notesV": 5
