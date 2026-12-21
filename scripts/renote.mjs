@@ -121,8 +121,13 @@ async function main() {
     // avoid list: every note that is not being rewritten, plus what we already wrote
     const avoid = entries.filter(([k2]) => !touched.has(k2)).map(([, v2]) => v2.noteAr);
     let done = null;
-    for (let attempt = 0; attempt < 4 && !done; attempt++) {
-      const a = ANGLES[(angle++) % ANGLES.length];
+    // If the nearest note already talks about workmanship, do not go there again.
+    const near = entries.filter(([k2]) => k2 !== k).map(([, v2]) => [jaccard(v.noteAr, v2.noteAr), v2.noteAr]).sort((x, y) => y[0] - x[0])[0];
+    const taken = near && /مصنعي|الفرق بين سعر المعدن/.test(near[1]) ? /مصنعي|الصنعة/ : null;
+    for (let attempt = 0; attempt < 6 && !done; attempt++) {
+      let a = ANGLES[(angle++) % ANGLES.length];
+      if (taken && taken.test(a)) { a = ANGLES[(angle++) % ANGLES.length]; if (taken.test(a)) a = ANGLES[(angle++) % ANGLES.length]; }
+      if (taken && taken.test(a)) continue;
       const out = await ask(v.ar || '', a, avoid.concat(done ? [done.noteAr] : []));
       if (!out) continue;
       if (worstWith(out.ar, avoid) > LIMIT) continue;
