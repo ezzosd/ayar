@@ -23,12 +23,13 @@ jobs:
           git fetch origin content/notes-v3 || true
           git checkout origin/content/notes-v3 -- data/news-i18n.json data/news-intl.json || true
       - name: regenerate the Arabic notes that read alike
+        if: ${{ inputs.only != 'intl' }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           RENOTE_ONLY: ${{ inputs.only }}
         run: node scripts/renote.mjs
       - name: write the English and French notes
-        if: ${{ inputs.only == '' }}
+        if: ${{ inputs.only == '' || inputs.only == 'intl' }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node scripts/news-intl-notes.mjs
