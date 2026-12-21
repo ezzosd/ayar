@@ -129,7 +129,11 @@ async function main() {
   if (!KEY) { console.error('renote: no GEMINI_API_KEY'); process.exit(1); }
   const store = JSON.parse(fs.readFileSync(FILE, 'utf8'));
   const items = store.items || {};
-  const entries = Object.entries(items).filter(([, v]) => v && v.noteAr);
+  const ONLY0 = (process.env.RENOTE_ONLY || '').split('|').map(x => x.trim()).filter(Boolean);
+  // Normally only notes that already exist are revisited; when headlines are
+  // named, a headline with no note at all is included so it can be filled in.
+  const entries = Object.entries(items).filter(([, v]) => v && (v.noteAr || (ONLY0.length && ONLY0.some(t => (v.ar || '').includes(t)))));
+  for (const [, v] of entries) if (!v.noteAr) v.noteAr = '';
   console.log('renote: ' + entries.length + ' notes on the page');
 
   // notes that drifted off their own headline come first, then the ones that
@@ -180,7 +184,7 @@ async function main() {
       const out = await ask(v.ar || '', a, avoid.concat(done ? [done.noteAr] : []));
       if (!out) continue;
       if (worstWith(out.ar, avoid) > LIMIT) continue;
-      if (ONLY.length) { const ok = await judge(v.ar || '', out.ar).catch(() => null); if (ok === false) { console.log('renote: rejected a line that drifted again'); continue; } }
+      if (ONLY.length && v.noteAr) { const ok = await judge(v.ar || '', out.ar).catch(() => null); if (ok === false) { console.log('renote: rejected a line that drifted again'); continue; } }
       done = out;
     }
     if (done) {
