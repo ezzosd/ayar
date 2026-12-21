@@ -135,7 +135,11 @@ async function main() {
   // notes that drifted off their own headline come first, then the ones that
   // share too much wording with another note
   const offTopic = new Set();
-  if (process.env.RELEVANCE !== '0') {
+  const ONLY = (process.env.RENOTE_ONLY || '').split('|').map(x => x.trim()).filter(Boolean);
+  if (ONLY.length) {
+    for (const [k, v] of entries) if (ONLY.some(t => (v.ar || '').includes(t))) { offTopic.add(k); console.log('renote: asked for | ' + (v.ar || '').slice(0, 55)); }
+    console.log('renote: ' + offTopic.size + ' notes picked by name');
+  } else if (process.env.RELEVANCE !== '0') {
     for (const [k, v] of entries) {
       const ok = await judge(v.ar || '', v.noteAr).catch(() => null);
       if (ok === false) { offTopic.add(k); console.log('renote: off-topic | ' + (v.ar || '').slice(0, 50) + ' | ' + v.noteAr.slice(0, 55)); }

@@ -1,6 +1,11 @@
 name: renote
 on:
   workflow_dispatch:
+    inputs:
+      only:
+        description: 'headline fragments separated by | (empty = full pass)'
+        required: false
+        default: ''
 permissions:
   contents: write
 jobs:
@@ -20,8 +25,10 @@ jobs:
       - name: regenerate the Arabic notes that read alike
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          RENOTE_ONLY: ${{ inputs.only }}
         run: node scripts/renote.mjs
       - name: write the English and French notes
+        if: ${{ inputs.only == '' }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node scripts/news-intl-notes.mjs
