@@ -7,6 +7,8 @@ on:
     branches: [main]
     paths:
       - 'scripts/prerender.mjs'
+      - 'scripts/inject-page-schema.mjs'
+      - 'scripts/sitemap.mjs'
       - '.github/workflows/update-prices.yml'
   schedule:
     - cron: '7 */3 * * *'   # every 3 hours
@@ -24,6 +26,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Full history: the sitemap dates every page from its own last commit, and a
+          # one-commit clone would stamp every URL with today's date instead.
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -31,6 +37,8 @@ jobs:
         run: node scripts/prerender.mjs
       - name: Write the site Organization/WebSite schema into every page
         run: node scripts/inject-site-schema.mjs
+      - name: Add FAQ and Article schema where the page already answers questions
+        run: node scripts/inject-page-schema.mjs
       - name: Keep the site information links on every page
         run: node scripts/add-footers.mjs
       - name: Refuse to publish a page with broken markup
@@ -41,7 +49,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for attempt in 1 2 3 4 5; do
             if [ -z "$(git status --porcelain)" ]; then echo "No changes."; exit 0; fi
-            git add -A -- index.html en/index.html fr/index.html gold-price en/gold-price fr/gold-price data news sitemap.xml
+            git add -A -- index.html en/index.html fr/index.html gold-price en/gold-price fr/gold-price data news sitemap.xml guides about.html privacy.html contact.html terms.html disclaimer.html en/about.html en/privacy.html en/contact.html en/terms.html en/disclaimer.html fr/about.html fr/privacy.html fr/contact.html fr/terms.html fr/disclaimer.html assets
             git commit -m "chore: update prices and daily pages"
             if git push; then exit 0; fi
             echo "Push rejected (attempt $attempt). Resetting to latest main and re-rendering."
@@ -49,6 +57,7 @@ jobs:
             git reset --hard origin/main
             node scripts/prerender.mjs
             node scripts/inject-site-schema.mjs
+            node scripts/inject-page-schema.mjs
             sleep $((attempt * 3))
           done
           echo "Push failed after retries."

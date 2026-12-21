@@ -78,6 +78,31 @@ const LOC = {
 };
 const nameL = (L, slug, c) => L === 'ar' ? c.name : NAMES[L][slug];
 const symL = (L, c) => L === 'ar' ? c.sym : c.cur;
+// The one workmanship basis used by the page and by the calculator fallbacks below.
+const manufEstimate = (gramPrice, c) => gramPrice * (c.manuf ?? 0);
+
+// The country comparison table is part of the page's content, so it is written into the HTML
+// here instead of waiting for the browser script: a crawler and a reader without JavaScript
+// both see the same rows. The browser script replaces them with the same figures on load.
+const FLAGS = { egypt: 'EG', 'saudi-arabia': 'SA', uae: 'AE', bahrain: 'BH', iraq: 'IQ', kuwait: 'KW', qatar: 'QA', oman: 'OM', jordan: 'JO', algeria: 'DZ', morocco: 'MA', sudan: 'SD' };
+const COMPARE_TXT = {
+  ar: (usd) => `نستخدم سعرًا مرجعيًا واحدًا لجرام الذهب الخام بالدولار (<b>${usd} $</b> لعيار 21)، ثم نحوّله إلى العملة المحلية لكل دولة. الفروق في العمود الثاني مصدرها سعر الصرف فقط، والجدول مرجعي وليس ترتيب أسعار محلات.`,
+  en: (usd) => `We use one reference price for a gram of raw gold in US dollars (<b>${usd} $</b> for 21K), then convert it into each country’s local currency. Differences in the second column come from the exchange rate alone; the table is a reference, not a ranking of shop prices.`,
+  fr: (usd) => `Nous utilisons un prix de référence unique du gramme d’or brut en dollars (<b>${usd} $</b> pour 21 carats), puis nous le convertissons dans la monnaie locale de chaque pays. Les écarts de la deuxième colonne proviennent uniquement du taux de change ; le tableau est une référence, pas un classement des prix en boutique.`,
+};
+function applyCompare(html, L) {
+  if (!html.includes('id="compareBody"')) return html;
+  const usdGram21 = xau / GRAM_PER_OZ * 21 / 24;
+  const rows = Object.entries(COUNTRIES).map(([slug, c]) => {
+    const g = figures(c.cur);
+    if (!g) return '';
+    return `<tr><td class="country"><span class="flag">${FLAGS[slug]}</span>${nameL(L, slug, c)}</td><td>${fmtL(L, g.g24 * 21 / 24, c.dec)} ${symL(L, c)}</td></tr>`;
+  }).join('');
+  const summary = `<p style="margin:2px 0 0;font-size:12px;line-height:1.9;color:var(--muted)">${COMPARE_TXT[L](fmtL(L, usdGram21, 2))}</p>`;
+  html = html.replace(/(<tbody id="compareBody">)[\s\S]*?(<\/tbody>)/, (_, a, b) => a + '<!--ay-compare:start-->' + rows + '<!--ay-compare:end-->' + b);
+  html = html.replace(/(<div class="compare-summary" id="compareSummary">)[\s\S]*?(<\/div>)/, (_, a, b) => a + '<!--ay-compare:start-->' + summary + '<!--ay-compare:end-->' + b);
+  return html;
+}
 
 function karatCards(f, c, L = 'ar') {
   const T = LOC[L];
@@ -184,6 +209,8 @@ for (const L of ['ar', 'en', 'fr']) for (const [slug, c] of Object.entries(COUNT
   html = html.replace(/(id="ozLocal">)[^<]*/, (_, a) => a + fmtL(L, f.oz, c.dec));
   html = html.replace(/(id="ozCur">)[^<]*/, (_, a) => a + symL(L, c));
   html = html.replace(/(id="ozUsd">)[^<]*/, (_, a) => a + fmtL(L, xau, 2));
+  html = html.replace(/(id="manufValue"[^>]*value=")[^"]*"/, (_, a) => a + fmtL(L, manufEstimate(f.g24 * 21 / 24, c), 2) + '"');
+  html = applyCompare(html, L);
   html = stampDates(html, now.toISOString());
   writeIfChanged(file, html);
 }
@@ -208,13 +235,15 @@ function renderHomeCalculatorFallbacks(html, L, c, f) {
   html = replaceIdText(html, 'calcSellTotal', money(sellTotal));
   html = replaceIdText(html, 'calcSpread', '−' + fmtL(L, spread, c.dec) + ' (' + fmtL(L, spreadPct, 1) + '%)');
 
-  // Advanced calculator defaults: 10 g, 21K, official fixed workmanship of 64.41 per gram.
-  const advancedWorkmanship = 64.41 * 10;
+  // Advanced calculator defaults: 10 g, 21K, the country's estimated workmanship percentage
+  // of the raw karat price — the same basis the karat cards use for "buy from dealer".
+  const advancedWorkmanship = manufEstimate(gram21, c) * 10;
   const advancedTax = advancedWorkmanship * (c.tax || 0);
   const advancedBuy = base + advancedWorkmanship + advancedTax;
   const advancedSell = sellTotal;
   const advancedLoss = advancedBuy - advancedSell;
   const advancedLossPct = advancedBuy > 0 ? advancedLoss / advancedBuy * 100 : 0;
+  html = html.replace(/(id="manufValue"[^>]*value=")[^"]*"/, (_, a) => a + fmtL(L, manufEstimate(gram21, c), 2) + '"');
   html = replaceIdText(html, 'manufBase', money(base));
   html = replaceIdText(html, 'manufManuf', '+' + money(advancedWorkmanship));
   html = replaceIdText(html, 'manufTax', '+' + money(advancedTax));
@@ -252,6 +281,7 @@ for (const L of ['ar', 'en', 'fr']) {
   html = stampDates(html, now.toISOString());
   html = upsertHomePageNode(html, L, LOC[L].prefix, now.toISOString());
   html = renderHomeCalculatorFallbacks(html, L, c, f);
+  html = applyCompare(html, L);
   writeIfChanged(homeFile, html);
 }
 
