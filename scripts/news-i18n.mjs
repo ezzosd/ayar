@@ -10,6 +10,7 @@ const WK = 'https://ayar-proxy.ezzoabdo17.workers.dev';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const FILE = path.join(root, 'data', 'news-i18n.json');
 const KEEP_DAYS = 14, MAX_ITEMS = 300;
+const NOTES_MAX = Number(process.env.NOTES_MAX || 100); // cap AI calls per run
 
 // The outlets' own names as each outlet writes them, so the English and French
 // pages carry no Arabic script. An unknown outlet keeps its name unchanged.
@@ -87,6 +88,68 @@ async function translate(text, tl) {
   throw new Error(last || 'translation failed');
 }
 
+const GEMINI_KEY = process.env.GEMINI_API_KEY || '';
+const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
+const GEMINI_SYS = `أنت محرر في «عيار»، موقع عربي لأسعار الذهب والفضة في 12 سوقًا عربيًا.
+مهمتك: تعليق أصلي قصير على خبر، يضيف قيمة لقارئ يتابع أسعار الذهب والعملات.
+لكل خبر اكتب ثلاث نسخ من نفس المعنى: عربية وإنجليزية وفرنسية، كل واحدة بلغتها الطبيعية.
+قواعد صارمة:
+- كل نسخة جملة واحدة من 10 إلى 20 كلمة.
+- ممنوع أي رقم أو نسبة أو تاريخ أو توقع سعري.
+- ممنوع إعادة صياغة العنوان أو تكرار كلماته.
+- ممنوع النصح بالشراء أو البيع، وممنوع وصف الخبر بأنه مهم أو فرصة.
+- ممنوع أي سبب غير مذكور في الخبر.
+- ممنوع الكلام الفارغ: لا تكتب «يستوجب مراقبة» أو «يستدعي متابعة» أو «يوجه الأنظار» أو «مشهد» أو «يعكس». كل جملة لازم تشرح آلية ملموسة: ما الذي يحدد السعر فعليًا، أو ما الفرق الذي يدفعه المشتري، أو ما الشرط الذي يغيّر الصورة.
+أمثلة على الأسلوب المطلوب (لا تنسخها):
+«المصنعية والرسوم المحلية هي الفارق بين سعر الأوقية وسعر الجرام في المحلات، ولهذا يختلف السعر بين محل وآخر.»
+«قرار الفائدة يحدد عائد البديل الآمن، وعادة يتحرك الطلب على الذهب في الاتجاه المعاكس.»
+أخرج JSON فقط بالشكل: {"ar":"...","en":"...","fr":"..."}`;
+
+const BANNED = {
+  ar: /بالغ الأهمية|من المهم|فرصة|ينصح|يُنصح|ننصح|الأفضل|ملاذ استراتيجي|البورصة العالمية|مراقبة|متابعة|يستوجب|يستدعي|يوجه الأنظار|مشهد|يعكس|أنظار/,
+  en: /important|opportunit|should|recommend|advice|safe haven|monitor|watch closely|warrants|warrant|attention/i,
+  fr: /important|occasion|devriez|recommand|conseil|surveill|attentio|exige de suivre/i
+};
+
+// Reject an AI line that is empty, truncated, numeric, advisory or a restatement.
+function validNote(t, lang) {
+  const s = String(t || '').trim();
+  if (!s) return false;
+  const words = s.split(/\s+/).length;
+  if (words < 8 || words > 25) return false;
+  if (/[0-9\u0660-\u0669\u06F0-\u06F9]/.test(s)) return false;
+  if (!/[.؟!]$/.test(s)) return false;
+  if (BANNED[lang] && BANNED[lang].test(s)) return false;
+  return true;
+}
+
+async function aiNote(item) {
+  if (!GEMINI_KEY) return null;
+  const body = JSON.stringify({
+    systemInstruction: { parts: [{ text: GEMINI_SYS }] },
+    contents: [{ parts: [{ text: 'الخبر: ' + item.title }] }],
+    generationConfig: { temperature: 0.8, maxOutputTokens: 700, responseMimeType: 'application/json' }
+  });
+  let r = null;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + GEMINI_MODEL + ':generateContent', {
+      method: 'POST',
+      headers: { 'x-goog-api-key': GEMINI_KEY, 'Content-Type': 'application/json' },
+      body
+    });
+    if (r.ok) break;
+    if (r.status === 429 || r.status >= 500) await new Promise(res => setTimeout(res, 10000 * (attempt + 1)));
+    else break;
+  }
+  if (!r.ok) throw new Error('gemini HTTP ' + r.status);
+  const j = await r.json();
+  const txt = ((j.candidates || [])[0] || {}).content?.parts?.map(p => p.text || '').join('') || '';
+  let out = null;
+  try { out = JSON.parse(txt.replace(/^```json\s*|```$/g, '').trim()); } catch (_) { return null; }
+  if (!out || !validNote(out.ar, 'ar') || !validNote(out.en, 'en') || !validNote(out.fr, 'fr')) return null;
+  return { noteAr: out.ar.trim(), noteEn: out.en.trim(), noteFr: out.fr.trim() };
+}
+
 async function main() {
   let items = [];
   try {
@@ -127,8 +190,16 @@ async function main() {
       const en = await translate(it.title, 'en');
       const fr = await translate(it.title, 'fr');
       const tag = TAG[it.tag] || null;
+      let note = { noteAr: '', noteEn: '', noteFr: '' }, noteSource = 'library';
+      try {
+        const ai = await aiNote(it);
+        if (ai) { note = ai; noteSource = 'ai'; }
+      } catch (e) {
+        console.error('news-i18n: AI note unavailable (' + e.message + '), using the library line');
+      }
+      if (!note.noteAr) note = makeNote(it, usage);
       next[key] = {
-        ar: it.title, en, fr, ...makeNote(it, usage),
+        ar: it.title, en, fr, ...note, noteSource,
         tagAr: it.tag || '', tagEn: tag ? tag.en : '', tagFr: tag ? tag.fr : '',
         source: it.source || '', sourceEn: src ? src.en : (it.source || ''), sourceFr: src ? src.fr : (it.source || ''),
         sourceUrl: it.sourceUrl, publishedAt: it.publishedAt || ''
@@ -141,18 +212,30 @@ async function main() {
     await new Promise(r => setTimeout(r, 250));
   }
 
-  // One-off re-spread: earlier versions picked a line by hash alone, which put the
-  // same line on neighbouring cards. Rewrite every stored note once.
-  const respread = store.notesV !== 4;
-  if (respread) for (const v of Object.values(next)) {
-    Object.assign(v, makeNote({ title: v.ar, tag: v.tagAr, sourceUrl: v.sourceUrl }, usage));
-    v.notesV = 4;
-  }
-  // Any stored headline that still has no commentary gets one, even if it has
-  // already dropped out of the current feed.
+  // Notes: an AI line per headline when the model answers, with the library as
+  // the fallback for anything the model refuses, truncates or writes too vaguely.
+  let aiTried = 0;
   for (const v of Object.values(next)) {
-    if (!v.noteAr || !v.noteEn || !v.noteFr) Object.assign(v, makeNote({ title: v.ar, tag: v.tagAr, sourceUrl: v.sourceUrl }, usage));
+    if (v.noteSource === 'ai' && v.noteAr && v.noteEn && v.noteFr) continue;
+    if (aiTried >= NOTES_MAX) break;
+    aiTried++;
+    let done = false;
+    if (GEMINI_KEY) {
+      try {
+        const ai = await aiNote({ title: v.ar });
+        if (ai) { Object.assign(v, ai); v.noteSource = 'ai'; done = true; }
+      } catch (e) {
+        console.error('news-i18n: AI note unavailable (' + e.message + '), using the library line');
+      }
+    }
+    if (!done) {
+      if (!(v.noteAr && v.noteEn && v.noteFr)) Object.assign(v, makeNote({ title: v.ar, tag: v.tagAr, sourceUrl: v.sourceUrl }, usage));
+      v.noteSource = v.noteSource || 'library';
+    }
+    if (GEMINI_KEY) await new Promise(res => setTimeout(res, 1000));
   }
+
+  for (const v of Object.values(next)) if (v.noteAr && !v.noteSource) v.noteSource = 'library';
 
   const keys = Object.keys(next);
   if (keys.length > MAX_ITEMS) {
@@ -161,7 +244,7 @@ async function main() {
   }
 
   store.generatedAt = new Date().toISOString();
-  store.notesV = 4;
+  store.notesV = 5;
   store.items = next;
   fs.mkdirSync(path.dirname(FILE), { recursive: true });
   const body = JSON.stringify(store, null, 1);
@@ -170,7 +253,8 @@ async function main() {
   if (old !== body) fs.writeFileSync(FILE, body + '\n');
   const kept = Object.keys(next).length;
   const ready = Object.values(next).filter(v => v.en && v.fr).length;
-  console.log(`news-i18n: ${items.length} headlines in feed, ${translated} newly translated, ${failed} failed, ${ready} bilingual of ${kept} stored`);
+  const aiCount = Object.values(next).filter(v => v.noteSource === 'ai').length;
+  console.log(`news-i18n: ${items.length} headlines in feed, ${translated} newly translated, ${failed} failed, ${ready} bilingual of ${kept} stored, notes ai=${aiCount} library=${kept - aiCount}`);
   return { translated, failed, total: items.length, kept, ready };
 }
 

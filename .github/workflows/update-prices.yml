@@ -34,6 +34,8 @@ jobs:
         with:
           node-version: 22
       - name: Render prices and daily pages
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node scripts/prerender.mjs
       - name: Write the site Organization/WebSite schema into every page
         run: node scripts/inject-site-schema.mjs
