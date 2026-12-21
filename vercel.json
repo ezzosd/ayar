@@ -1,14 +1,10 @@
 {
   "redirects": [
     {
-      "source": "/gold-price/:market/:date(\\d{4}-\\d{2}-\\d{2})",
-      "destination": "/gold-price/:market/archive/",
-      "statusCode": 301
-    },
-    {
-      "source": "/gold-price/:market/:date(\\d{4}-\\d{2}-\\d{2})/",
-      "destination": "/gold-price/:market/archive/",
-      "statusCode": 301
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.ayargo.com" }],
+      "destination": "https://ayargo.com/:path*",
+      "permanent": true
     }
   ]
 }
