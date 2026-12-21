@@ -379,7 +379,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </nav>
 
-<main class="wrap" id="main">
+<main class="wrap" id="main" data-merged-calc="1">
 
 
 
@@ -658,23 +658,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section class="section" id="calculators">
     <div class="section-head"><h2>Calculateurs d’or et de fabrication</h2></div>
     <div class="grid two">
-      <article class="card">
-        <h3 class="card-title">Calculer les prix d’achat et de vente</h3>
-        <div class="form-row">
-          <label class="field">Poids (grammes)<input type="number" id="calcWeight" value="10" min="0" step="0.1" inputmode="decimal"></label>
-          <label class="field">Carat<select id="calcKarat"><option value="24">24</option><option value="22">22</option><option value="21" selected>21</option><option value="18">18</option><option value="14">14</option><option value="12">12</option></select></label>
-        </div>
-        <label class="field" style="margin-top:10px">Frais de fabrication (%)<input type="number" id="calcManuf" value="7" min="0" max="50" step="0.5" inputmode="decimal"></label>
-        <div class="calc-breakdown">
-          <div class="calc-row"><span>Prix au comptant</span><strong id="calcBase">55 200,11 EGP</strong></div>
-          <div class="calc-row"><span>+ Fabrication</span><strong id="calcManufVal">+3 864,01 EGP</strong></div>
-          <div class="calc-row"><span>+ Taxe</span><strong id="calcTaxVal">+540,96 EGP</strong></div>
-          <div class="calc-row total-buy"><span>💵 Achat au commerçant</span><strong id="calcBuyTotal">59 605,08 EGP</strong></div>
-          <div class="calc-row total-sell"><span>💰 Vente au commerçant</span><strong id="calcSellTotal">53 544,11 EGP</strong></div>
-          <div class="calc-row spread"><span>⚠️ Perte à la revente</span><strong id="calcSpread">−6 060,97 (10,2%)</strong></div>
-        </div>
-        <p class="unit" id="calcNote">Calcul indicatif. Les taxes, frais de fabrication et marges varient selon le pays et le vendeur.</p>
-      </article>
+      
 
       <!-- 🆕 حاسبة المصنعية المتقدمة -->
       <article class="card">
@@ -1478,34 +1462,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     inp.addEventListener('input', () => {
       const cc = COUNTRIES.find(x => x.code === state.code) || c;
       const g24 = market.goldOz / GRAM_PER_OZ * cc.rate;
-      updateCalculator(g24, cc);
       updateManufCalculator(g24, cc);
     });
   }
   const EST_NOTE = { ar: 'الناتج تقديري، والرقم النهائي على فاتورة الصايغ.', en: 'Estimate only — the final figure is on the jeweller’s invoice.', fr: 'Estimation seulement — le montant final figure sur la facture du bijoutier.' };
   function estNote() { return EST_NOTE[document.documentElement.lang] || EST_NOTE.ar; }
 
-  function updateCalculator(goldGram24, c) {
-    ensureTaxRow('calcNote', 'calcTaxInput', 'calcTaxSrc', c);
-    const w = parseFloat(el('calcWeight').value) || 0;
-    const k = parseInt(el('calcKarat').value, 10) || 24;
-    const manufPct = parseFloat(el('calcManuf').value) || 0;
-    const gramPrice = goldGram24 * k / 24;
-    const base = gramPrice * w;
-    const manuf = base * (manufPct/100);
-    const tax = manuf * taxPctFrom('calcTaxInput', c);
-    const buyTotal = base + manuf + tax;
-    const sellTotal = base * (1 - (c.bidSpread || 0.02));
-    const spread = buyTotal - sellTotal;
-    const spreadPct = buyTotal > 0 ? (spread/buyTotal)*100 : 0;
-    el('calcBase').textContent = fmtMoney(base, c) + ' ' + c.symbol;
-    el('calcManufVal').textContent = '+' + fmtMoney(manuf, c) + ' ' + c.symbol;
-    el('calcTaxVal').textContent = '+' + fmtMoney(tax, c) + ' ' + c.symbol;
-    el('calcBuyTotal').textContent = fmtMoney(buyTotal, c) + ' ' + c.symbol;
-    el('calcSellTotal').textContent = fmtMoney(sellTotal, c) + ' ' + c.symbol;
-    el('calcSpread').textContent = '−' + fmtMoney(spread, c) + ' (' + nf(1,1).format(spreadPct) + '%)';
-    el('calcNote').textContent = 'ضريبة ' + nf(0,0).format(taxPctFrom('calcTaxInput', c)*100) + '% على المصنعية · هامش التاجر ' + nf(1,1).format((c.bidSpread||0.02)*100) + '% · ' + estNote();
-  }
 
   function updateManufCalculator(goldGram24, c) {
     ensureTaxRow('manufNote', 'manufTaxInput', 'manufTaxSrc', c);
@@ -1613,7 +1575,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     }
     updateBars(goldGram24, c);
     updateComparison();
-    updateCalculator(goldGram24, c);
     updateManufCalculator(goldGram24, c);
     updateZakat(goldGram24, c);
 
@@ -2110,16 +2071,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       updateGoldChart(); updateSilverChart();
     });
 
-    ['calcWeight','calcManuf'].forEach(id => {
-      el(id).addEventListener('input', () => {
-        const c = byCode(state.code);
-        updateCalculator(market.goldOz / GRAM_PER_OZ * c.rate, c);
-      });
-    });
-    el('calcKarat').addEventListener('change', () => {
-      const c = byCode(state.code);
-      updateCalculator(market.goldOz / GRAM_PER_OZ * c.rate, c);
-    });
 
     el('manufWeight').addEventListener('input', () => {
       const c = byCode(state.code);
