@@ -848,3 +848,12 @@ try {
 } catch (e) {
   console.error("news-i18n skipped:", e.message);
 }
+
+// English and French news pages: headlines from outlets publishing in that
+// language. The Arabic page above is untouched.
+try {
+  const { runNewsIntl } = await import("./news-intl.mjs");
+  await runNewsIntl();
+} catch (e) {
+  console.error("news-intl skipped:", e.message);
+}

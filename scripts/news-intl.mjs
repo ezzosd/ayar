@@ -1,0 +1,299 @@
+// English and French news pages: headlines from outlets that publish in that
+// language, each one linked to its original article. The Arabic page and its
+// Arabic sources are not touched here.
+//
+// Shape, per the site's rule: headline + source name + date + the link only.
+// No excerpt, no AI commentary on these two pages.
+//
+// Run: node scripts/news-intl.mjs   (also imported by scripts/prerender.mjs)
+import fs from 'node:fs';
+import path from 'node:path';
+
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const FILE = path.join(root, 'data', 'news-intl.json');
+const MAX_AGE_H = 48;
+const PER_LANG = 24;
+const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; ayar-news/1.0)' };
+
+const FEEDS = {
+  en: [
+    { url: 'https://www.investing.com/rss/commodities.rss', name: 'Investing.com' },
+    { url: 'https://www.investing.com/rss/news_1.rss', name: 'Investing.com' },
+    { url: 'https://www.goldseek.com/rss.xml', name: 'GoldSeek' },
+    { url: 'https://www.bullionstar.com/rss', name: 'BullionStar' },
+    { url: 'https://www.forexlive.com/feed/news', name: 'ForexLive' },
+    { url: 'https://www.mining-technology.com/feed/', name: 'Mining Technology' },
+    { url: 'https://news.google.com/rss/search?q=%22gold+price%22+OR+%22spot+gold%22+OR+%22gold+prices%22+when:2d&hl=en-US&gl=US&ceid=US:en', name: 'Google News', kind: 'gnews' },
+    { url: 'https://news.google.com/rss/search?q=bullion+OR+%22central+bank+gold%22+OR+%22gold+market%22+when:2d&hl=en-US&gl=US&ceid=US:en', name: 'Google News', kind: 'gnews' }
+  ],
+  fr: [
+    { url: 'https://www.gold.fr/feed', name: 'Gold.fr' },
+    { url: 'https://fr.investing.com/rss/commodities.rss', name: 'Investing.com' },
+    { url: 'https://fr.investing.com/rss/news_1.rss', name: 'Investing.com' },
+    { url: 'https://www.lefigaro.fr/rss/figaro_economie.xml', name: 'Le Figaro' },
+    { url: 'https://www.lerevenu.com/rss.xml', name: 'Le Revenu' },
+    { url: 'https://www.la-croix.com/rss/economie', name: 'La Croix' },
+    { url: 'https://www.bfmtv.com/rss/economie/', name: 'BFM Business' },
+    { url: 'https://www.france24.com/fr/economie/rss', name: 'France 24' },
+    { url: 'https://www.rfi.fr/fr/economie/rss', name: 'RFI' },
+    { url: 'https://www.challenges.fr/rss.xml', name: 'Challenges' },
+    { url: 'https://news.google.com/rss/search?q=%22prix+de+l%27or%22+OR+%22cours+de+l%27or%22+OR+%22lingot+d%27or%22+when:2d&hl=fr&gl=FR&ceid=FR:fr', name: 'Google Actualités', kind: 'gnews' },
+    { url: 'https://news.google.com/rss/search?q=%22m%C3%A9tal+jaune%22+OR+%22prix+de+l%27or+au+gramme%22+OR+%22or+18+carats%22+when:2d&hl=fr&gl=FR&ceid=FR:fr', name: 'Google Actualités', kind: 'gnews' },
+    { url: 'https://news.google.com/rss/search?q=%22or+physique%22+OR+%22m%C3%A9taux+pr%C3%A9cieux%22+OR+%22once+d%27or%22+when:2d&hl=fr&gl=FR&ceid=FR:fr', name: 'Google Actualités', kind: 'gnews' }
+  ]
+};
+const EN_RE = /\b(gold|silver|bullion|platinum|palladium|karat|carat|ounce|precious metal|XAU|XAG|spot price|dollar|euro|sterling|currenc|forex|central bank|fed|ecb|inflation|interest rate|yield|jewell?ery)\b/i;
+const FR_RE = /(l['\u2019]or\b|d['\u2019]or\b|lingot|m[ée]tal pr[ée]cieux|m[ée]taux pr[ée]cieux|platine|carat|once troy|or physique|XAU|XAG|devise|banque centrale|taux directeur|march[ée] des changes|forex|joaillerie|orf[èe]vr)/i;
+// A French page links to outlets that publish in French. Google News also
+// returns machine-translated copies of foreign sites, so those are dropped.
+const FR_HOST = /(\.(fr|be|ch|ca|lu|mc)\/|lefigaro|lesechos|lerevenu|challenges|bfmtv|france24|rfi\.fr|la-croix|ouest-france|gold\.fr|boursorama|zonebourse|investing\.com|businessam|financefeeds\.com)/i;
+// General business items that happen to say "dollar" or "inflation" are not
+// gold or currency news; the page is narrow on purpose.
+const EN_NOISE = /(obituar|obituary|dies at|died|funeral|wedding|celebrity|lottery|dares|sports?|football|cricket)/i;
+const FR_NOISE = /(imp[ôo]ts?|fiscal|donation|immobilier|automobile|GTA|cadeaux|cyberattaque|rachat d['\u2019]actions|valeurs [àa] suivre|Alphabet|Saint-Gobain|Air Liquide|Novo Nordisk|hu[iî]tres|concours|gagniez)/i;
+// "or" is the French word for gold and also a conjunction, so it only counts
+// when the sentence makes it the metal.
+const FR_OR = /(l['\u2019]or\b|d['\u2019]or\b)/i;
+
+const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', '#39': "'", '#8217': '’', '#8216': '‘', '#8211': '–', '#8212': '—', '#8230': '…', '#039': "'" };
+const dec = s => String(s)
+  .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+  .replace(/&#(\d+);/g, (_, d) => { try { return String.fromCodePoint(Number(d)); } catch (_) { return ''; } })
+  .replace(/&(amp|lt|gt|quot|apos|nbsp|#39|#8217|#8216|#8211|#8212|#8230|#039);/g, (_, e) => ENT[e] || '')
+  .replace(/<[^>]*>/g, ' ')
+  .replace(/\s+/g, ' ')
+  .trim();
+
+function pick(block, tag) {
+  const m = block.match(new RegExp('<' + tag + '[^>]*>([\\s\\S]*?)</' + tag + '>', 'i'));
+  return m ? dec(m[1]) : '';
+}
+function pickLink(block) {
+  const g = block.match(/<link[^>]*href=["']([^"']+)["']/i);           // Atom
+  if (g) return g[1].trim();
+  const t = pick(block, 'link');
+  if (t) return t;
+  const guid = pick(block, 'guid');
+  return /^https?:\/\//.test(guid) ? guid : '';
+}
+function pickDate(block) {
+  for (const tag of ['pubDate', 'published', 'updated', 'dc:date', 'date']) {
+    const v = pick(block, tag);
+    if (v) { const t = Date.parse(v); if (isFinite(t)) return new Date(t).toISOString(); }
+  }
+  return '';
+}
+
+async function readFeed(feed) {
+  const r = await fetch(feed.url, { headers: UA, signal: AbortSignal.timeout(15000) });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const xml = await r.text();
+  const blocks = [...xml.matchAll(/<(item|entry)\b[\s\S]*?<\/\1>/gi)].map(m => m[0]);
+  const out = [];
+  const gnews = feed.kind === 'gnews';
+  for (const b of blocks) {
+    let title = pick(b, 'title');
+    const url = pickLink(b);
+    const publishedAt = pickDate(b);
+    if (!title || !/^https?:\/\//.test(url)) continue;
+    let source = feed.name, hostUrl = '';
+    if (gnews) {
+      // Google News puts the publisher in <source> and repeats it after the headline.
+      source = pick(b, 'source') || feed.name;
+      const sm = b.match(/<source[^>]*url=["']([^"']+)["']/i);
+      hostUrl = sm ? sm[1] : '';
+      const cut = title.lastIndexOf(' - ');
+      if (cut > 20 && norm(title.slice(cut + 3)) === norm(source)) title = title.slice(0, cut).trim();
+    }
+    if (title === feed.name || /^(Google News|Google Actualités)$/i.test(title)) continue;
+    out.push({ title, url, publishedAt, source, hostUrl });
+  }
+  return out;
+}
+
+const norm = s => s.toLowerCase().replace(/[^a-z0-9\u00c0-\u024f\u0600-\u06ff]+/g, ' ').trim();
+
+function relevant(lang, it) {
+  const t = it.title || '';
+  if (lang === 'fr') { if (FR_NOISE.test(t)) return false; return FR_RE.test(t) || FR_OR.test(t); }
+  if (EN_NOISE.test(t)) return false;
+  return EN_RE.test(t);
+}
+
+async function alive(url) {
+  for (const method of ['HEAD', 'GET']) {
+    try {
+      const r = await fetch(url, { method, redirect: 'follow', headers: UA, signal: AbortSignal.timeout(12000) });
+      if (r.status < 400) return true;
+      if (r.status === 405 || r.status === 403 || r.status === 429) continue; // some outlets block HEAD
+      if (method === 'GET') return false;
+    } catch (_) { if (method === 'GET') return false; }
+  }
+  return false;
+}
+
+const MONTHS = {
+  en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+  fr: ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.']
+};
+const fmtDate = (iso, lang) => {
+  const d = new Date(iso);
+  if (!isFinite(d)) return '';
+  return `${d.getUTCDate()} ${MONTHS[lang][d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+};
+
+const T = {
+  en: {
+    lang: 'en', dir: 'ltr', label: 'News',
+    title: 'Gold, Bullion and Currency News | Ayar',
+    desc: 'The latest gold, silver, bullion and currency headlines from English-language outlets, each one linked to its original source.',
+    h1: 'Gold and currency news',
+    sub: 'Headlines from English-language outlets, with the link to each original article. Gold, silver, bullion and currency news from the last 48 hours.',
+    empty: 'No fresh headlines right now.',
+    note: 'We show the headline, the outlet name and the link to the original article only. All rights belong to the publishers.',
+    home: 'Home', markets: 'Markets', calc: 'Calculators', news: 'News', guides: 'Guides (Arabic)',
+    about: 'About us', privacy: 'Privacy policy', terms: 'Terms of use', disclaimer: 'Disclaimer', contact: 'Contact us',
+    updated: 'Updated'
+  },
+  fr: {
+    lang: 'fr', dir: 'ltr', label: 'Actualités',
+    title: 'Actualités de l’or, des lingots et des devises | Ayar',
+    desc: 'Les dernières actualités de l’or, de l’argent, des lingots et des devises publiées par des médias francophones, avec le lien vers chaque article d’origine.',
+    h1: 'Actualités de l’or et des devises',
+    sub: 'Des titres publiés par des médias francophones, avec le lien vers chaque article d’origine. Or, argent, lingots et devises des 48 dernières heures.',
+    empty: 'Aucun titre récent pour le moment.',
+    note: 'Nous affichons uniquement le titre, le nom du média et le lien vers l’article d’origine. Tous les droits appartiennent aux éditeurs.',
+    home: 'Accueil', markets: 'Marchés', calc: 'Calculs', news: 'Actualités', guides: 'Guides (arabe)',
+    about: 'À propos', privacy: 'Confidentialité', terms: 'Conditions', disclaimer: 'Avertissement', contact: 'Contact',
+    updated: 'Mis à jour'
+  }
+};
+
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+const CSS = `*{box-sizing:border-box}body{margin:0;background:#0a0b0f;color:#eef1f8;font-family:Cairo,system-ui,Arial,sans-serif;line-height:1.75}a{color:#e9b949;text-decoration:none}a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:20;padding:14px 18px;border-bottom:1px solid #23262f;display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:rgba(10,11,15,.9);backdrop-filter:blur(12px)}
+header b{font-size:20px;color:#e9b949}
+main{max-width:820px;margin:0 auto;padding:22px 16px 48px}
+h1{font-size:26px;line-height:1.4;margin:8px 0 4px}.sub{color:#9aa1b2;font-size:14px;margin:0 0 18px}
+ul.news{list-style:none;padding:0;margin:0}
+ul.news li{padding:12px 0;border-bottom:1px solid #23262f}
+ul.news li a{font-weight:600}
+ul.news .m{color:#9aa1b2;font-size:13px;margin-top:2px}
+.note{color:#9aa1b2;font-size:13px;margin-top:22px}
+.ay-footer{margin:34px 0 0;padding-top:18px;border-top:1px solid #23262f;color:#9aa1b2;font-size:13px;text-align:center}
+.ay-footer nav{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin:0 0 10px}
+@media(max-width:560px){header{flex-wrap:nowrap;gap:10px;padding:12px;overflow-x:auto}header a{font-size:12px;white-space:nowrap}header{gap:9px}h1{font-size:21px}}`;
+
+function page(lang, items, updatedAt) {
+  const t = T[lang];
+  const prefix = '/' + lang;
+  const list = items.length
+    ? '<ul class="news">' + items.map(it =>
+        `<li><a href="${esc(it.url)}" target="_blank" rel="noopener nofollow external">${esc(it.title)}</a>` +
+        `<div class="m">${esc(it.source)}${it.publishedAt ? ' · ' + esc(fmtDate(it.publishedAt, lang)) : ''}</div></li>`).join('\n') + '</ul>'
+    : `<p class="note">${esc(t.empty)}</p>`;
+  const body = `<h1>${esc(t.h1)}</h1>
+<p class="sub">${esc(t.sub)}</p>
+${list}
+<p class="note">${esc(t.note)}${updatedAt ? ' · ' + esc(t.updated) + ': ' + esc(updatedAt) : ''}</p>
+<footer class="ay-footer">
+<nav aria-label="${esc(t.label)}"><a href="${prefix}/about.html">${esc(t.about)}</a><a href="${prefix}/privacy.html">${esc(t.privacy)}</a><a href="${prefix}/terms.html">${esc(t.terms)}</a><a href="${prefix}/disclaimer.html">${esc(t.disclaimer)}</a><a href="${prefix}/contact.html">${esc(t.contact)}</a></nav>
+<p>© ${new Date().getFullYear()} Ayar</p>
+</footer>`;
+  const canonical = `https://ayargo.com${prefix}/news/`;
+  return `<!DOCTYPE html>
+<html lang="${t.lang}" dir="${t.dir}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a0b0f">
+<title>${esc(t.title)}</title>
+<meta name="description" content="${esc(t.desc)}">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="${canonical}">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png"><link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-180.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Ayar"><meta property="og:title" content="${esc(t.title)}"><meta property="og:description" content="${esc(t.desc)}"><meta property="og:url" content="${canonical}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..800&display=swap" rel="stylesheet">
+<style>${CSS}</style>
+</head>
+<body>
+<header><b>Ayar</b><a href="${prefix}/">${esc(t.home)}</a><a href="${prefix}/gold-price/">${esc(t.markets)}</a><a href="${prefix}/#calculators">${esc(t.calc)}</a><a href="${prefix}/news/">${esc(t.news)}</a><a href="/guides/">${esc(t.guides)}</a></header>
+<main>
+${body}
+</main>
+</body>
+</html>
+`;
+}
+
+const writeIfChanged = (file, body) => {
+  let old = null;
+  try { old = fs.readFileSync(file, 'utf8'); } catch (_) {}
+  if (old === body) return false;
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, body);
+  return true;
+};
+
+export async function runNewsIntl() {
+  let store = { generatedAt: null, en: [], fr: [] };
+  try { const s = JSON.parse(fs.readFileSync(FILE, 'utf8')); if (s && typeof s === 'object') store = { ...store, ...s }; } catch (_) {}
+  const cutoff = Date.now() - MAX_AGE_H * 3600e3;
+  const summary = {};
+
+  for (const lang of ['en', 'fr']) {
+    const pool = [];
+    for (const feed of FEEDS[lang]) {
+      try {
+        const items = await readFeed(feed);
+        for (const it of items) {
+          const t = Date.parse(it.publishedAt || '');
+          if (!isFinite(t) || t < cutoff || t > Date.now() + 3600e3) continue;
+          if (!relevant(lang, it)) continue;
+          if (lang === 'fr' && it.hostUrl && !FR_HOST.test(it.hostUrl)) continue;
+          pool.push(it);
+        }
+      } catch (e) {
+        console.error(`news-intl: ${lang} feed failed (${feed.url}): ${e.message}`);
+      }
+    }
+    // newest first, no repeats by title or by link
+    pool.sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+    const seen = new Set(), picked = [], words = [];
+    for (const it of pool) {
+      const k = norm(it.title);
+      if (seen.has(k) || seen.has(it.url)) continue;
+      const w = new Set(k.split(' ').filter(x => x.length > 3));
+      if (words.some(o => { let n = 0; for (const x of w) if (o.has(x)) n++; return n / Math.max(1, Math.min(w.size, o.size)) > 0.7; })) continue;
+      seen.add(k); seen.add(it.url); words.push(w);
+      picked.push(it);
+      if (picked.length >= PER_LANG) break;
+    }
+    // a link that 404s is worse than one headline fewer
+    const checked = [];
+    for (const it of picked) {
+      if (await alive(it.url)) checked.push(it);
+    }
+    summary[lang] = { found: pool.length, kept: checked.length };
+    if (checked.length) store[lang] = checked;
+  }
+
+  store.generatedAt = new Date().toISOString();
+  writeIfChanged(FILE, JSON.stringify(store, null, 1) + '\n');
+
+  let wrote = 0;
+  for (const lang of ['en', 'fr']) {
+    const items = Array.isArray(store[lang]) ? store[lang] : [];
+    if (!items.length) { console.error(`news-intl: no ${lang} items, keeping the existing page`); continue; }
+    const stamp = fmtDate(new Date().toISOString(), lang);
+    if (writeIfChanged(path.join(root, lang, 'news', 'index.html'), page(lang, items, stamp))) wrote++;
+  }
+  console.log(`news-intl: en ${summary.en?.found || 0} matched / ${summary.en?.kept || 0} kept, fr ${summary.fr?.found || 0} matched / ${summary.fr?.kept || 0} kept, pages written ${wrote}`);
+  return summary;
+}
+
+if (process.argv[1] && process.argv[1].endsWith('news-intl.mjs')) {
+  runNewsIntl().catch(e => { console.error('news-intl:', e.message); process.exit(0); });
+}
