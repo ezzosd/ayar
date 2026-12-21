@@ -1,1 +1,4 @@
-/* Legacy ad loader retired. No third-party ad network scripts are loaded here. */
+/* Legacy ad loader retired. Hide old ad placeholders without loading any ad network. */
+(() => {
+  document.querySelectorAll('[data-banner]').forEach((slot) => { slot.hidden = true; });
+})();
