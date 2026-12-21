@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-21T16:39:17.062Z",
+ "generatedAt": "2026-12-21T19:25:35.835Z",
  "items": {
   "7295bb3e": {
    "ar": "تراجع سعر الدولار مقابل الجنيه خلال التعاملات الصباحية",
@@ -369,10 +369,10 @@
    "sourceEn": "Youm7",
    "sourceFr": "Youm7",
    "notesV": 5,
-   "noteAr": "تراجع الدولار أمام الجنيه يقلل تكلفة شراء المعدن من الخارج، وهو ما ينعكس عادة بهدوء على سعر الجرام في السوق المحلي.",
-   "noteEn": "A weaker dollar makes imported metal cheaper to buy, and that usually eases the local gram price quietly.",
-   "noteFr": "Un dollar plus faible rend le métal importé moins cher, ce qui allège discrètement le prix du gramme ici.",
-   "noteSource": "edited",
+   "noteAr": "وفرة السيولة النقدية أو شحها داخل السوق المحلي يحدد حجم الإقبال الفعلي ويصنع فرقا واضحا بسعر الجرام.",
+   "noteEn": "The availability or scarcity of liquidity in the local market determines actual demand volume and creates clear price variations per gram.",
+   "noteFr": "La disponibilité ou la rareté des liquidités sur le marché local détermine le volume de la demande et crée des écarts de prix.",
+   "noteSource": "ai",
    "noteAngle": true
   },
   "2f93def8": {
@@ -589,6 +589,74 @@
    "sourceUrl": "https://www.youm7.com/story/2026/12/21/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%86%D8%AE%D9%81%D8%A7%D8%B6-%D8%AC%D8%AF%D9%8A%D8%AF-5-%D8%AC%D9%86%D9%8A%D9%87%D8%A7%D8%AA-%D8%A8%D8%B9%D9%8A%D8%A7%D8%B1-21-%D9%85%D8%B3%D8%AA%D9%87%D9%84/7663786",
    "publishedAt": "2026-12-21T15:27:00.000Z",
    "noteAngle": true
+  },
+  "f30c93cc": {
+   "ar": "موجة هبوط جديدة تضرب الذهب في مصر.. عيار 21 يخسر 70 جنيها ويسجل 5740 جنيها",
+   "en": "A new wave of decline hits gold in Egypt... 21 karat loses 70 pounds and records 5,740 pounds",
+   "fr": "Une nouvelle vague de déclin frappe l'or en Egypte... Le 21 carats perd 70 livres et enregistre 5 740 livres",
+   "noteAr": "قيمة المصنعية المضافة تحدد السعر الفعلي للجرام وتخلق تفاوتا واضحا بين تكلفة السبائك والمشغولات.",
+   "noteEn": "Manufacturing fees determine the actual cost per gram, creating a clear gap between raw bars and finished jewelry.",
+   "noteFr": "Les frais de fabrication déterminent le coût réel par gramme et créent un écart net entre lingots et bijoux.",
+   "noteSource": "ai",
+   "tagAr": "الذهب",
+   "tagEn": "Gold",
+   "tagFr": "Or",
+   "source": "اليوم السابع",
+   "sourceEn": "Youm7",
+   "sourceFr": "Youm7",
+   "sourceUrl": "https://www.youm7.com/story/2026/12/21/%D9%85%D9%88%D8%AC%D8%A9-%D9%87%D8%A8%D9%88%D8%B7-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D8%AA%D8%B6%D8%B1%D8%A8-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%B9%D9%8A%D8%A7%D8%B1-21-%D9%8A%D8%AE%D8%B3%D8%B1/7663929",
+   "publishedAt": "2026-12-21T19:00:00.000Z"
+  },
+  "fcd02125": {
+   "ar": "سعر الذهب اليوم الاثنين 21 ديسمبر 2026.. عيار 21 بدون مصنعية بـ5740 جنيها",
+   "en": "The price of gold today, Monday, December 21, 2026... 21 karat, without workmanship, is 5740 pounds",
+   "fr": "Le prix de l'or aujourd'hui, lundi 21 décembre 2026... 21 carats, sans travail, est de 5740 livres",
+   "noteAr": "قيمة المصنعية المضافة تحدد السعر النهائي لقطع الذهب، وهذا ما يحدث الفارق بأسواق الصاغة.",
+   "noteEn": "Added manufacturing fees determine the final gold price, creating the actual difference across local markets.",
+   "noteFr": "Les frais de fabrication ajoutés fixent le prix final, ce qui crée la différence sur les marchés.",
+   "noteSource": "ai",
+   "tagAr": "الذهب",
+   "tagEn": "Gold",
+   "tagFr": "Or",
+   "source": "اليوم السابع",
+   "sourceEn": "Youm7",
+   "sourceFr": "Youm7",
+   "sourceUrl": "https://www.youm7.com/story/2026/12/21/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A7%D8%AB%D9%86%D9%8A%D9%86-21-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%B9%D9%8A%D8%A7%D8%B1-21-%D8%A8%D8%AF%D9%88%D9%86/7663948",
+   "publishedAt": "2026-12-21T18:00:00.000Z"
+  },
+  "d820095c": {
+   "ar": "استقرار سعر الدولار مقابل الجنيه في البنوك اليوم الإثنين",
+   "en": "The stability of the price of the dollar against the Egyptian pound in banks today, Monday",
+   "fr": "La stabilité du prix du dollar par rapport à la livre égyptienne dans les banques aujourd'hui lundi",
+   "noteAr": "سعر الصرف الثابت يثبت تكلفة الاستيراد، مما يجعل التسعير المحلي يعتمد كلياً على حركة الأوقية العالمية.",
+   "noteEn": "A stable exchange rate anchors import costs, leaving local pricing entirely dependent on global bullion movements.",
+   "noteFr": "Un taux de change stable fixe les coûts d'importation, rendant les prix locaux entièrement dépendants du marché mondial.",
+   "noteSource": "ai",
+   "tagAr": "العملات",
+   "tagEn": "Currencies",
+   "tagFr": "Devises",
+   "source": "اليوم السابع",
+   "sourceEn": "Youm7",
+   "sourceFr": "Youm7",
+   "sourceUrl": "https://www.youm7.com/story/2026/12/21/%D8%A7%D8%B3%D8%AA%D9%82%D8%B1%D8%A7%D8%B1-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A7%D8%B1-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D9%81%D9%8A-%D8%A7%D9%84%D8%A8%D9%86%D9%88%D9%83-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A5%D8%AB%D9%86%D9%8A%D9%86/7663845",
+   "publishedAt": "2026-12-21T18:00:00.000Z"
+  },
+  "552d4e87": {
+   "ar": "سعر الذهب اليوم في مصر مساء الإثنين 21 ديسمبر 2026.. عيار 21 يتراجع",
+   "en": "Today's gold price in Egypt, Monday evening, December 21, 2026... 21 carat is declining",
+   "fr": "Le prix de l'or d'aujourd'hui en Egypte, lundi soir 21 décembre 2026... 21 carats est en baisse",
+   "noteAr": "قيمة العرض والطلب المحلي تحدد الفارق الفعلي بسعر الجرام وتفرض تفاوتا بين سوق وآخر.",
+   "noteEn": "Local supply and demand dynamics determine the actual gram price variation across different markets.",
+   "noteFr": "La dynamique de l'offre et de la demande locales détermine la variation réelle du gramme sur le marché.",
+   "noteSource": "ai",
+   "tagAr": "الذهب",
+   "tagEn": "Gold",
+   "tagFr": "Or",
+   "source": "اليوم السابع",
+   "sourceEn": "Youm7",
+   "sourceFr": "Youm7",
+   "sourceUrl": "https://www.youm7.com/story/2026/12/21/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D9%85%D8%B3%D8%A7%D8%A1-%D8%A7%D9%84%D8%A5%D8%AB%D9%86%D9%8A%D9%86-21-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026/7663924",
+   "publishedAt": "2026-12-21T17:00:00.000Z"
   }
  },
  "notesV": 5
