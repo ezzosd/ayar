@@ -244,7 +244,8 @@ async function main() {
   const usedNotes = Object.values(next).map(v => v.noteAr).filter(Boolean);
   let aiTried = 0;
   for (const v of Object.values(next)) {
-    if (v.noteSource === 'ai' && v.noteAr && v.noteEn && v.noteFr) continue;
+    // A note written by hand is final: the generator must not overwrite it.
+    if ((v.noteSource === 'ai' || v.noteSource === 'edited') && v.noteAr && v.noteEn && v.noteFr) continue;
     if (aiTried >= NOTES_MAX) break;
     aiTried++;
     let done = false;
