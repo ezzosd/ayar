@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-21T11:27:33.526Z",
+ "generatedAt": "2026-12-21T11:28:49.165Z",
  "items": {
   "7295bb3e": {
    "ar": "تراجع سعر الدولار مقابل الجنيه خلال التعاملات الصباحية",
@@ -401,9 +401,9 @@
    "ar": "استقرار سعر الدينار الكويتى اليوم الإثنين 21 ديسمبر بمنتصف التعاملات",
    "en": "The stability of the Kuwaiti dinar price today, Monday, December 21, in the middle of trading",
    "fr": "La stabilité du cours du dinar koweïtien aujourd'hui, lundi 21 décembre, en pleine séance",
-   "noteAr": "تكلفة الاستيراد وسعر الصرف المربوط هما ما يحدد القيمة الفعلية للعملة داخل الأسواق المحلية.",
-   "noteEn": "Import costs and the pegged exchange rate determine the actual value of the currency in local markets.",
-   "noteFr": "Les coûts d'importation et le taux de change fixe déterminent la valeur réelle de la monnaie sur les marchés locaux.",
+   "noteAr": "سعر الصرف المعلن يحدد تكلفة استيراد السبائك المقومة بالعملات الأجنبية في السوق المحلي.",
+   "noteEn": "The declared exchange rate determines the import cost of bullion denominated in foreign currencies locally.",
+   "noteFr": "Le taux de change officiel détermine le coût d'importation des lingots libellés en devises étrangères.",
    "noteSource": "ai",
    "tagAr": "العملات",
    "tagEn": "Currencies",
@@ -418,9 +418,9 @@
    "ar": "سعر اليورو يتراجع أمام الجنيه بمنتصف تعاملات اليوم الإثنين 21 ديسمبر 2026 بالبنوك",
    "en": "The price of the euro declines against the Egyptian pound at midday trading today, Monday, December 21, 2026, in banks",
    "fr": "Le prix de l’euro baisse face à la livre égyptienne à midi aujourd’hui, lundi 21 décembre 2026, dans les banques",
-   "noteAr": "تحديد قيمة الصرف في البنوك يعتمد على حجم المعاملات النقدية والسيولة المتاحة بالسوق المحلي.",
-   "noteEn": "Exchange valuation in banks depends on cash transaction volumes and available domestic liquidity.",
-   "noteFr": "L'évaluation des changes dans les banques dépend des volumes de transactions et de la liquidité.",
+   "noteAr": "سعر الصرف المعلن في البنوك يحدد تكلفة استيراد السبائك الخام بالعملة المحلية.",
+   "noteEn": "The official exchange rate in banks determines the local currency cost for importing bullion.",
+   "noteFr": "Le taux de change officiel dans les banques détermine le coût d'importation des lingots.",
    "noteSource": "ai",
    "tagAr": "العملات",
    "tagEn": "Currencies",
