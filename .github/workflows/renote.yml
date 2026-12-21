@@ -16,16 +16,20 @@ jobs:
       - name: continue from the branch state
         run: |
           git fetch origin content/notes-v3 || true
-          git checkout origin/content/notes-v3 -- data/news-i18n.json scripts/renote.mjs || true
-      - name: regenerate near-duplicate notes
+          git checkout origin/content/notes-v3 -- data/news-i18n.json data/news-intl.json || true
+      - name: regenerate the Arabic notes that read alike
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node scripts/renote.mjs
-      - name: commit to a branch
+      - name: write the English and French notes
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/news-intl-notes.mjs
+      - name: commit to the notes branch
         run: |
           git config user.name "ayar-bot"
           git config user.email "bot@ayargo.com"
-          git switch -c content/notes-v3
-          git add data/news-i18n.json scripts/renote.mjs .github/workflows/renote.yml
-          git commit -m "content(news): regenerate the notes that read alike" || echo "nothing to commit"
+          git switch -c content/notes-v3 || git switch content/notes-v3
+          git add data/news-i18n.json data/news-intl.json en/news/index.html fr/news/index.html
+          git commit -m "content(news): notes for the Arabic, English and French pages" || echo "nothing to commit"
           git push -u origin content/notes-v3 --force

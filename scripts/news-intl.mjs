@@ -180,6 +180,8 @@ ul.news{list-style:none;padding:0;margin:0}
 ul.news li{padding:12px 0;border-bottom:1px solid #23262f}
 ul.news li a{font-weight:600}
 ul.news .m{color:#9aa1b2;font-size:13px;margin-top:2px}
+ul.news .news-note{margin:6px 0 0;font-size:12.5px;line-height:1.7;color:#b6bdcb}
+ul.news .news-note .nl{color:#e9b949;font-weight:800;font-size:10.5px;margin-inline-end:6px;white-space:nowrap}
 .note{color:#9aa1b2;font-size:13px;margin-top:22px}
 .ay-footer{margin:34px 0 0;padding-top:18px;border-top:1px solid #23262f;color:#9aa1b2;font-size:13px;text-align:center}
 .ay-footer nav{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin:0 0 10px}
@@ -191,7 +193,8 @@ function page(lang, items, updatedAt) {
   const list = items.length
     ? '<ul class="news">' + items.map(it =>
         `<li><a href="${esc(it.url)}" target="_blank" rel="noopener nofollow external">${esc(it.title)}</a>` +
-        `<div class="m">${esc(it.source)}${it.publishedAt ? ' · ' + esc(fmtDate(it.publishedAt, lang)) : ''}</div></li>`).join('\n') + '</ul>'
+        `<div class="m">${esc(it.source)}${it.publishedAt ? ' · ' + esc(fmtDate(it.publishedAt, lang)) : ''}</div>` +
+        `${(lang === 'en' ? it.noteEn : it.noteFr) ? `<p class="news-note"><span class="nl">${esc(lang === 'en' ? "Ayar's take" : "Le commentaire d’Ayar")}</span>${esc(lang === 'en' ? it.noteEn : it.noteFr)}</p>` : ''}</li>`).join('\n') + '</ul>'
     : `<p class="note">${esc(t.empty)}</p>`;
   const body = `<h1>${esc(t.h1)}</h1>
 <p class="sub">${esc(t.sub)}</p>
@@ -236,6 +239,17 @@ const writeIfChanged = (file, body) => {
   fs.writeFileSync(file, body);
   return true;
 };
+
+export function renderNewsPages(store) {
+  let wrote = 0;
+  for (const lang of ['en', 'fr']) {
+    const items = Array.isArray(store[lang]) ? store[lang] : [];
+    if (!items.length) continue;
+    const stamp = fmtDate(new Date().toISOString(), lang);
+    if (writeIfChanged(path.join(root, lang, 'news', 'index.html'), page(lang, items, stamp))) wrote++;
+  }
+  return wrote;
+}
 
 export async function runNewsIntl() {
   let store = { generatedAt: null, en: [], fr: [] };
@@ -283,13 +297,7 @@ export async function runNewsIntl() {
   store.generatedAt = new Date().toISOString();
   writeIfChanged(FILE, JSON.stringify(store, null, 1) + '\n');
 
-  let wrote = 0;
-  for (const lang of ['en', 'fr']) {
-    const items = Array.isArray(store[lang]) ? store[lang] : [];
-    if (!items.length) { console.error(`news-intl: no ${lang} items, keeping the existing page`); continue; }
-    const stamp = fmtDate(new Date().toISOString(), lang);
-    if (writeIfChanged(path.join(root, lang, 'news', 'index.html'), page(lang, items, stamp))) wrote++;
-  }
+  const wrote = renderNewsPages(store);
   console.log(`news-intl: en ${summary.en?.found || 0} matched / ${summary.en?.kept || 0} kept, fr ${summary.fr?.found || 0} matched / ${summary.fr?.kept || 0} kept, pages written ${wrote}`);
   return summary;
 }
