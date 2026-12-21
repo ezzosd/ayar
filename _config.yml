@@ -1,0 +1,9 @@
+# This repository is published to ayargo.com by Vercel from the main branch.
+# It also had a GitHub Pages site, which served a duplicate copy at
+# teachgrant.tech/ayar/. Pages honours this file; Vercel ignores it.
+# Excluding everything keeps the Pages build from publishing any page,
+# so the duplicate path returns 404 while the real site is untouched.
+exclude:
+  - "*"
+  - "*/"
+  - "**/*"
