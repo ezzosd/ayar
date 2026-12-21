@@ -1,0 +1,27 @@
+name: renote
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  renote:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: regenerate near-duplicate notes
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/renote.mjs
+      - name: commit to a branch
+        run: |
+          git config user.name "ayar-bot"
+          git config user.email "bot@ayargo.com"
+          git switch -c content/notes-v3
+          git add data/news-i18n.json scripts/renote.mjs .github/workflows/renote.yml
+          git commit -m "content(news): regenerate the notes that read alike" || echo "nothing to commit"
+          git push -u origin content/notes-v3 --force

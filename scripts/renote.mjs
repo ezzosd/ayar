@@ -1,0 +1,157 @@
+// Re-generates only the «تعليق عيار» notes that read too much like another note
+// on the same page. Nothing else in data/news-i18n.json is touched.
+//
+// The bar is the user's: no two notes above 0.25 similarity (word-set Jaccard),
+// and each one written from a different angle (workmanship, supply and demand,
+// the buy/sell spread, pricing time, currency, fees, season, saving vs jewellery).
+//
+// Run: node scripts/renote.mjs        (needs GEMINI_API_KEY; the renote workflow
+// passes it from the repo secret and commits the result to a branch)
+import fs from 'node:fs';
+import path from 'node:path';
+
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const FILE = path.join(root, 'data', 'news-i18n.json');
+const KEY = process.env.GEMINI_API_KEY || '';
+const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
+const LIMIT = 0.25;
+const MAX_ITEMS = Number(process.env.RENOTE_MAX || 40);
+
+const ANGLES = [
+  'المصنعية: الفرق بين سعر المعدن وما تدفعه فعلاً في المحل',
+  'العرض والطلب المحلي: لماذا يتحرك سوق بلد دون غيره',
+  'فارق البيع والشراء: ما تخسره عند إعادة البيع',
+  'توقيت التسعير: لماذا يختلف رقم الصباح عن المساء',
+  'العملة: أثر سعر الصرف على السعر المحلي',
+  'الرسوم والضرائب: البنود التي تُضاف فوق المعدن',
+  'الموسم: الطلب في مواسم الأعراس والأعياد',
+  'الادخار مقابل الزينة: ما يعود عند البيع وما لا يعود'
+];
+
+const SYS = `أنت محرر في «عيار»، موقع عربي لأسعار الذهب. تكتب «تعليق عيار»: سطر واحد قصير (من 8 إلى 25 كلمة) يشرح للقارئ العادي ما الذي يعنيه الخبر بالنسبة لسعر الذهب في جيبه، من زاوية محددة.
+قواعد صارمة:
+- لا تكرر أرقامًا أو نسبًا من الخبر ولا من غيره.
+- لا نصائح ولا توصيات ولا كلمات مثل: بالغ الأهمية، من المهم، فرصة، ينصح، الأفضل، ملاذ استراتيجي، البورصة العالمية، مراقبة، متابعة، يستوجب، يستدعي، يوجه الأنظار، مشهد، يعكس، أنظار.
+- جملة واحدة تنتهي بنقطة أو علامة استفهام أو تعجب، بلا أرقام.
+- كل تعليق يختلف عن غيره في الزاوية والصياغة.
+أمثلة على النبرة:
+«المصنعية هي الفرق بين سعر الجرام في البورصة والسعر الذي تدفعه في المحل، وهي أول بند يجب أن تسأل عنه.»
+«قرار الفائدة يحدد عائد البديل الآمن، وعادة يتحرك الطلب على الذهب في الاتجاه المعاكس.»
+أخرج JSON فقط بالشكل: {"ar":"...","en":"...","fr":"..."}`;
+
+const BANNED = {
+  ar: /بالغ الأهمية|من المهم|فرصة|ينصح|يُنصح|ننصح|الأفضل|ملاذ استراتيجي|البورصة العالمية|مراقبة|متابعة|يستوجب|يستدعي|يوجه الأنظار|مشهد|يعكس|أنظار/,
+  en: /important|opportunit|should|recommend|advice|safe haven|monitor|watch closely|warrants|attention/i,
+  fr: /important|opportunit|conseil|recommand|valeur refuge|surveiller|attention/i
+};
+
+const words = t => new Set(String(t).toLowerCase().replace(/[^\p{L}\s]/gu, ' ').split(/\s+/).filter(Boolean));
+function jaccard(a, b) {
+  const A = words(a), B = words(b);
+  if (!A.size || !B.size) return 0;
+  let inter = 0;
+  for (const w of A) if (B.has(w)) inter++;
+  return inter / (A.size + B.size - inter);
+}
+const worstWith = (t, list) => {
+  let worst = 0;
+  for (const o of list) if (o !== t) worst = Math.max(worst, jaccard(t, o));
+  return worst;
+};
+
+function valid(t, lang) {
+  const s = String(t || '').trim();
+  if (!s) return false;
+  const n = s.split(/\s+/).length;
+  if (n < 8 || n > 25) return false;
+  if (/[0-9\u0660-\u0669\u06F0-\u06F9]/.test(s)) return false;
+  if (!/[.؟!]$/.test(s)) return false;
+  if (BANNED[lang] && BANNED[lang].test(s)) return false;
+  return true;
+}
+
+async function ask(title, angle, avoid) {
+  const body = JSON.stringify({
+    systemInstruction: { parts: [{ text: SYS }] },
+    contents: [{ parts: [{ text: 'الخبر: ' + title +
+      (angle ? '\n\nاكتب من هذه الزاوية تحديدًا: ' + angle : '') +
+      (avoid.length ? '\n\nلا تكرر هذه الأفكار ولا صياغتها، ابحث عن زاوية مختلفة تمامًا:\n- ' + avoid.slice(-10).join('\n- ') : '') }] }],
+    generationConfig: { temperature: 0.95, maxOutputTokens: 700, responseMimeType: 'application/json' }
+  });
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
+      method: 'POST', headers: { 'x-goog-api-key': KEY, 'Content-Type': 'application/json' }, body
+    });
+    if (r.ok) {
+      const j = await r.json();
+      const txt = ((j.candidates || [])[0] || {}).content?.parts?.map(p => p.text || '').join('') || '';
+      try {
+        const out = JSON.parse(txt.replace(/^```json\s*|```$/g, '').trim());
+        if (out && valid(out.ar, 'ar') && valid(out.en, 'en') && valid(out.fr, 'fr')) return out;
+      } catch (_) {}
+      return null;
+    }
+    if (r.status === 429 || r.status >= 500) { await new Promise(x => setTimeout(x, 8000 * (attempt + 1))); continue; }
+    throw new Error('gemini HTTP ' + r.status);
+  }
+  return null;
+}
+
+async function main() {
+  if (!KEY) { console.error('renote: no GEMINI_API_KEY'); process.exit(1); }
+  const store = JSON.parse(fs.readFileSync(FILE, 'utf8'));
+  const items = store.items || {};
+  const entries = Object.entries(items).filter(([, v]) => v && v.noteAr);
+  console.log('renote: ' + entries.length + ' notes on the page');
+
+  // every note that shares too much wording with another note
+  const bad = new Map();
+  for (const [k, v] of entries) {
+    for (const [k2, v2] of entries) {
+      if (k === k2) continue;
+      const s = jaccard(v.noteAr, v2.noteAr);
+      if (s > LIMIT) bad.set(k, Math.max(bad.get(k) || 0, s));
+    }
+  }
+  const order = [...bad.entries()].sort((a, b) => b[1] - a[1]);
+  console.log('renote: ' + order.length + ' notes over ' + LIMIT + ', worst ' + (order[0] ? order[0][1].toFixed(2) : '-'));
+
+  let fixed = 0, kept = 0, angle = 0;
+  const touched = new Set(order.map(([k]) => k));
+  for (const [k, worst] of order.slice(0, MAX_ITEMS)) {
+    const v = items[k];
+    // avoid list: every note that is not being rewritten, plus what we already wrote
+    const avoid = entries.filter(([k2]) => !touched.has(k2)).map(([, v2]) => v2.noteAr);
+    let done = null;
+    for (let attempt = 0; attempt < 4 && !done; attempt++) {
+      const a = ANGLES[(angle++) % ANGLES.length];
+      const out = await ask(v.ar || '', a, avoid.concat(done ? [done.noteAr] : []));
+      if (!out) continue;
+      if (worstWith(out.ar, avoid) > LIMIT) continue;
+      done = out;
+    }
+    if (done) {
+      v.noteAr = done.ar.trim(); v.noteEn = done.en.trim(); v.noteFr = done.fr.trim();
+      v.noteSource = 'ai'; v.noteAngle = true;
+      fixed++;
+      console.log('renote: fixed ' + worst.toFixed(2) + ' -> ' + worstWith(v.noteAr, avoid).toFixed(2) + ' | ' + v.noteAr.slice(0, 60));
+    } else {
+      kept++;
+      console.log('renote: kept the old note for ' + k + ' (' + worst.toFixed(2) + ')');
+    }
+    await new Promise(x => setTimeout(x, 900));
+  }
+
+  // final measure over the whole page
+  let maxPair = 0, over = 0;
+  for (let i = 0; i < entries.length; i++) for (let j = i + 1; j < entries.length; j++) {
+    const s = jaccard(entries[i][1].noteAr, entries[j][1].noteAr);
+    maxPair = Math.max(maxPair, s);
+    if (s > LIMIT) over++;
+  }
+  console.log('renote: rewritten ' + fixed + ', left ' + kept + ' | pairs over ' + LIMIT + ': ' + over + ', max ' + maxPair.toFixed(3));
+
+  fs.writeFileSync(FILE, JSON.stringify(store, null, 1) + '\n');
+}
+
+main().catch(e => { console.error('renote:', e.message); process.exit(1); });
