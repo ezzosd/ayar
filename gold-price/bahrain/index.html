@@ -1251,6 +1251,10 @@
   }
 
   function updatePlatinum(c) {
+    if (!isFinite(market.platinumOz) || market.platinumOz <= 0) {
+      ['platinumGram', 'platinumOz', 'platinumKilo', 'platinumUsd'].forEach(id => { const n = el(id); if (n) n.textContent = '—'; });
+      return;
+    }
     const platinumOzLocal = market.platinumOz * c.rate;
     const platinumGram950 = market.platinumOz / GRAM_PER_OZ * c.rate * 0.95;
     el('platinumGram').textContent = fmtMoney(platinumGram950, c);
@@ -1285,6 +1289,30 @@
       node.price.textContent = fmtMoney(total, c) + ' ' + c.symbol;
       node.perGram.textContent = 'الجرام: ' + fmtMoney(perGram, c) + ' ' + c.symbol;
     });
+  }
+
+  function domHistoryUsd(){
+    try {
+      const table = document.querySelector('#ay-country-history table');
+      if (!table) return [];
+      const heads = Array.prototype.map.call(table.querySelectorAll('thead th'), th => th.textContent.trim());
+      let idx = heads.findIndex(t => /\$|Ounce|أونصة|اونصة/.test(t));
+      if (idx < 0) idx = heads.length - 1;
+      const out = [];
+      Array.prototype.forEach.call(table.querySelectorAll('tbody tr'), r => {
+        const cell = r.querySelectorAll('td')[idx];
+        if (!cell) return;
+        let s = cell.textContent.replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0)-0x0660)).replace(/[\u066B\u066C]/g, m => m === '\u066B' ? '.' : ',').replace(/[^0-9.,]/g, '');
+        if (!s) return;
+        if (s.indexOf(',') !== -1 && s.indexOf('.') !== -1) {
+          s = s.lastIndexOf(',') > s.lastIndexOf('.') ? s.replace(/\./g,'').replace(',', '.') : s.replace(/,/g,'');
+        } else if (s.indexOf(',') !== -1) {
+          s = s.replace(/,/g, '.');
+        }
+        const n = parseFloat(s); if (isFinite(n) && n > 500 && n < 20000) out.push(n);
+      });
+      return out.reverse();
+    } catch(_) { return []; }
   }
 
   function drawSpark(canvas, data) {
@@ -1408,8 +1436,10 @@
     el('ozCur').textContent = c.symbol;
     el('ozUsd').textContent = nf(2,2).format(market.goldOz);
 
-    const histUsd = state.usdHistory.length ? state.usdHistory : [market.goldOz, market.goldOz];
-    const pct = histUsd[0] ? ((market.goldOz - histUsd[0])/histUsd[0])*100 : 0;
+    const domHist = domHistoryUsd();
+    const histUsd = domHist.length >= 2 ? domHist : state.usdHistory;
+    const rawPct = (histUsd.length >= 2 && histUsd[0] > 0) ? ((market.goldOz - histUsd[0])/histUsd[0])*100 : null;
+    const pct = (rawPct !== null && Math.abs(rawPct) <= 40) ? rawPct : null;
     const chg = el('ozChange');
     if (Math.abs(pct) < 0.005) { chg.textContent = '— 0.00%'; chg.className = 'change flat'; }
     else { chg.textContent = (pct>0?'▲ ':'▼ ') + nf(2,2).format(Math.abs(pct)) + '%'; chg.className = 'change ' + (pct>0?'up':'down'); }
@@ -1438,7 +1468,12 @@
     updateSilverGrid(c);
     updateSilverCalc(c);
     updatePlatinum(c);
-    drawSpark(el('spark'), histUsd.map(v => v*rate));
+    const sparkData = histUsd.map(v => v*rate);
+    const sparkEl = el('spark');
+    if (sparkEl) {
+      const distinct = new Set(sparkData.map(v => Math.round(v*100))).size;
+      if (sparkData.length >= 2 && distinct > 1) drawSpark(sparkEl, sparkData); else sparkEl.style.display = 'none';
+    }
     updateBars(goldGram24, c);
     updateComparison();
     updateCalculator(goldGram24, c);
