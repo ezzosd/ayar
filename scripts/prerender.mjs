@@ -426,7 +426,7 @@ function stampOne(ld, iso) {
   return ld;
 }
 
-function shell({ title, desc, canonical, body, ld, isoNow = new Date().toISOString() }) {
+function shell({ title, desc, canonical, body, ld, robots = 'index,follow', isoNow = new Date().toISOString() }) {
   return `<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -435,7 +435,7 @@ function shell({ title, desc, canonical, body, ld, isoNow = new Date().toISOStri
 <meta name="theme-color" content="#0a0b0f">
 <title>${title}</title>
 <meta name="description" content="${desc}">
-<meta name="robots" content="index,follow">
+<meta name="robots" content="${robots}">
 <link rel="canonical" href="${canonical}">
 ${FEED_LINK}
 ${articleMeta(ld)}
@@ -785,7 +785,7 @@ ${summary}
   writeIfChanged(path.join(root, 'gold-price', slug, 'archive', 'index.html'), shell({
     title: `سعر الذهب في ${c.name} يومًا بيوم: أرشيف الأسعار | عيار`,
     desc: `أرشيف يومي لأسعار الذهب في ${c.name} بعملة ${c.cur}: عيار 24 و21 و18 لكل يوم، مع رابط لصفحة السعر الحي.`,
-    canonical: base + '/archive/', body: abody,
+    canonical: base + '/archive/', body: abody, robots: 'noindex,follow',
     ld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `سعر الذهب في ${c.name} يومًا بيوم`, url: base + '/archive/', inLanguage: 'ar' },
   }));
 }
