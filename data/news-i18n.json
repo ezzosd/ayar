@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-21T19:33:01.315Z",
+ "generatedAt": "2026-12-21T19:35:30.406Z",
  "items": {
   "7295bb3e": {
    "ar": "تراجع سعر الدولار مقابل الجنيه خلال التعاملات الصباحية",
@@ -33,10 +33,10 @@
    "sourceEn": "Youm7",
    "sourceFr": "Youm7",
    "notesV": 5,
-   "noteAr": "الدينار الكويتي من أعلى عملات المنطقة قيمة، لذلك حركته أمام الجنيه تظهر سريعاً في سعر الذهب المستورد.",
-   "noteEn": "Rising local buyer demand forces merchants to increase the value of the precious metal regardless of external currency movements.",
-   "noteFr": "La demande croissante des acheteurs sur le marché local force les commerçants à augmenter la valeur du métal précieux indépendamment des mouvements des devises étrangères.",
-   "noteSource": "edited",
+   "noteAr": "حجم السيولة المحلية وحركة السيولة النقدية تحددان مقدار الطلب الفعلي على العملات داخل الصاغة.",
+   "noteEn": "Local liquidity volume and cash flow movements determine the actual currency demand inside the market.",
+   "noteFr": "Le volume de liquidité locale et les flux de trésorerie déterminent la demande réelle de devises sur le marché.",
+   "noteSource": "ai",
    "noteAngle": true
   },
   "b7b8aa14": {
@@ -645,10 +645,10 @@
    "ar": "سعر الذهب اليوم في مصر مساء الإثنين 21 ديسمبر 2026.. عيار 21 يتراجع",
    "en": "Today's gold price in Egypt, Monday evening, December 21, 2026... 21 carat is declining",
    "fr": "Le prix de l'or d'aujourd'hui en Egypte, lundi soir 21 décembre 2026... 21 carats est en baisse",
-   "noteAr": "التراجع المسائي يعكس حركة البيع داخل السوق، وليس تغيراً في سعر الأوقية العالمية.",
-   "noteEn": "Local supply and demand dynamics determine the actual gram price variation across different markets.",
-   "noteFr": "La dynamique de l'offre et de la demande locales détermine la variation réelle du gramme sur le marché.",
-   "noteSource": "edited",
+   "noteAr": "حركة العرض والطلب داخل الأسواق المحلية تحدد التسعير الفعلي بغض النظر عن الأرقام الرسمية.",
+   "noteEn": "Market supply and demand dynamics determine the actual pricing regardless of official numbers.",
+   "noteFr": "La dynamique de l'offre et de la demande sur les marchés locaux détermine la tarification réelle.",
+   "noteSource": "ai",
    "tagAr": "الذهب",
    "tagEn": "Gold",
    "tagFr": "Or",
