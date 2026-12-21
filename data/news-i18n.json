@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-21T11:23:50.397Z",
+ "generatedAt": "2026-12-21T11:24:22.021Z",
  "items": {
   "7295bb3e": {
    "ar": "تراجع سعر الدولار مقابل الجنيه خلال التعاملات الصباحية",
@@ -230,9 +230,9 @@
    "sourceEn": "Youm7",
    "sourceFr": "Youm7",
    "notesV": 5,
-   "noteAr": "سعر الصرف في السوق الرسمي يحدد تكلفة استيراد السبائك، مما يغير تكلفة المعدن مباشرة.",
-   "noteEn": "The official exchange rate determines bullion import costs, directly altering metal prices for buyers.",
-   "noteFr": "Le taux de change officiel fixe le coût d'importation des lingots, modifiant directement le prix du métal.",
+   "noteAr": "سعر الصرف الأجنبي يحدد تكلفة استيراد المواد الخام، وهذا ينعكس مباشرة على الفاتورة النهائية للمشتري المحلي.",
+   "noteEn": "The foreign exchange rate determines the import cost of raw materials, directly impacting the final bill for the local buyer.",
+   "noteFr": "Le taux de change détermine le coût d'importation des matières premières, ce qui influence directement la facture finale de l'acheteur local.",
    "noteSource": "ai"
   },
   "2dbb946": {
@@ -392,9 +392,9 @@
    "sourceUrl": "https://www.youm7.com/story/2026/12/21/%D8%AA%D8%B9%D8%B1%D9%81-%D8%B9%D9%84%D9%89-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A7%D8%B1-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%AE%D9%84%D8%A7%D9%84-%D9%85%D9%86%D8%AA%D8%B5%D9%81-%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85/7663310",
    "publishedAt": "2026-12-21T10:14:00.000Z",
    "notesV": 5,
-   "noteAr": "سعر الصرف هو المحرك الأساسي لتكلفة استيراد السبائك الخام وتحديد سعر البيع بالأسواق.",
-   "noteEn": "The exchange rate dictates the import cost of raw bullion and sets final retail prices.",
-   "noteFr": "Le taux de change détermine le coût d'importation des lingots et fixe les prix de détail.",
+   "noteAr": "تحديد قيمة العملة المحلية يفرض تكلفة استيراد المعدن الخام، وهو ما يصنع الفارق بسعر البيع النهائي للمستهلك.",
+   "noteEn": "Local currency valuation dictates raw metal import costs, which directly shapes the final retail price for consumers.",
+   "noteFr": "La valorisation de la monnaie locale dicte le coût d'importation du métal brut, façonnant ainsi le prix de détail final.",
    "noteSource": "ai"
   }
  },

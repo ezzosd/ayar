@@ -123,11 +123,24 @@ function validNote(t, lang) {
   return true;
 }
 
-async function aiNote(item) {
+const words = t => new Set(String(t).toLowerCase().replace(/[^\p{L}\s]/gu, ' ').split(/\s+/).filter(Boolean));
+function tooSimilar(t, list) {
+  const a = words(t);
+  if (!a.size) return false;
+  for (const b of list) {
+    const B = words(b);
+    let inter = 0;
+    for (const w of a) if (B.has(w)) inter++;
+    if (inter / (a.size + B.size - inter) > 0.45) return true;
+  }
+  return false;
+}
+
+async function aiNote(item, avoid) {
   if (!GEMINI_KEY) return null;
   const body = JSON.stringify({
     systemInstruction: { parts: [{ text: GEMINI_SYS }] },
-    contents: [{ parts: [{ text: 'الخبر: ' + item.title }] }],
+    contents: [{ parts: [{ text: 'الخبر: ' + item.title + (avoid && avoid.length ? '\n\nلا تكرر هذه الأفكار، ابحث عن زاوية مختلفة تمامًا:\n- ' + avoid.slice(-6).join('\n- ') : '') }] }],
     generationConfig: { temperature: 0.8, maxOutputTokens: 700, responseMimeType: 'application/json' }
   });
   let r = null;
@@ -147,6 +160,7 @@ async function aiNote(item) {
   let out = null;
   try { out = JSON.parse(txt.replace(/^```json\s*|```$/g, '').trim()); } catch (_) { return null; }
   if (!out || !validNote(out.ar, 'ar') || !validNote(out.en, 'en') || !validNote(out.fr, 'fr')) return null;
+  if (avoid && tooSimilar(out.ar, avoid)) return null;
   return { noteAr: out.ar.trim(), noteEn: out.en.trim(), noteFr: out.fr.trim() };
 }
 
@@ -214,6 +228,7 @@ async function main() {
 
   // Notes: an AI line per headline when the model answers, with the library as
   // the fallback for anything the model refuses, truncates or writes too vaguely.
+  const usedNotes = Object.values(next).map(v => v.noteAr).filter(Boolean);
   let aiTried = 0;
   for (const v of Object.values(next)) {
     if (v.noteSource === 'ai' && v.noteAr && v.noteEn && v.noteFr) continue;
@@ -222,8 +237,8 @@ async function main() {
     let done = false;
     if (GEMINI_KEY) {
       try {
-        const ai = await aiNote({ title: v.ar });
-        if (ai) { Object.assign(v, ai); v.noteSource = 'ai'; done = true; }
+        const ai = await aiNote({ title: v.ar }, usedNotes);
+        if (ai) { Object.assign(v, ai); v.noteSource = 'ai'; usedNotes.push(ai.noteAr); done = true; }
       } catch (e) {
         console.error('news-i18n: AI note unavailable (' + e.message + '), using the library line');
       }
