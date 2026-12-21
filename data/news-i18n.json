@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-21T14:57:05.373Z",
+ "generatedAt": "2026-12-21T16:39:17.062Z",
  "items": {
   "7295bb3e": {
    "ar": "تراجع سعر الدولار مقابل الجنيه خلال التعاملات الصباحية",
@@ -515,6 +515,57 @@
    "sourceFr": "Sky News Arabia",
    "sourceUrl": "https://www.skynewsarabia.com/business/1912676-%D8%A7%D9%84%D8%AA%D8%B6%D8%AE%D9%85-%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8-%D9%8A%D8%B1%D8%AA%D9%81%D8%B9-2-9-%D8%A8%D8%A7%D9%84%D9%85%D8%A6%D8%A9-%D9%86%D9%88%D9%81%D9%85%D8%A8%D8%B1",
    "publishedAt": "2026-12-21T12:06:24.000Z"
+  },
+  "d260a0ee": {
+   "ar": "اعرف سعر الدولار بكام مقابل الجنيه في بنك الإسكندرية اليوم الإثنين",
+   "en": "Find out how much the dollar is worth against the Egyptian pound at the Bank of Alexandria today, Monday",
+   "fr": "Découvrez la valeur du dollar par rapport à la livre égyptienne à la Banque d'Alexandrie aujourd'hui lundi.",
+   "noteAr": "سعر الصرف المعلن يحدد تكلفة استيراد السبائك الخام بالعملة المحلية، مما ينعكس بشكل مباشر على تسعير الجرامات.",
+   "noteEn": "The declared exchange rate determines the local currency cost of importing bullion, directly impacting gram pricing.",
+   "noteFr": "Le taux de change officiel détermine le coût d'importation des lingots, influençant directement le prix des grammes.",
+   "noteSource": "ai",
+   "tagAr": "العملات",
+   "tagEn": "Currencies",
+   "tagFr": "Devises",
+   "source": "اليوم السابع",
+   "sourceEn": "Youm7",
+   "sourceFr": "Youm7",
+   "sourceUrl": "https://www.youm7.com/story/2026/12/21/%D8%A7%D8%B9%D8%B1%D9%81-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A7%D8%B1-%D8%A8%D9%83%D8%A7%D9%85-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D9%81%D9%8A-%D8%A8%D9%86%D9%83-%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9-%D8%A7%D9%84%D9%8A%D9%88%D9%85/7663842",
+   "publishedAt": "2026-12-21T16:20:00.000Z"
+  },
+  "3af34da6": {
+   "ar": "عاجل: خسائر الذهب تتجاوز الـ 1% وسط صعود جماعي لمؤشرات وول ستريت..والسندات تحكم",
+   "en": "Urgent: Gold losses exceed 1% amid a collective rise in Wall Street indices...and bonds rule",
+   "fr": "Urgent : les pertes de l'or dépassent 1 % dans un contexte de hausse collective des indices de Wall Street... et des obligations",
+   "noteAr": "ارتفاع عوائد السندات يرفع جاذبية البدائل الاستثمارية، مما يدفع السيولة للتحرك بعيداً عن المعدن الأصفر.",
+   "noteEn": "Rising bond yields increase the appeal of alternative investments, prompting liquidity to shift away from the yellow metal.",
+   "noteFr": "La hausse des rendements obligataires accît l'attrait des placements alternatifs, incitant les capitaux à fuir le métal jaune.",
+   "noteSource": "ai",
+   "tagAr": "الذهب",
+   "tagEn": "Gold",
+   "tagFr": "Or",
+   "source": "Investing.com",
+   "sourceEn": "Investing.com",
+   "sourceFr": "Investing.com",
+   "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3475687",
+   "publishedAt": "2026-12-21T15:53:44.000Z"
+  },
+  "e30fe96c": {
+   "ar": "سعر الذهب اليوم.. انخفاض جديد 5 جنيهات بعيار 21 مستهل التعاملات المسائية",
+   "en": "The price of gold today...a new low of 5 pounds, 21 karat, at the beginning of evening trading",
+   "fr": "Le prix de l'or aujourd'hui... un nouveau plus bas de 5 livres, 21 carats, au début de la soirée.",
+   "noteAr": "تكلفة العرض والطلب المحلي تحدد هامش التراجع الفعلي للجرام داخل المحلات مقارنة بسعر الصاغة العالمي.",
+   "noteEn": "Local supply and demand costs determine the actual decline margin for the gram inside shops.",
+   "noteFr": "Les coûts de l'offre et de la demande locales déterminent la marge de baisse réelle du gramme.",
+   "noteSource": "ai",
+   "tagAr": "الذهب",
+   "tagEn": "Gold",
+   "tagFr": "Or",
+   "source": "اليوم السابع",
+   "sourceEn": "Youm7",
+   "sourceFr": "Youm7",
+   "sourceUrl": "https://www.youm7.com/story/2026/12/21/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%86%D8%AE%D9%81%D8%A7%D8%B6-%D8%AC%D8%AF%D9%8A%D8%AF-5-%D8%AC%D9%86%D9%8A%D9%87%D8%A7%D8%AA-%D8%A8%D8%B9%D9%8A%D8%A7%D8%B1-21-%D9%85%D8%B3%D8%AA%D9%87%D9%84/7663786",
+   "publishedAt": "2026-12-21T15:27:00.000Z"
   }
  },
  "notesV": 5
