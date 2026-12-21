@@ -72,6 +72,7 @@ async function ask(title, angle, avoid) {
   const body = JSON.stringify({
     systemInstruction: { parts: [{ text: SYS }] },
     contents: [{ parts: [{ text: 'الخبر: ' + title +
+      '\n\nالتعليق لازم يتكلم عن موضوع الخبر نفسه: السعر أو السوق أو العملة أو العرض والطلب أو التوقيت أو المصنعية أو البيانات الاقتصادية اللي في الخبر.' +
       (angle ? '\n\nاكتب من هذه الزاوية تحديدًا: ' + angle : '') +
       (avoid.length ? '\n\nلا تكرر هذه الأفكار ولا صياغتها، ابحث عن زاوية مختلفة تمامًا:\n- ' + avoid.slice(-10).join('\n- ') : '') }] }],
     generationConfig: { temperature: 0.95, maxOutputTokens: 700, responseMimeType: 'application/json' }
@@ -95,6 +96,35 @@ async function ask(title, angle, avoid) {
   return null;
 }
 
+const JUDGE_SYS = `أنت محرر في «عيار». عندك عنوان خبر وتعليق مكتوب تحته. المطلوب: هل التعليق بيتكلم عن موضوع الخبر نفسه؟
+موضوع الخبر ممكن يكون: سعر الذهب، سوق معين، عملة أو سعر صرف، عرض وطلب، توقيت تسعير، مصنعية أو رسوم، بيانات اقتصادية زي التضخم أو الفائدة.
+لو التعليق عن حاجة ملهاش علاقة بموضوع الخبر (مثلاً الخبر عن الدينار الكويتي والتعليق عن إعادة بيع الحلي، أو الخبر عن التضخم والتعليق عن القطع كثيرة التفاصيل)، ارجع relevant=false.
+لو التعليق بيشرح أثر الخبر على سعر الذهب أو على القارئ في سياق الخبر نفسه، ارجع relevant=true.
+أخرج JSON فقط: {"relevant":true|false}`;
+
+async function judge(title, note) {
+  const body = JSON.stringify({
+    systemInstruction: { parts: [{ text: JUDGE_SYS }] },
+    contents: [{ parts: [{ text: 'الخبر: ' + title + '\nالتعليق: ' + note }] }],
+    generationConfig: { temperature: 0.2, maxOutputTokens: 200, responseMimeType: 'application/json',
+      responseSchema: { type: 'object', properties: { relevant: { type: 'boolean' } }, required: ['relevant'] } }
+  });
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
+      method: 'POST', headers: { 'x-goog-api-key': KEY, 'Content-Type': 'application/json' }, body
+    });
+    if (r.ok) {
+      const j = await r.json();
+      const txt = ((j.candidates || [])[0] || {}).content?.parts?.map(p => p.text || '').join('') || '';
+      try { const out = JSON.parse(txt.replace(/^```json\s*|```$/g, '').trim()); if (typeof out.relevant === 'boolean') return out.relevant; } catch (_) {}
+      return null;
+    }
+    if (r.status === 429 || r.status >= 500) { await new Promise(x => setTimeout(x, 8000 * (attempt + 1))); continue; }
+    throw new Error('gemini HTTP ' + r.status);
+  }
+  return null;
+}
+
 async function main() {
   if (!KEY) { console.error('renote: no GEMINI_API_KEY'); process.exit(1); }
   const store = JSON.parse(fs.readFileSync(FILE, 'utf8'));
@@ -102,7 +132,18 @@ async function main() {
   const entries = Object.entries(items).filter(([, v]) => v && v.noteAr);
   console.log('renote: ' + entries.length + ' notes on the page');
 
-  // every note that shares too much wording with another note
+  // notes that drifted off their own headline come first, then the ones that
+  // share too much wording with another note
+  const offTopic = new Set();
+  if (process.env.RELEVANCE !== '0') {
+    for (const [k, v] of entries) {
+      const ok = await judge(v.ar || '', v.noteAr).catch(() => null);
+      if (ok === false) { offTopic.add(k); console.log('renote: off-topic | ' + (v.ar || '').slice(0, 50) + ' | ' + v.noteAr.slice(0, 55)); }
+      await new Promise(x => setTimeout(x, 400));
+    }
+    console.log('renote: ' + offTopic.size + ' notes off their own headline');
+  }
+
   const bad = new Map();
   for (const [k, v] of entries) {
     for (const [k2, v2] of entries) {
@@ -111,6 +152,7 @@ async function main() {
       if (s > LIMIT) bad.set(k, Math.max(bad.get(k) || 0, s));
     }
   }
+  for (const k of offTopic) if (!bad.has(k)) bad.set(k, 1);
   const order = [...bad.entries()].sort((a, b) => b[1] - a[1]);
   console.log('renote: ' + order.length + ' notes over ' + LIMIT + ', worst ' + (order[0] ? order[0][1].toFixed(2) : '-'));
 
