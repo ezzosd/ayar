@@ -1368,7 +1368,7 @@
     el('calcBuyTotal').textContent = fmtMoney(buyTotal, c) + ' ' + c.symbol;
     el('calcSellTotal').textContent = fmtMoney(sellTotal, c) + ' ' + c.symbol;
     el('calcSpread').textContent = '−' + fmtMoney(spread, c) + ' (' + nf(1,1).format(spreadPct) + '%)';
-    el('calcNote').textContent = 'ضريبة ' + nf(0,0).format((c.tax||0)*100) + '% على المصنعية · هامش التاجر ' + nf(1,1).format((c.bidSpread||0.02)*100) + '% · ' + estNote();
+    el('calcNote').textContent = 'ضريبة ' + nf(0,0).format(taxPctFrom('calcTaxInput', c)*100) + '% على المصنعية · هامش التاجر ' + nf(1,1).format((c.bidSpread||0.02)*100) + '% · ' + estNote();
   }
 
   function updateManufCalculator(goldGram24, c) {
