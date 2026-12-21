@@ -47,6 +47,15 @@ Une seule phrase, de 8 à 25 mots, qui dit ce que l’actualité change pour le 
 Règles : aucun chiffre ni pourcentage ; aucun conseil et aucun mot comme important, opportunité, il faut, recommandé, valeur refuge, surveiller ; terminez par un point ou un point d’interrogation ; écrivez votre propre phrase, ne recopiez ni les consignes ni les lignes qu’on vous montre.`
 };
 
+const JUDGE_SYS = {
+  en: `You check one line of commentary against its headline. Does the line talk about the headline's own subject: the price, that market, the currency, supply and demand, pricing time, making charges, or the economic data in the headline?
+Answer false when the line is about something else (for example a headline about gold price searches answered with a line about the resale spread, or a headline about physical gold versus ETC answered with a line about wedding demand).
+Answer true when the line explains what the headline means for the gold price or for the reader in that headline's own context.`,
+  fr: `Vous vérifiez une ligne de commentaire par rapport à son titre. La ligne parle-t-elle du sujet même du titre : le prix, ce marché, la devise, l’offre et la demande, le moment du prix, la main-d’œuvre, ou les données économiques du titre ?
+Répondez false quand la ligne parle d’autre chose (par exemple un titre sur les recherches « prix de l’or » commenté par l’écart de revente, ou un titre or physique contre ETC commenté par la demande des mariages).
+Répondez true quand la ligne explique ce que le titre change pour le prix de l’or ou pour le lecteur, dans le contexte du titre.`
+};
+
 const BANNED = {
   en: /important|opportunit|should|recommend|advice|safe haven|monitor|watch closely|attention|warrant/i,
   fr: /important|opportunit|conseil|recommand|valeur refuge|surveiller|attention|il faut/i
@@ -73,10 +82,34 @@ function valid(t, lang) {
   return true;
 }
 
+async function judge(lang, title, note) {
+  const body = JSON.stringify({
+    systemInstruction: { parts: [{ text: JUDGE_SYS[lang] }] },
+    contents: [{ parts: [{ text: (lang === 'en' ? 'Headline: ' : 'Titre : ') + title + '\n' + (lang === 'en' ? 'Line: ' : 'Ligne : ') + note }] }],
+    generationConfig: { temperature: 0.2, maxOutputTokens: 200, responseMimeType: 'application/json',
+      responseSchema: { type: 'object', properties: { relevant: { type: 'boolean' } }, required: ['relevant'] } }
+  });
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
+      method: 'POST', headers: { 'x-goog-api-key': KEY, 'Content-Type': 'application/json' }, body
+    });
+    if (r.ok) {
+      const j = await r.json();
+      const txt = ((j.candidates || [])[0] || {}).content?.parts?.map(p => p.text || '').join('') || '';
+      try { const out = JSON.parse(txt.replace(/^```json\s*|```$/g, '').trim()); if (typeof out.relevant === 'boolean') return out.relevant; } catch (_) {}
+      return null;
+    }
+    if (r.status === 429 || r.status >= 500) { await new Promise(x => setTimeout(x, 8000 * (attempt + 1))); continue; }
+    throw new Error('gemini HTTP ' + r.status);
+  }
+  return null;
+}
+
 async function ask(lang, title, angle, avoid) {
   const body = JSON.stringify({
     systemInstruction: { parts: [{ text: SYS[lang] }] },
     contents: [{ parts: [{ text: (lang === 'en' ? 'Headline: ' : 'Titre : ') + title +
+      (lang === 'en' ? '\n\nThe line must be about the headline\'s own subject: the price, that market, the currency, supply and demand, pricing time, making charges, or the economic data in the headline.' : '\n\nLa ligne doit porter sur le sujet même du titre : le prix, ce marché, la devise, l’offre et la demande, le moment du prix, la main-d’œuvre, ou les données économiques du titre.') +
       (lang === 'en' ? '\n\nWrite from exactly this angle: ' : '\n\nÉcrivez exactement depuis cet angle : ') + angle +
       (avoid.length ? (lang === 'en' ? '\n\nDo not repeat these ideas or their wording, take a clearly different angle:\n- ' : '\n\nNe reprenez pas ces idées ni leur formulation, prenez un angle nettement différent :\n- ') + avoid.slice(-10).join('\n- ') : '') }] }],
     generationConfig: { temperature: 0.95, maxOutputTokens: 400, responseMimeType: 'application/json', responseSchema: { type: 'object', properties: { note: { type: 'string' } }, required: ['note'] } }
@@ -110,7 +143,11 @@ async function main() {
     const field = lang === 'en' ? 'noteEn' : 'noteFr';
     const have = items.map(i => i[field]).filter(Boolean);
     for (const it of items) {
-      if (it[field] && worstWith(it[field], have) <= LIMIT) continue;
+      if (it[field] && worstWith(it[field], have) <= LIMIT) {
+        const ok = await judge(lang, it.title || '', it[field]).catch(() => null);
+        if (ok !== false) continue;
+        console.log(`news-intl-notes: ${lang} off-topic | ${(it.title || '').slice(0, 45)} | ${it[field].slice(0, 45)}`);
+      }
       if (tried >= MAX) break;
       tried++;
       let done = null;
