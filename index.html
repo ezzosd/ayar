@@ -924,7 +924,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     return param ? `https://t.me/AyarPricesBot?start=${param}` : 'https://t.me/AyarPricesBot';
   }
 
-  const state = { code: defaultCountryCode(), usdHistory:[], showManufacturing:false, lastUpdate:null, goldCheckedAt:null, goldUpdatedAt:null, silverUpdatedAt:null, platinumUpdatedAt:null, fxUpdatedAt:null, cacheSavedAt:null, source:'init' };
+  const state = { code: defaultCountryCode(), usdHistory:[], dayHistory:[], dayHistorySlug:null, showManufacturing:false, lastUpdate:null, goldCheckedAt:null, goldUpdatedAt:null, silverUpdatedAt:null, platinumUpdatedAt:null, fxUpdatedAt:null, cacheSavedAt:null, source:'init' };
 
   const el = id => document.getElementById(id);
   const byCode = code => COUNTRIES.find(c => c.code === code);
@@ -1424,6 +1424,32 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     });
   }
 
+  const SPARK_SLUGS = { SD:'sudan', EG:'egypt', SA:'saudi-arabia', AE:'uae', BH:'bahrain', IQ:'iraq', KW:'kuwait', QA:'qatar', OM:'oman', JO:'jordan', DZ:'algeria', MA:'morocco' };
+  const dayHistoryCache = {};
+  const dayHistoryLoading = {};
+  // The hero chart needs a few days of history. The home page has no price table,
+  // so it reads the site's own daily file for the selected market.
+  function ensureDayHistory(code){
+    const slug = SPARK_SLUGS[code];
+    if (!slug || dayHistoryCache[slug] || dayHistoryLoading[slug]) return;
+    dayHistoryLoading[slug] = true;
+    fetchWithTimeout('/data/' + slug + '-history.json', 8000)
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(j){
+        const out = [];
+        if (j && typeof j === 'object') {
+          Object.keys(j).sort().slice(-14).forEach(function(k){
+            const v = Number(j[k] && j[k].xau);
+            if (isFinite(v) && v > 0) out.push(v);
+          });
+        }
+        dayHistoryCache[slug] = out;
+        if (out.length >= 2 && SPARK_SLUGS[state.code] === slug) { state.dayHistory = out; state.dayHistorySlug = slug; render(); }
+      })
+      .catch(function(){})
+      .then(function(){ dayHistoryLoading[slug] = false; });
+  }
+
   function domHistoryUsd(){
     try {
       const table = document.querySelector('#ay-country-history table');
@@ -1662,7 +1688,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     el('ozUsd').textContent = nf(2,2).format(market.goldOz);
 
     const domHist = domHistoryUsd();
-    const histUsd = domHist.length >= 2 ? domHist : state.usdHistory;
+    // One series for the pill and the chart, so the percentage always describes the line above it.
+    const histUsd = domHist.length >= 2 ? domHist : (state.dayHistory.length >= 2 ? state.dayHistory : state.usdHistory);
     const rawPct = (histUsd.length >= 2 && histUsd[0] > 0) ? ((market.goldOz - histUsd[0])/histUsd[0])*100 : null;
     const pct = (rawPct !== null && Math.abs(rawPct) <= 40) ? rawPct : null;
     const chg = el('ozChange');
@@ -1697,7 +1724,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     const sparkEl = el('spark');
     if (sparkEl) {
       const distinct = new Set(sparkData.map(v => Math.round(v*100))).size;
-      if (sparkData.length >= 2 && distinct > 1) drawSpark(sparkEl, sparkData); else sparkEl.style.display = 'none';
+      if (sparkData.length >= 2 && distinct > 1) { sparkEl.style.display = ''; drawSpark(sparkEl, sparkData); }
+      else { sparkEl.style.display = 'none'; ensureDayHistory(c.code); }
     }
     updateBars(goldGram24, c);
     updateComparison();
