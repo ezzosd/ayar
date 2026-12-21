@@ -105,6 +105,17 @@ const GEMINI_SYS = `أنت محرر في «عيار»، موقع عربي لأس
 «قرار الفائدة يحدد عائد البديل الآمن، وعادة يتحرك الطلب على الذهب في الاتجاه المعاكس.»
 أخرج JSON فقط بالشكل: {"ar":"...","en":"...","fr":"..."}`;
 
+const ANGLES = [
+  'المصنعية: الفرق بين سعر المعدن وما تدفعه فعلاً في المحل',
+  'العرض والطلب المحلي: لماذا يتحرك سوق بلد دون غيره',
+  'فارق البيع والشراء: ما تخسره عند إعادة البيع',
+  'توقيت التسعير: لماذا يختلف رقم الصباح عن المساء',
+  'العملة: أثر سعر الصرف على السعر المحلي',
+  'الرسوم والضرائب: البنود التي تُضاف فوق المعدن',
+  'الموسم: الطلب في مواسم الأعراس والأعياد',
+  'الادخار مقابل الزينة: ما يعود عند البيع وما لا يعود'
+];
+
 const BANNED = {
   ar: /بالغ الأهمية|من المهم|فرصة|ينصح|يُنصح|ننصح|الأفضل|ملاذ استراتيجي|البورصة العالمية|مراقبة|متابعة|يستوجب|يستدعي|يوجه الأنظار|مشهد|يعكس|أنظار/,
   en: /important|opportunit|should|recommend|advice|safe haven|monitor|watch closely|warrants|warrant|attention/i,
@@ -131,16 +142,18 @@ function tooSimilar(t, list) {
     const B = words(b);
     let inter = 0;
     for (const w of a) if (B.has(w)) inter++;
-    if (inter / (a.size + B.size - inter) > 0.45) return true;
+    if (inter / (a.size + B.size - inter) > 0.25) return true;
   }
   return false;
 }
 
-async function aiNote(item, avoid) {
+async function aiNote(item, avoid, angle) {
   if (!GEMINI_KEY) return null;
   const body = JSON.stringify({
     systemInstruction: { parts: [{ text: GEMINI_SYS }] },
-    contents: [{ parts: [{ text: 'الخبر: ' + item.title + (avoid && avoid.length ? '\n\nلا تكرر هذه الأفكار، ابحث عن زاوية مختلفة تمامًا:\n- ' + avoid.slice(-6).join('\n- ') : '') }] }],
+    contents: [{ parts: [{ text: 'الخبر: ' + item.title +
+      (angle ? '\n\nاكتب من هذه الزاوية تحديدًا: ' + angle : '') +
+      (avoid && avoid.length ? '\n\nلا تكرر هذه الأفكار ولا صياغتها، ابحث عن زاوية مختلفة تمامًا:\n- ' + avoid.slice(-8).join('\n- ') : '') }] }],
     generationConfig: { temperature: 0.8, maxOutputTokens: 700, responseMimeType: 'application/json' }
   });
   let r = null;
@@ -237,7 +250,7 @@ async function main() {
     let done = false;
     if (GEMINI_KEY) {
       try {
-        const ai = await aiNote({ title: v.ar }, usedNotes);
+        const ai = await aiNote({ title: v.ar }, usedNotes, ANGLES[aiTried % ANGLES.length]);
         if (ai) { Object.assign(v, ai); v.noteSource = 'ai'; usedNotes.push(ai.noteAr); done = true; }
       } catch (e) {
         console.error('news-i18n: AI note unavailable (' + e.message + '), using the library line');
