@@ -605,9 +605,60 @@ function dailyExtras(c, slug, hist, days, i) {
   return out.join('\n');
 }
 
-function countryInsights(c, slug, hist, days) {
-  const sy = c.sym, dec = c.dec, rd = rateDigits(c);
-  const money = (v) => `${fmt(v, dec)} ${sy}`;
+// Language-aware version of the recorded-history block. Arabic output is unchanged from the
+// previous Arabic-only function; English and French carry the same figures and the same
+// structure, written as prose rather than translated word for word.
+const INS = {
+  ar: {
+    aria: (n) => `سعر الذهب في ${n} يومًا بيوم`,
+    title: (n, k) => `سعر الذهب في ${n} خلال ${k} يومًا مسجلة`,
+    from: (a, b) => `من ${a} إلى ${b}`,
+    thDay: 'اليوم', th21: (sy) => `عيار 21 (${sy})`, thChg: 'تغيّر يومي', thOz: 'الأونصة ($)',
+    vs: 'الذهب مقابل العملة',
+    karat: (sy) => `الفرق بين العيارات بال${sy}`,
+    thKarat: 'العيار', thGram: 'سعر الجرام', thDiff: 'الفرق عن عيار 24', thPct: 'نسبة الفرق',
+    usd: 'الجرام بالدولار',
+    unchanged: 'دون تغيير',
+    above: 'أعلى', below: 'أقل',
+    links: (slug, n) => `<a href="/gold-price/${slug}/archive/">أرشيف ${n} يومًا بيوم</a> · <a href="/gold-price/${slug}/">السعر الحي في ${n}</a> · <a href="/news/">أخبار الذهب والعملات</a>`,
+  },
+  en: {
+    aria: (n) => `Gold price in ${n}, day by day`,
+    title: (n, k) => `Gold price in ${n} over ${k} recorded days`,
+    from: (a, b) => `from ${a} to ${b}`,
+    thDay: 'Day', th21: (sy) => `21K (${sy})`, thChg: 'Daily change', thOz: 'Ounce ($)',
+    vs: 'Gold against the currency',
+    karat: (sy) => `Karat difference in ${sy}`,
+    thKarat: 'Karat', thGram: 'Gram price', thDiff: 'Difference from 24K', thPct: 'Difference',
+    usd: 'The gram in dollars',
+    unchanged: 'unchanged',
+    above: 'above', below: 'below',
+    links: (slug, n, L) => `<a href="/${L}/gold-price/">Gold prices in every market we track</a> · <a href="/${L}/gold-price/${slug}/#calculators">Calculators for ${n}</a>`,
+  },
+  fr: {
+    aria: (n) => `Prix de l’or en ${n}, jour après jour`,
+    title: (n, k) => `Prix de l’or en ${n} sur ${k} jours enregistrés`,
+    from: (a, b) => `du ${a} au ${b}`,
+    thDay: 'Jour', th21: (sy) => `21 carats (${sy})`, thChg: 'Variation quotidienne', thOz: 'Once ($)',
+    vs: 'L’or face à la monnaie',
+    karat: (sy) => `Écart entre carats en ${sy}`,
+    thKarat: 'Carat', thGram: 'Prix du gramme', thDiff: 'Écart avec 24 carats', thPct: 'Écart',
+    usd: 'Le gramme en dollars',
+    unchanged: 'inchangé',
+    above: 'au-dessus', below: 'en dessous',
+    links: (slug, n, L) => `<a href="/${L}/gold-price/">Les prix de l’or dans tous nos marchés</a> · <a href="/${L}/gold-price/${slug}/#calculators">Calculateurs pour ${n}</a>`,
+  },
+};
+
+function countryInsights(c, slug, hist, days, L = 'ar') {
+  const T = INS[L];
+  const sy = symL(L, c), dec = c.dec, rd = rateDigits(c);
+  const money = (v) => `${fmtL(L, v, dec)} ${sy}`;
+  const sgn = (v, d = 2, unit = '') => {
+    if (Math.abs(v) < Math.pow(10, -d) / 2) return unit === '%' ? T.unchanged : `<bdi dir="ltr">0${unit}</bdi>`;
+    return `<bdi dir="ltr">${v > 0 ? '+' : '\u2212'}${fmtL(L, Math.abs(v), d)}${unit}</bdi>`;
+  };
+  const name = nameL(L, slug, c);
   const last = days[days.length - 1], first = days[0];
   const h = hist[last], f0 = hist[first];
   const rate = rateOf(h), rate0 = rateOf(f0);
@@ -620,38 +671,68 @@ function countryInsights(c, slug, hist, days) {
   const rMin = Math.min(...rates), rMax = Math.max(...rates), rRange = pctOf(rMax, rMin);
   const usdGram = h.g24 / rate;
 
-  const rows = days.slice().reverse().map((d, idx, arr) => {
+  const rows = days.slice().reverse().map((d) => {
     const hh = hist[d];
     const prevDay = days[days.indexOf(d) - 1];
     const dl = prevDay ? sgn(pctOf(k21of(hh), k21of(hist[prevDay])), 2, '%') : '—';
-    return `<tr><td style="white-space:nowrap">${d}</td><td class="n">${money(k21of(hh))}</td><td>${dl}</td><td class="n">$${fmt(hh.xau, 2)}</td></tr>`;
+    return `<tr><td style="white-space:nowrap">${d}</td><td class="n">${money(k21of(hh))}</td><td>${dl}</td><td class="n">$${fmtL(L, hh.xau, 2)}</td></tr>`;
   }).join('');
 
   const karatRows = [24, 22, 21, 18].map((k) => {
     const v = h.g24 * k / 24;
     const d = v - h.g24;
-    return `<tr><td>عيار ${k}</td><td class="n">${money(v)}</td><td class="n">${Math.abs(d) < 0.5 * Math.pow(10, -dec) ? '—' : sgn(d, dec)}</td><td>${Math.abs(d) < 0.5 * Math.pow(10, -dec) ? '—' : sgn(pctOf(v, h.g24), 2, '%')}</td></tr>`;
+    return `<tr><td>${k}</td><td class="n">${money(v)}</td><td class="n">${Math.abs(d) < 0.5 * Math.pow(10, -dec) ? '—' : sgn(d, dec)}</td><td>${Math.abs(d) < 0.5 * Math.pow(10, -dec) ? '—' : sgn(pctOf(v, h.g24), 2, '%')}</td></tr>`;
   }).join('');
 
-  const currencyLine = rRange < 0.05
-    ? `سعر الصرف ثابت عند ${fmt(rate, rd)} ${c.cur} للدولار طوال الفترة المسجلة، فالسعر المحلي يتحرك مع الأونصة العالمية بنفس النسبة: تغيّر الاثنان ${sgn(chgL, 2, '%')} تقريبًا. لا يظهر فرق بين السعر بالدولار والسعر بالعملة المحلية إلا إذا تغيّر سعر الصرف.`
-    : rRange < 1
-    ? `سعر الصرف المسجل تراوح بين ${fmt(rMin, rd)} و${fmt(rMax, rd)} ${c.cur} للدولار، أي بنطاق ${fmt(rRange, 2)}% فقط: العملة شبه ثابتة مقابل الدولار في هذه الفترة، ولذلك يتبع سعر الجرام المحلي الأونصة العالمية تقريبًا. تحركت الأونصة ${sgn(chgX, 2, '%')} وتحرك السعر المحلي ${sgn(chgL, 2, '%')}، والفارق بينهما ${fmt(Math.abs(chgL - chgX), 2)} نقطة مئوية.`
-    : `سعر الصرف المسجل تراوح بين ${fmt(rMin, rd)} و${fmt(rMax, rd)} ${c.cur} للدولار، أي بنطاق ${fmt(rRange, 2)}%: العملة المحلية تحركت خلال الفترة، فجزء من حركة سعر الذهب المحلي مصدره سعر الصرف لا الأونصة. تحركت الأونصة ${sgn(chgX, 2, '%')}، والسعر المحلي ${sgn(chgL, 2, '%')}، وسعر الصرف ${sgn(chgR, 2, '%')}.`;
+  const currencyLine = {
+    ar: rRange < 0.05
+      ? `سعر الصرف ثابت عند ${fmtL(L, rate, rd)} ${c.cur} للدولار طوال الفترة المسجلة، فالسعر المحلي يتحرك مع الأونصة العالمية بنفس النسبة: تغيّر الاثنان ${sgn(chgL, 2, '%')} تقريبًا. لا يظهر فرق بين السعر بالدولار والسعر بالعملة المحلية إلا إذا تغيّر سعر الصرف.`
+      : rRange < 1
+      ? `سعر الصرف المسجل تراوح بين ${fmtL(L, rMin, rd)} و${fmtL(L, rMax, rd)} ${c.cur} للدولار، أي بنطاق ${fmtL(L, rRange, 2)}% فقط: العملة شبه ثابتة مقابل الدولار في هذه الفترة، ولذلك يتبع سعر الجرام المحلي الأونصة العالمية تقريبًا. تحركت الأونصة ${sgn(chgX, 2, '%')} وتحرك السعر المحلي ${sgn(chgL, 2, '%')}، والفارق بينهما ${fmtL(L, Math.abs(chgL - chgX), 2)} نقطة مئوية.`
+      : `سعر الصرف المسجل تراوح بين ${fmtL(L, rMin, rd)} و${fmtL(L, rMax, rd)} ${c.cur} للدولار، أي بنطاق ${fmtL(L, rRange, 2)}%: العملة المحلية تحركت خلال الفترة، فجزء من حركة سعر الذهب المحلي مصدره سعر الصرف لا الأونصة. تحركت الأونصة ${sgn(chgX, 2, '%')}، والسعر المحلي ${sgn(chgL, 2, '%')}، وسعر الصرف ${sgn(chgR, 2, '%')}.`,
+    en: rRange < 0.05
+      ? `The recorded exchange rate held at ${fmtL(L, rate, rd)} ${c.cur} to the dollar throughout the period, so the local price moves with the world ounce at the same rate: both changed by about ${sgn(chgL, 2, '%')}. A gap between the dollar price and the local price only appears when the exchange rate moves.`
+      : rRange < 1
+      ? `The recorded exchange rate ranged between ${fmtL(L, rMin, rd)} and ${fmtL(L, rMax, rd)} ${c.cur} to the dollar, a spread of only ${fmtL(L, rRange, 2)}%: the currency was almost fixed against the dollar in this period, so the local gram price follows the world ounce closely. The ounce moved ${sgn(chgX, 2, '%')} and the local price ${sgn(chgL, 2, '%')}, a gap of ${fmtL(L, Math.abs(chgL - chgX), 2)} percentage points.`
+      : `The recorded exchange rate ranged between ${fmtL(L, rMin, rd)} and ${fmtL(L, rMax, rd)} ${c.cur} to the dollar, a spread of ${fmtL(L, rRange, 2)}%: the local currency moved during this period, so part of the local gold move comes from the exchange rate rather than the ounce. The ounce moved ${sgn(chgX, 2, '%')}, the local price ${sgn(chgL, 2, '%')}, and the exchange rate ${sgn(chgR, 2, '%')}.`,
+    fr: rRange < 0.05
+      ? `Le taux de change enregistré est resté à ${fmtL(L, rate, rd)} ${c.cur} pour un dollar pendant toute la période : le prix local suit donc l’once mondiale au même rythme, les deux ayant varié d’environ ${sgn(chgL, 2, '%')}. Un écart entre le prix en dollars et le prix local n’apparaît que lorsque le taux de change bouge.`
+      : rRange < 1
+      ? `Le taux de change enregistré a varié entre ${fmtL(L, rMin, rd)} et ${fmtL(L, rMax, rd)} ${c.cur} pour un dollar, soit une amplitude de ${fmtL(L, rRange, 2)} % seulement : la monnaie est restée presque fixe face au dollar durant cette période, et le prix local du gramme suit donc de près l’once mondiale. L’once a varié de ${sgn(chgX, 2, '%')} et le prix local de ${sgn(chgL, 2, '%')}, un écart de ${fmtL(L, Math.abs(chgL - chgX), 2)} points.`
+      : `Le taux de change enregistré a varié entre ${fmtL(L, rMin, rd)} et ${fmtL(L, rMax, rd)} ${c.cur} pour un dollar, soit une amplitude de ${fmtL(L, rRange, 2)} % : la monnaie locale a bougé pendant la période, et une partie de la variation du prix local vient donc du change et non de l’once. L’once a varié de ${sgn(chgX, 2, '%')}, le prix local de ${sgn(chgL, 2, '%')} et le taux de change de ${sgn(chgR, 2, '%')}.`,
+  }[L];
+
+  const period = {
+    ar: `من ${dateL(L, first)} إلى ${dateL(L, last)}، انتقل جرام عيار 21 في ${name} من ${money(k21of(f0))} إلى ${money(k21of(h))} (${sgn(chgL, 2, '%')})، وانتقلت الأونصة من $${fmtL(L, f0.xau, 2)} إلى $${fmtL(L, h.xau, 2)} (${sgn(chgX, 2, '%')}). أعلى سعر مسجل لعيار 21 في الفترة ${money(hi.v)} يوم ${dateL(L, hi.d)}، وأدنى سعر ${money(lo.v)} يوم ${dateL(L, lo.d)}، والمتوسط ${money(avg)}. سعر آخر يوم مسجل ${money(k21of(h))} ${pctOf(k21of(h), avg) >= 0 ? T.above : T.below} من المتوسط بـ ${fmtL(L, Math.abs(pctOf(k21of(h), avg)), 2)}%.`,
+    en: `From ${dateL(L, first)} to ${dateL(L, last)}, the 21K gram in ${name} moved from ${money(k21of(f0))} to ${money(k21of(h))} (${sgn(chgL, 2, '%')}), and the ounce moved from $${fmtL(L, f0.xau, 2)} to $${fmtL(L, h.xau, 2)} (${sgn(chgX, 2, '%')}). The highest recorded 21K price in the period was ${money(hi.v)} on ${dateL(L, hi.d)}, the lowest ${money(lo.v)} on ${dateL(L, lo.d)}, and the average ${money(avg)}. The last recorded day sits ${pctOf(k21of(h), avg) >= 0 ? T.above : T.below} that average by ${fmtL(L, Math.abs(pctOf(k21of(h), avg)), 2)}%.`,
+    fr: `Du ${dateL(L, first)} au ${dateL(L, last)}, le gramme 21 carats en ${name} est passé de ${money(k21of(f0))} à ${money(k21of(h))} (${sgn(chgL, 2, '%')}), et l’once de $${fmtL(L, f0.xau, 2)} à $${fmtL(L, h.xau, 2)} (${sgn(chgX, 2, '%')}). Le prix 21 carats le plus haut de la période est ${money(hi.v)} le ${dateL(L, hi.d)}, le plus bas ${money(lo.v)} le ${dateL(L, lo.d)}, et la moyenne ${money(avg)}. Le dernier jour enregistré se situe ${pctOf(k21of(h), avg) >= 0 ? T.above : T.below} de cette moyenne de ${fmtL(L, Math.abs(pctOf(k21of(h), avg)), 2)} %.`,
+  }[L];
+
+  const karatPara = {
+    ar: `الفرق بين العيارات فرق نقاء فقط: عيار 21 أرخص من عيار 24 بـ ${money(h.g24 - h.g24 * 21 / 24)} للجرام، وعيار 18 أرخص من عيار 21 بـ ${money(h.g24 * 21 / 24 - h.g24 * 18 / 24)}. أي فرق إضافي في فاتورة الصاغة هو مصنعية ودمغة وضرائب، وليست قيمة ذهب.`,
+    en: `The difference between karats is a purity difference only: a 21K gram is ${money(h.g24 - h.g24 * 21 / 24)} cheaper than 24K, and an 18K gram is ${money(h.g24 * 21 / 24 - h.g24 * 18 / 24)} cheaper than 21K. Any further difference on a jeweller’s invoice is workmanship, hallmarking and tax, not gold value.`,
+    fr: `L’écart entre les carats n’est qu’une différence de pureté : le gramme 21 carats coûte ${money(h.g24 - h.g24 * 21 / 24)} de moins que le 24 carats, et le 18 carats ${money(h.g24 * 21 / 24 - h.g24 * 18 / 24)} de moins que le 21 carats. Tout écart supplémentaire sur une facture de bijoutier correspond à la façon, au poinçon et aux taxes, pas à la valeur de l’or.`,
+  }[L];
+
+  const usdPara = {
+    ar: `جرام عيار 24 يساوي ${fmtL(L, usdGram, 2)} دولار، وهو سعر الأونصة ($${fmtL(L, h.xau, 2)}) مقسومًا على 31.1034768 جرامًا ومضروبًا في سعر الصرف (${fmtL(L, rate, rd)}). لأن كل الأسعار هنا مبنية على السعر العالمي نفسه، لا يظهر فرق بين سوق عربي وآخر إلا من سعر الصرف؛ فرق السعر الحقيقي عند الصاغة هو المصنعية والضريبة، وهي خارج هذه الأرقام.`,
+    en: `A 24K gram is worth ${fmtL(L, usdGram, 2)} dollars: the ounce price ($${fmtL(L, h.xau, 2)}) divided by 31.1034768 grams and multiplied by the exchange rate (${fmtL(L, rate, rd)}). Because every price here is built from the same world price, no gap appears between one Arab market and another except through the exchange rate; the difference you actually pay at a jeweller is workmanship and tax, which sit outside these figures.`,
+    fr: `Un gramme 24 carats vaut ${fmtL(L, usdGram, 2)} dollars : le prix de l’once ($${fmtL(L, h.xau, 2)}) divisé par 31,1034768 grammes et multiplié par le taux de change (${fmtL(L, rate, rd)}). Tous les prix ici partant du même cours mondial, aucun écart n’apparaît entre un marché arabe et un autre sauf par le taux de change ; ce que vous payez réellement chez un bijoutier, ce sont la façon et les taxes, qui restent hors de ces chiffres.`,
+  }[L];
 
   return `<!--ay-insights:start-->
-<section class="section" id="ay-country-history" aria-label="سعر الذهب في ${c.name} يومًا بيوم">
-  <div class="section-head"><h2>سعر الذهب في ${c.name} خلال ${days.length} يومًا مسجلة</h2><span class="hint">من ${arDate(first)} إلى ${arDate(last)}</span></div>
-  <p>من ${arDate(first)} إلى ${arDate(last)}، انتقل جرام عيار 21 في ${c.name} من ${money(k21of(f0))} إلى ${money(k21of(h))} (${sgn(chgL, 2, '%')})، وانتقلت الأونصة من $${fmt(f0.xau, 2)} إلى $${fmt(h.xau, 2)} (${sgn(chgX, 2, '%')}). أعلى سعر مسجل لعيار 21 في الفترة ${money(hi.v)} يوم ${arDate(hi.d)}، وأدنى سعر ${money(lo.v)} يوم ${arDate(lo.d)}، والمتوسط ${money(avg)}. سعر آخر يوم مسجل ${money(k21of(h))} ${pctOf(k21of(h), avg) >= 0 ? 'أعلى' : 'أقل'} من المتوسط بـ ${fmt(Math.abs(pctOf(k21of(h), avg)), 2)}%.</p>
-  <div class="compare-table-wrap"><table class="compare-table"><thead><tr><th>اليوم</th><th>عيار 21 (${sy})</th><th>تغيّر يومي</th><th>الأونصة ($)</th></tr></thead><tbody>${rows}</tbody></table></div>
-  <h2>الذهب مقابل العملة</h2>
+<section class="section" id="ay-country-history" aria-label="${T.aria(name)}">
+  <div class="section-head"><h2>${T.title(name, days.length)}</h2><span class="hint">${T.from(dateL(L, first), dateL(L, last))}</span></div>
+  <p>${period}</p>
+  <div class="compare-table-wrap"><table class="compare-table"><thead><tr><th>${T.thDay}</th><th>${T.th21(sy)}</th><th>${T.thChg}</th><th>${T.thOz}</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <h2>${T.vs}</h2>
   <p>${currencyLine}</p>
-  <h2>الفرق بين العيارات بال${sy}</h2>
-  <div class="compare-table-wrap"><table class="compare-table"><thead><tr><th>العيار</th><th>سعر الجرام</th><th>الفرق عن عيار 24</th><th>نسبة الفرق</th></tr></thead><tbody>${karatRows}</tbody></table></div>
-  <p>الفرق بين العيارات فرق نقاء فقط: عيار 21 أرخص من عيار 24 بـ ${money(h.g24 - h.g24 * 21 / 24)} للجرام، وعيار 18 أرخص من عيار 21 بـ ${money(h.g24 * 21 / 24 - h.g24 * 18 / 24)}. أي فرق إضافي في فاتورة الصاغة هو مصنعية ودمغة وضرائب، وليست قيمة ذهب.</p>
-  <h2>الجرام بالدولار</h2>
-  <p>جرام عيار 24 يساوي ${fmt(usdGram, 2)} دولار، وهو سعر الأونصة ($${fmt(h.xau, 2)}) مقسومًا على 31.1034768 جرامًا ومضروبًا في سعر الصرف (${fmt(rate, rd)}). لأن كل الأسعار هنا مبنية على السعر العالمي نفسه، لا يظهر فرق بين سوق عربي وآخر إلا من سعر الصرف؛ فرق السعر الحقيقي عند الصاغة هو المصنعية والضريبة، وهي خارج هذه الأرقام.</p>
-  <p><a href="/gold-price/${slug}/archive/">أرشيف ${c.name} يومًا بيوم</a> · <a href="/gold-price/${slug}/">السعر الحي في ${c.name}</a> · <a href="/news/">أخبار الذهب والعملات</a></p>
+  <h2>${T.karat(sy)}</h2>
+  <div class="compare-table-wrap"><table class="compare-table"><thead><tr><th>${T.thKarat}</th><th>${T.thGram}</th><th>${T.thDiff}</th><th>${T.thPct}</th></tr></thead><tbody>${karatRows}</tbody></table></div>
+  <p>${karatPara}</p>
+  <h2>${T.usd}</h2>
+  <p>${usdPara}</p>
+  <p>${T.links(slug, name, L === 'ar' ? '' : L)}</p>
 </section>
 <!--ay-insights:end-->`;
 }
@@ -664,17 +745,19 @@ for (const [slug, { c, hist, days }] of Object.entries(built)) {
   // are merged into one archive page per market. Nothing is written per day any more;
   // the old dated URLs 301 to /gold-price/<market>/archive/ through vercel.json.
   // 2a) Country page: the same recorded numbers as a readable section, kept between markers
-  const hubFile = path.join(root, 'gold-price', slug, 'index.html');
-  if (fs.existsSync(hubFile)) {
+  // The same recorded figures go on the Arabic, English and French page of each market.
+  for (const L of ['ar', 'en', 'fr']) {
+    const hubFile = path.join(root, LOC[L].prefix.slice(1), 'gold-price', slug, 'index.html');
+    if (!fs.existsSync(hubFile)) continue;
     let hub = fs.readFileSync(hubFile, 'utf8');
-    const block = countryInsights(c, slug, hist, days);
+    const block = countryInsights(c, slug, hist, days, L);
     const marked = /<!--ay-insights:start-->[\s\S]*?<!--ay-insights:end-->/;
     if (marked.test(hub)) hub = hub.replace(marked, () => block);
     else {
       const anchor = '<section class="seo-country-intro"';
       const at = hub.indexOf(anchor);
-      if (at === -1) console.log('no insights anchor in', slug);
-      else hub = hub.slice(0, at) + block + '\n' + hub.slice(at);
+      if (at === -1) { console.log('no insights anchor in', L, slug); continue; }
+      hub = hub.slice(0, at) + block + '\n' + hub.slice(at);
     }
     writeIfChanged(hubFile, hub);
   }
