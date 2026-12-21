@@ -170,13 +170,17 @@ async function main() {
     // If the nearest note already talks about workmanship, do not go there again.
     const near = entries.filter(([k2]) => k2 !== k).map(([, v2]) => [jaccard(v.noteAr, v2.noteAr), v2.noteAr]).sort((x, y) => y[0] - x[0])[0];
     const taken = near && /مصنعي|الفرق بين سعر المعدن/.test(near[1]) ? /مصنعي|الصنعة/ : null;
+    const CUR = /(دولار|يورو|ريال|دينار|جنيه|درهم|ليرة|سعر الصرف|العملة)/;
     for (let attempt = 0; attempt < 6 && !done; attempt++) {
-      let a = ANGLES[(angle++) % ANGLES.length];
+      let a;
+      if (ONLY.length) { const pool = CUR.test(v.ar || '') ? [ANGLES[4], ANGLES[3], ANGLES[1]] : ANGLES; a = pool[(angle++) % pool.length]; }
+      else a = ANGLES[(angle++) % ANGLES.length];
       if (taken && taken.test(a)) { a = ANGLES[(angle++) % ANGLES.length]; if (taken.test(a)) a = ANGLES[(angle++) % ANGLES.length]; }
       if (taken && taken.test(a)) continue;
       const out = await ask(v.ar || '', a, avoid.concat(done ? [done.noteAr] : []));
       if (!out) continue;
       if (worstWith(out.ar, avoid) > LIMIT) continue;
+      if (ONLY.length) { const ok = await judge(v.ar || '', out.ar).catch(() => null); if (ok === false) { console.log('renote: rejected a line that drifted again'); continue; } }
       done = out;
     }
     if (done) {
