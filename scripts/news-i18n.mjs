@@ -4,6 +4,7 @@
 // Run: node scripts/news-i18n.mjs   (also imported by scripts/prerender.mjs)
 import fs from 'node:fs';
 import path from 'node:path';
+import { makeNote } from './news-notes.mjs';
 
 const WK = 'https://ayar-proxy.ezzoabdo17.workers.dev';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -102,6 +103,7 @@ async function main() {
   try { store = JSON.parse(fs.readFileSync(FILE, 'utf8')); } catch (_) {}
   if (!store || typeof store.items !== 'object' || !store.items) store = { generatedAt: null, items: {} };
 
+  const usage = {};
   const cutoff = Date.now() - KEEP_DAYS * 864e5;
   const next = {};
   for (const [k, v] of Object.entries(store.items)) {
@@ -118,6 +120,7 @@ async function main() {
     if (have && have.en && have.fr) {
       have.sourceEn = have.sourceEn || (src ? src.en : it.source || '');
       have.sourceFr = have.sourceFr || (src ? src.fr : it.source || '');
+      if (!have.noteAr || !have.noteEn || !have.noteFr) Object.assign(have, makeNote(it, usage));
       continue;
     }
     try {
@@ -125,7 +128,7 @@ async function main() {
       const fr = await translate(it.title, 'fr');
       const tag = TAG[it.tag] || null;
       next[key] = {
-        ar: it.title, en, fr,
+        ar: it.title, en, fr, ...makeNote(it, usage),
         tagAr: it.tag || '', tagEn: tag ? tag.en : '', tagFr: tag ? tag.fr : '',
         source: it.source || '', sourceEn: src ? src.en : (it.source || ''), sourceFr: src ? src.fr : (it.source || ''),
         sourceUrl: it.sourceUrl, publishedAt: it.publishedAt || ''
@@ -138,6 +141,19 @@ async function main() {
     await new Promise(r => setTimeout(r, 250));
   }
 
+  // One-off re-spread: earlier versions picked a line by hash alone, which put the
+  // same line on neighbouring cards. Rewrite every stored note once.
+  const respread = store.notesV !== 4;
+  if (respread) for (const v of Object.values(next)) {
+    Object.assign(v, makeNote({ title: v.ar, tag: v.tagAr, sourceUrl: v.sourceUrl }, usage));
+    v.notesV = 4;
+  }
+  // Any stored headline that still has no commentary gets one, even if it has
+  // already dropped out of the current feed.
+  for (const v of Object.values(next)) {
+    if (!v.noteAr || !v.noteEn || !v.noteFr) Object.assign(v, makeNote({ title: v.ar, tag: v.tagAr, sourceUrl: v.sourceUrl }, usage));
+  }
+
   const keys = Object.keys(next);
   if (keys.length > MAX_ITEMS) {
     keys.sort((a, b) => Date.parse(next[b].publishedAt || 0) - Date.parse(next[a].publishedAt || 0));
@@ -145,6 +161,7 @@ async function main() {
   }
 
   store.generatedAt = new Date().toISOString();
+  store.notesV = 4;
   store.items = next;
   fs.mkdirSync(path.dirname(FILE), { recursive: true });
   const body = JSON.stringify(store, null, 1);

@@ -248,7 +248,7 @@
 <style id="ayar-social-float-style">.ayar-social-float{position:fixed;inset-inline-start:16px;bottom:16px;z-index:9999;display:flex;flex-direction:column;gap:9px}.ayar-social-link{display:flex;align-items:center;gap:8px;min-height:46px;padding:8px 13px;border-radius:999px;color:#fff;text-decoration:none;font:700 13px/1.2 Arial,sans-serif;box-shadow:0 5px 18px #0005;transition:transform .2s,filter .2s}.ayar-social-link:hover{transform:translateY(-2px);filter:brightness(1.08)}.ayar-social-link:focus-visible{outline:3px solid #fff;outline-offset:3px}.ayar-social-link svg{width:22px;height:22px;fill:currentColor;flex:none}.ayar-social-telegram{background:#229ed9}.ayar-social-whatsapp{background:#168b51}@media(max-width:480px){.ayar-social-float{inset-inline-start:10px;bottom:10px;gap:7px}.ayar-social-link{min-height:43px;padding:7px 11px;font-size:12px}}@media(prefers-reduced-motion:reduce){.ayar-social-link{transition:none}}</style>
 
 <style id="ayar-mobile-paint-optimization">@media(max-width:768px){body{background:var(--bg)}.site-header{-webkit-backdrop-filter:none;backdrop-filter:none}}</style>
-<style id="ayar-breadcrumb-style">.ayar-breadcrumbs{margin:12px auto 4px;padding:0 16px;max-width:1120px;font-size:12px;color:var(--muted)}.ayar-breadcrumbs ol{display:flex;flex-wrap:wrap;align-items:center;gap:7px;list-style:none;margin:0;padding:0}.ayar-breadcrumbs a{color:var(--gold-soft);text-decoration:none}.ayar-breadcrumbs li+li:before{content:"/";margin-inline-end:7px;color:var(--muted)}</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ayargo.com/en/"},{"@type":"ListItem","position":2,"name":"Gold prices in Arab countries","item":"https://ayargo.com/en/gold-price/"},{"@type":"ListItem","position":3,"name":"Morocco","item":"https://ayargo.com/en/gold-price/morocco/"}]}</script><style id="news-v2">.news-card h3 a{color:inherit;text-decoration:none}.news-card h3 a:hover{color:var(--gold-soft)}.news-src{color:var(--gold-soft);font-weight:700;text-decoration:none}.news-more{grid-column:1/-1;display:none;font:inherit;font-weight:800;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--gold-soft);cursor:pointer}@media(max-width:640px){.news-grid:not(.news-expanded) .news-extra{display:none}.news-grid:not(.news-expanded) .news-more{display:block}#newsGrid{padding-bottom:20px}#ayar-social-float.news-float-hide{opacity:0;pointer-events:none;transition:opacity .2s}}</style>
+<style id="ayar-breadcrumb-style">.ayar-breadcrumbs{margin:12px auto 4px;padding:0 16px;max-width:1120px;font-size:12px;color:var(--muted)}.ayar-breadcrumbs ol{display:flex;flex-wrap:wrap;align-items:center;gap:7px;list-style:none;margin:0;padding:0}.ayar-breadcrumbs a{color:var(--gold-soft);text-decoration:none}.ayar-breadcrumbs li+li:before{content:"/";margin-inline-end:7px;color:var(--muted)}</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ayargo.com/en/"},{"@type":"ListItem","position":2,"name":"Gold prices in Arab countries","item":"https://ayargo.com/en/gold-price/"},{"@type":"ListItem","position":3,"name":"Morocco","item":"https://ayargo.com/en/gold-price/morocco/"}]}</script><style id="news-v2">.news-card h3 a{color:inherit;text-decoration:none}.news-card h3 a:hover{color:var(--gold-soft)}.news-src{color:var(--gold-soft);font-weight:700;text-decoration:none}.news-more{grid-column:1/-1;display:none;font:inherit;font-weight:800;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--gold-soft);cursor:pointer}@media(max-width:640px){.news-grid:not(.news-expanded) .news-extra{display:none}.news-grid:not(.news-expanded) .news-more{display:block}#newsGrid{padding-bottom:20px}#ayar-social-float.news-float-hide{opacity:0;pointer-events:none;transition:opacity .2s}}.news-card .news-note{font-size:12.5px;line-height:1.75;color:#9aa1b2;margin:0 0 10px}.news-card .news-note-label{color:var(--gold-soft);font-weight:800;font-size:10.5px;margin-inline-end:6px;white-space:nowrap}</style>
 <style id="ayar-layout-stability">
     .header-meta .pill{justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     #modePill{width:132px}
@@ -932,6 +932,7 @@
       <article class="news-card${i >= 4 ? ' news-extra' : ''}">
         <span class="news-tag ${escapeHTML(n.tagClass || '')}">${escapeHTML(n.tag || T.tag)}</span>
         <h3>${href ? `<a href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer">${title}</a>` : title}</h3>
+        ${n.note ? `<p class="news-note"><span class="news-note-label">${escapeHTML(NOTE_LABEL[newsLang()])}</span>${escapeHTML(n.note)}</p>` : ''}
         <div class="news-meta">
           <span class="source">${escapeHTML(n.source || T.src)}</span>
           <span>${escapeHTML(age || n.date || '')}</span>${href ? `<a class="news-src" href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer">${T.read}</a>` : ''}
@@ -1025,6 +1026,22 @@
     catch (_) { return {}; }
     return newsI18nCache;
   }
+  const NOTE_LABEL = { ar: 'تعليق عيار', en: 'Ayar note', fr: 'Note d\u2019Ayar' };
+  async function localizeNews(items) {
+    const lang = newsLang(), map = await loadNewsI18n();
+    return items.map(function (n) {
+      const e = map[newsKey(n.sourceUrl)] || null;
+      if (!e) return lang === 'ar' ? n : null;
+      if (lang === 'ar') return Object.assign({}, n, { note: e.noteAr || '' });
+      if (!e[lang]) return null;
+      return Object.assign({}, n, {
+        title: e[lang],
+        tag: (lang === 'en' ? e.tagEn : e.tagFr) || '',
+        source: (lang === 'en' ? e.sourceEn : e.sourceFr) || n.source,
+        note: (lang === 'en' ? e.noteEn : e.noteFr) || ''
+      });
+    }).filter(Boolean);
+  }
   async function fetchNews() {
     if (newsFetching) return;
     newsFetching = true;
@@ -1039,15 +1056,8 @@
       if (Array.isArray(news) && news.length) items = news;
     } catch (err) { console.warn('[ayar] News fetch failed:', err.message); }
     if (items.length) {
-      if (newsLang() !== 'ar') {
-        const map = await loadNewsI18n(), lang = newsLang();
-        items = items.map(function (n) {
-          const e = map[newsKey(n.sourceUrl)] || null;
-          if (!e || !e[lang]) return null;
-          return Object.assign({}, n, { title: e[lang], tag: (lang === 'en' ? e.tagEn : e.tagFr) || '', source: (lang === 'en' ? e.sourceEn : e.sourceFr) || n.source });
-        }).filter(Boolean);
-        if (!items.length) { renderNewsNote(T.unavailable, T.all, '/news/'); setNewsStatus(T.auto); newsFetching = false; return; }
-      }
+      items = await localizeNews(items);
+      if (!items.length) { renderNewsNote(T.unavailable, T.all, '/news/'); setNewsStatus(T.auto); newsFetching = false; return; }
       renderNewsCards(items, false); clearNewsRetry(); newsFetching = false; return;
     }
     if (newsLang() !== 'ar') { renderNewsNote(T.unavailable, T.all, '/news/'); setNewsStatus(T.auto); scheduleNewsRetry(); newsFetching = false; return; }
