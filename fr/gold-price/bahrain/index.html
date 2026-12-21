@@ -1362,14 +1362,73 @@
       </tr>`).join('');
   }
 
+
+  const TAX_INFO = {
+    EG: { pct: 14, url: 'https://www.eta.gov.eg/sites/default/files/2024-03/vat-law_no.67-2016.pdf',
+      ar: 'ضريبة القيمة المضافة 14% — قانون 67 لسنة 2016، مصلحة الضرائب المصرية',
+      en: 'VAT 14% — Law 67/2016, Egyptian Tax Authority',
+      fr: 'TVA 14 % — loi 67/2016, administration fiscale égyptienne' },
+    AE: { pct: 5, url: 'https://tax.gov.ae/en/faq.aspx',
+      ar: 'ضريبة القيمة المضافة 5% — الهيئة الاتحادية للضرائب',
+      en: 'VAT 5% — Federal Tax Authority',
+      fr: 'TVA 5 % — Federal Tax Authority' }
+  };
+  function taxInfo(c) {
+    return TAX_INFO[c.code] || { pct: 0, url: '',
+      ar: 'مفيش نسبة مؤكدة لهذا السوق — عدّل النسبة حسب فاتورة الصايغ',
+      en: 'No confirmed rate for this market — set it to what your invoice shows',
+      fr: 'Aucun taux confirmé pour ce marché — ajustez selon votre facture' };
+  }
+  function taxSrcText(c) {
+    const info = taxInfo(c), lang = document.documentElement.lang;
+    const txt = info[lang] || info.ar;
+    const L = lang === 'en' ? 'Source' : lang === 'fr' ? 'Source' : 'المصدر';
+    if (!info.url) return L + ': ' + txt;
+    const V = lang === 'en' ? 'verified' : lang === 'fr' ? 'vérifié le' : 'تم التحقق';
+    const host = info.url.replace(/^https?:\/\//, '').split('/')[0];
+    return L + ': ' + txt + ' — <a href="' + info.url + '" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">' + host + ' \u2197</a> · ' + V + ' 2026-12-21';
+  }
+  function taxPctFrom(inputId, c) {
+    const inp = el(inputId);
+    const v = inp ? parseFloat(inp.value) : NaN;
+    if (isFinite(v)) return Math.max(0, Math.min(100, v)) / 100;
+    return c.tax || 0;
+  }
+  function ensureTaxRow(noteId, inputId, srcId, c) {
+    if (el(inputId)) { const s = el(srcId); if (s && !s.textContent) s.innerHTML = taxSrcText(c); return; }
+    const note = el(noteId);
+    if (!note || !note.parentNode) return;
+    const lang = document.documentElement.lang;
+    const L = lang === 'en' ? 'Tax (%)' : lang === 'fr' ? 'Taxe (%)' : 'الضريبة (٪)';
+    const wrap = document.createElement('div');
+    wrap.style.cssText = 'margin:10px 0 0;width:100%;max-width:100%;grid-column:1/-1;overflow-wrap:anywhere';
+    wrap.innerHTML = '<label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:inherit">' + L +
+      ' <input id="' + inputId + '" type="number" min="0" max="100" step="0.5" inputmode="decimal" style="width:74px;padding:5px 7px;border-radius:8px;border:1px solid var(--line,#242a3d);background:var(--surface,#111420);color:inherit;font:inherit"></label>' +
+      '<p id="' + srcId + '" style="font-size:11.5px;line-height:1.65;color:#9aa1b2;margin:4px 0 0"></p>';
+    const card = note.closest('.card, .calc-card, section, article') || note.parentNode;
+    card.appendChild(wrap);
+    const inp = el(inputId);
+    inp.value = String(taxInfo(c).pct);
+    const s = el(srcId); if (s) s.innerHTML = taxSrcText(c);
+    inp.addEventListener('input', () => {
+      const cc = COUNTRIES.find(x => x.code === state.code) || c;
+      const g24 = market.goldOz / GRAM_PER_OZ * cc.rate;
+      updateCalculator(g24, cc);
+      updateManufCalculator(g24, cc);
+    });
+  }
+  const EST_NOTE = { ar: 'الناتج تقديري، والرقم النهائي على فاتورة الصايغ.', en: 'Estimate only — the final figure is on the jeweller’s invoice.', fr: 'Estimation seulement — le montant final figure sur la facture du bijoutier.' };
+  function estNote() { return EST_NOTE[document.documentElement.lang] || EST_NOTE.ar; }
+
   function updateCalculator(goldGram24, c) {
+    ensureTaxRow('calcNote', 'calcTaxInput', 'calcTaxSrc', c);
     const w = parseFloat(el('calcWeight').value) || 0;
     const k = parseInt(el('calcKarat').value, 10) || 24;
     const manufPct = parseFloat(el('calcManuf').value) || 0;
     const gramPrice = goldGram24 * k / 24;
     const base = gramPrice * w;
     const manuf = base * (manufPct/100);
-    const tax = manuf * (c.tax || 0);
+    const tax = manuf * taxPctFrom('calcTaxInput', c);
     const buyTotal = base + manuf + tax;
     const sellTotal = base * (1 - (c.bidSpread || 0.02));
     const spread = buyTotal - sellTotal;
@@ -1380,10 +1439,11 @@
     el('calcBuyTotal').textContent = fmtMoney(buyTotal, c) + ' ' + c.symbol;
     el('calcSellTotal').textContent = fmtMoney(sellTotal, c) + ' ' + c.symbol;
     el('calcSpread').textContent = '−' + fmtMoney(spread, c) + ' (' + nf(1,1).format(spreadPct) + '%)';
-    el('calcNote').textContent = 'ضريبة ' + nf(0,0).format((c.tax||0)*100) + '% على المصنعية · هامش التاجر ' + nf(1,1).format((c.bidSpread||0.02)*100) + '%';
+    el('calcNote').textContent = 'ضريبة ' + nf(0,0).format((c.tax||0)*100) + '% على المصنعية · هامش التاجر ' + nf(1,1).format((c.bidSpread||0.02)*100) + '% · ' + estNote();
   }
 
   function updateManufCalculator(goldGram24, c) {
+    ensureTaxRow('manufNote', 'manufTaxInput', 'manufTaxSrc', c);
     const T = MANUF_TXT[manufLang()];
     const w = parseFloat(el('manufWeight').value) || 0;
     const k = parseInt(el('manufKarat').value, 10) || 21;
@@ -1408,7 +1468,7 @@
 
     const base = gramPrice * w;
     const manuf = manufPerGram * w;
-    const tax = manuf * (c.tax || 0);
+    const tax = manuf * taxPctFrom('manufTaxInput', c);
     const buyTotal = base + manuf + tax;
     const sellTotal = base * (1 - (c.bidSpread || 0.02));
     const loss = buyTotal - sellTotal;
@@ -1421,9 +1481,9 @@
     el('manufSell').textContent = fmtMoney(sellTotal, c) + ' ' + c.symbol;
     el('manufLoss').textContent = '−' + fmtMoney(loss, c) + ' (' + nf(1,1).format(lossPct) + '%)';
 
-    const taxPct = (c.tax || 0) * 100;
+    const taxPct = taxPctFrom('manufTaxInput', c) * 100;
     const perGram = estimate > 0 ? nf(2,2).format(estimate) + ' ' + c.symbol + '/' + T.gram : T.none;
-    el('manufNote').textContent = `${T.est} ${k}: ${perGram} · ${T.basis} ${nf(0,0).format(estimatePct)}% ${T.ofRaw} · ${T.notOfficial}${taxPct > 0 ? ' · ' + T.tax + ' ' + nf(0,0).format(taxPct) + '% ' + T.onManuf : ''}.`;
+    el('manufNote').textContent = `${T.est} ${k}: ${perGram} · ${T.basis} ${nf(0,0).format(estimatePct)}% ${T.ofRaw} · ${T.notOfficial}${taxPct > 0 ? ' · ' + T.tax + ' ' + nf(0,0).format(taxPct) + '% ' + T.onManuf : ''} · ` + estNote();
   }
 
   function updateZakat(goldGram24, c) {
