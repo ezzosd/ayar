@@ -554,7 +554,27 @@
   </url>
   <url>
     <loc>https://ayargo.com/guides/methodology/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/guides/methodology/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/guides/methodology/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/guides/methodology/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/guides/methodology/"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/en/guides/methodology/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/guides/methodology/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/guides/methodology/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/guides/methodology/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/guides/methodology/"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/fr/guides/methodology/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/guides/methodology/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/guides/methodology/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/guides/methodology/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/guides/methodology/"/>
   </url>
   <url>
     <loc>https://ayargo.com/guides/old-gold-evaluation/</loc>
