@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-22T03:46:58.377Z",
+ "generatedAt": "2026-12-22T06:08:33.532Z",
  "items": {
   "7295bb3e": {
    "ar": "تراجع سعر الدولار مقابل الجنيه خلال التعاملات الصباحية",
@@ -827,6 +827,57 @@
    "sourceFr": "Youm7",
    "sourceUrl": "https://www.youm7.com/story/2026/12/22/%D8%B3%D8%B9%D8%B1-%D8%AC%D8%B1%D8%A7%D9%85-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-22-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026/7663939",
    "publishedAt": "2026-12-22T01:00:00.000Z"
+  },
+  "c392b70b": {
+   "ar": "أسعار الذهب فى الإمارات اليوم الثلاثاء.. ارتفاع محدود مع تقلبات الأسواق العالمية",
+   "en": "Gold prices in the UAE today, Tuesday...a limited increase with the fluctuations in global markets",
+   "fr": "Les prix de l'or aux Émirats arabes unis aujourd'hui, mardi... une augmentation limitée avec les fluctuations des marchés mondiaux",
+   "noteAr": "الأرقام في الإمارات بتتأخر ساعات عن الأوقية، فالاتجاه العالمي أدق من رقم لحظة واحدة.",
+   "noteEn": "Local numbers in the UAE lag the global ounce, so the trend matters more than a single quote.",
+   "noteFr": "Les chiffres aux Émirats retardent sur l'once mondiale : la tendance compte plus qu'une cotation isolée.",
+   "noteSource": "library",
+   "tagAr": "الذهب",
+   "tagEn": "Gold",
+   "tagFr": "Or",
+   "source": "اليوم السابع",
+   "sourceEn": "Youm7",
+   "sourceFr": "Youm7",
+   "sourceUrl": "https://www.youm7.com/story/2026/12/22/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D9%81%D9%89-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-%D8%A7%D8%B1%D8%AA%D9%81%D8%A7%D8%B9-%D9%85%D8%AD%D8%AF%D9%88%D8%AF-%D9%85%D8%B9-%D8%AA%D9%82%D9%84%D8%A8%D8%A7%D8%AA/7663903",
+   "publishedAt": "2026-12-22T06:00:00.000Z"
+  },
+  "f7fafa70": {
+   "ar": "تعرف على سعر الدولار مقابل الجنيه قبل بدء التداول عليه اليوم الثلاثاء",
+   "en": "Find out the price of the dollar against the Egyptian pound before trading begins on Tuesday",
+   "fr": "Découvrez le prix du dollar par rapport à la livre égyptienne avant le début des échanges mardi.",
+   "noteAr": "سعر الصرف الرسمي يحدد قيمة استيراد السبائك الخام وتكلفة تصنيعها داخل الأسواق المحلية.",
+   "noteEn": "The official exchange rate determines the import cost of raw bullion and local manufacturing expenses.",
+   "noteFr": "Le taux de change officiel détermine le coût d'importation des lingots et les frais de fabrication.",
+   "noteSource": "ai",
+   "tagAr": "العملات",
+   "tagEn": "Currencies",
+   "tagFr": "Devises",
+   "source": "اليوم السابع",
+   "sourceEn": "Youm7",
+   "sourceFr": "Youm7",
+   "sourceUrl": "https://www.youm7.com/story/2026/12/22/%D8%AA%D8%B9%D8%B1%D9%81-%D8%B9%D9%84%D9%89-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A7%D8%B1-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D9%82%D8%A8%D9%84-%D8%A8%D8%AF%D8%A1-%D8%A7%D9%84%D8%AA%D8%AF%D8%A7%D9%88%D9%84-%D8%B9%D9%84%D9%8A%D9%87/7663891",
+   "publishedAt": "2026-12-22T06:00:00.000Z"
+  },
+  "a1a4bd5a": {
+   "ar": "أسعار الذهب في السعودية اليوم الثلاثاء.. عيار 21 يقترب من 386 ريالا",
+   "en": "Gold prices in Saudi Arabia today, Tuesday... 21 karat is approaching 386 riyals",
+   "fr": "Prix ​​de l'or en Arabie Saoudite aujourd'hui, mardi... 21 carats approche les 386 riyals",
+   "noteAr": "قيمة المصنعية المضافة لجرام الذهب المحلي ترفع تكلفة الشراء النهائية عن السعر العالمي المعلن.",
+   "noteEn": "The added manufacturing fees for local gold grams increase the final purchase cost above the global quoted price.",
+   "noteFr": "Les frais de fabrication ajoutés pour les grammes d'or local augmentent le coût d'achat final au-dessus du prix mondial.",
+   "noteSource": "ai",
+   "tagAr": "الذهب",
+   "tagEn": "Gold",
+   "tagFr": "Or",
+   "source": "اليوم السابع",
+   "sourceEn": "Youm7",
+   "sourceFr": "Youm7",
+   "sourceUrl": "https://www.youm7.com/story/2026/12/22/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-%D8%B9%D9%8A%D8%A7%D8%B1-21-%D9%8A%D9%82%D8%AA%D8%B1%D8%A8-%D9%85%D9%86/7663904",
+   "publishedAt": "2026-12-22T04:00:00.000Z"
   }
  },
  "notesV": 5
