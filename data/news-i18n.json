@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-22T00:08:18.327Z",
+ "generatedAt": "2026-12-22T03:08:05.017Z",
  "items": {
   "7295bb3e": {
    "ar": "تراجع سعر الدولار مقابل الجنيه خلال التعاملات الصباحية",
@@ -776,6 +776,57 @@
    "sourceFr": "Youm7",
    "sourceUrl": "https://www.youm7.com/story/2026/12/22/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-22-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-%D8%A7%D8%B3%D8%AA%D9%82%D8%B1%D8%A7%D8%B1-%D8%B9%D9%8A%D8%A7%D8%B1/7663935",
    "publishedAt": "2026-12-21T23:02:00.000Z"
+  },
+  "c2407395": {
+   "ar": "أسعار الذهب في قطر اليوم الثلاثاء.. تذبذب الأوقية العالمية يحدد اتجاه الأسعار",
+   "en": "Gold prices in Qatar today, Tuesday.. The fluctuation of the global ounce determines the price direction",
+   "fr": "Prix ​​de l'or au Qatar aujourd'hui, mardi. La fluctuation de l'once mondiale détermine la direction des prix",
+   "noteAr": "تفضيلات المشترين الموسمية ومستوى السيولة المتاحة يصنعان تفاوتاً في حركة السوق المحلي عن البورصات العالمية.",
+   "noteEn": "Seasonal buyer preferences and available liquidity levels create a divergence between the local market and global exchanges.",
+   "noteFr": "Les préférences saisonnières des acheteurs et les niveaux de liquidité créent un décalage entre le marché local et les bourses mondiales.",
+   "noteSource": "ai",
+   "tagAr": "الذهب",
+   "tagEn": "Gold",
+   "tagFr": "Or",
+   "source": "اليوم السابع",
+   "sourceEn": "Youm7",
+   "sourceFr": "Youm7",
+   "sourceUrl": "https://www.youm7.com/story/2026/12/22/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D9%81%D9%8A-%D9%82%D8%B7%D8%B1-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-%D8%AA%D8%B0%D8%A8%D8%B0%D8%A8-%D8%A7%D9%84%D8%A3%D9%88%D9%82%D9%8A%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85%D9%8A%D8%A9-%D9%8A%D8%AD%D8%AF%D8%AF/7663907",
+   "publishedAt": "2026-12-22T02:00:00.000Z"
+  },
+  "3af33941": {
+   "ar": "أسعار الذهب تتراجع مع ارتفاع النفط وتصاعد مخاوف التضخم وأسعار الفائدة",
+   "en": "Gold prices decline as oil rises and inflation and interest rate concerns rise",
+   "fr": "Les prix de l’or baissent à mesure que le pétrole augmente et que les inquiétudes sur l’inflation et les taux d’intérêt augmentent",
+   "noteAr": "تكلفة الاقتراض المرتفعة تقلل إقبال المستثمرين على الأصول التي لا تدر عائداً مثل المعدن الأصفر.",
+   "noteEn": "Higher borrowing costs reduce investor demand for non-yielding assets like precious metals.",
+   "noteFr": "Des coûts d'emprunt plus élevés réduisent la demande des investisseurs pour les actifs sans rendement.",
+   "noteSource": "ai",
+   "tagAr": "الذهب",
+   "tagEn": "Gold",
+   "tagFr": "Or",
+   "source": "Investing.com",
+   "sourceEn": "Investing.com",
+   "sourceFr": "Investing.com",
+   "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3475934",
+   "publishedAt": "2026-12-22T01:01:58.000Z"
+  },
+  "7241da15": {
+   "ar": "سعر جرام الذهب اليوم في مصر الثلاثاء 22 ديسمبر 2026",
+   "en": "The price of a gram of gold today in Egypt, Tuesday, December 22, 2026",
+   "fr": "Le prix du gramme d’or aujourd’hui en Egypte, mardi 22 décembre 2026",
+   "noteAr": "تكلفة المصنعية وتكاليف الدمغة المحلية تحددان السعر النهائي الذي يدفعه المشتري للجرام داخل المحلات.",
+   "noteEn": "Local manufacturing fees and official stamp costs determine the final price paid by the buyer per gram in shops.",
+   "noteFr": "Les frais de fabrication locaux et les taxes déterminent le prix final payé par l'acheteur pour chaque gramme.",
+   "noteSource": "ai",
+   "tagAr": "الذهب",
+   "tagEn": "Gold",
+   "tagFr": "Or",
+   "source": "اليوم السابع",
+   "sourceEn": "Youm7",
+   "sourceFr": "Youm7",
+   "sourceUrl": "https://www.youm7.com/story/2026/12/22/%D8%B3%D8%B9%D8%B1-%D8%AC%D8%B1%D8%A7%D9%85-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-22-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026/7663939",
+   "publishedAt": "2026-12-22T01:00:00.000Z"
   }
  },
  "notesV": 5
