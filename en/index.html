@@ -746,6 +746,60 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </article>
     </div>
   </section>
+  <section class="section" id="converter">
+    <div class="section-head"><h2>Currency converter at today’s rate</h2><span class="hint">12 Arab currencies and the US dollar</span></div>
+    <div class="grid two">
+      <article class="card">
+        <h3 class="card-title">Convert an amount between currencies</h3>
+        <div class="form-row">
+          <label class="field">Amount<input type="number" id="cvAmount" value="100" min="0" step="1" inputmode="decimal"></label>
+          <label class="field">From<select id="cvFrom"></select></label>
+          <label class="field">To<select id="cvTo"></select></label>
+        </div>
+        <div class="calc-breakdown">
+          <div class="calc-row"><span>Result</span><strong id="cvResult" dir="ltr" style="unicode-bidi:isolate">—</strong></div>
+          <div class="calc-row"><span>Conversion rate</span><strong id="cvRate" dir="ltr" style="unicode-bidi:isolate">—</strong></div>
+        </div>
+        <p class="unit" id="cvNote">The reference exchange rate behind the gold prices on this page; it may differ from your bank’s rate or the parallel market.</p>
+      </article>
+    </div>
+  </section>
+  <script>
+(() => {
+  const API = 'https://ayar-proxy.ezzoabdo17.workers.dev/api/metals';
+  const LOC = 'en-US';
+  const CUR = [['EGP','Egyptian pound',2],['SAR','Saudi riyal',2],['AED','UAE dirham',2],['BHD','Bahraini dinar',3],['IQD','Iraqi dinar',0],['KWD','Kuwaiti dinar',3],['QAR','Qatari riyal',2],['OMR','Omani rial',3],['JOD','Jordanian dinar',3],['DZD','Algerian dinar',2],['MAD','Moroccan dirham',2],['SDG','Sudanese pound',2],['USD','US dollar',2]];
+  const el = id => document.getElementById(id);
+  let rates = null;
+  const num = (v, d) => new Intl.NumberFormat(LOC, { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
+  function calc() {
+    if (!rates || !el('cvFrom') || !el('cvFrom').value) return;
+    const amt = parseFloat(el('cvAmount').value) || 0, f = el('cvFrom').value, t = el('cvTo').value;
+    const rf = f === 'USD' ? 1 : rates[f], rt = t === 'USD' ? 1 : rates[t];
+    if (!(rf > 0 && rt > 0)) { el('cvResult').textContent = '—'; el('cvRate').textContent = '—'; return; }
+    const rate = rt / rf, d = (CUR.find(c => c[0] === t) || [, , 2])[2];
+    el('cvResult').textContent = num(amt * rate, d) + ' ' + t;
+    el('cvRate').textContent = '1 ' + f + ' = ' + num(rate, rate < 1 ? 4 : 2) + ' ' + t;
+  }
+  function fill() {
+    if (!rates || !el('cvFrom')) return;
+    const opts = CUR.filter(c => c[0] === 'USD' || rates[c[0]] > 0).map(c => '<option value="' + c[0] + '">' + c[1] + ' (' + c[0] + ')</option>').join('');
+    el('cvFrom').innerHTML = opts; el('cvTo').innerHTML = opts;
+    el('cvFrom').value = 'USD'; el('cvTo').value = 'EGP';
+    calc();
+  }
+  ['cvAmount','cvFrom','cvTo'].forEach(id => { const n = el(id); if (n) n.addEventListener(id === 'cvAmount' ? 'input' : 'change', calc); });
+  fetch(API, { headers: { accept: 'application/json' } }).then(r => r.ok ? r.json() : null).then(d => { rates = d && d.currencies ? d.currencies : null; fill(); }).catch(() => { const n = el('cvNote'); if (n) n.textContent = 'Exchange rates could not be loaded right now. Reload the page.'; });
+})();
+  </script>
+  <section class="section" id="which-figure">
+    <div class="section-head"><h2>Which figure do you need?</h2></div>
+    <p>The page shows six karats, and not every reader needs the same number. If you are buying jewellery, start from the 21-karat card, the karat most traded in the Egyptian market. If you are saving in bars or gold pounds, read 24 karats, the raw metal every other figure is built from. If you are selling an old piece, read the karat stamped on the piece itself rather than the highest one, because the price follows the purity of that piece. If you do not know its karat, the guides explain how to read the hallmark and the stamp.</p>
+    <p>The first card shows today's 21-karat gram price in the Egyptian market, because it is the most common starting point. Under it sits the last update time from the source, which you read before comparing the figure with any other price. The other figures in the grid are calculated from that same number by karat ratio, so when the ounce price or the exchange rate moves, they all move together at the next update.</p>
+    <p>The page does not show one shop's price, a price for buying from the public, or a commitment to trade at any level. The gap between our figure and a shop price is not a calculation error: workmanship, hallmarking, tax and dealer margin are added in the shop and are not part of metal value. When the gap on a particular piece is wide, it usually comes from the making rather than from the price of gold.</p>
+  </section>
+
+
 
  
 

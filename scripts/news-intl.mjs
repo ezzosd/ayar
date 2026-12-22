@@ -153,6 +153,12 @@ const T = {
     note: 'We show the headline, the outlet name and the link to the original article only. All rights belong to the publishers.',
     home: 'Home', markets: 'Markets', calc: 'Calculators', news: 'News', guides: 'Guides (Arabic)',
     about: 'About us', privacy: 'Privacy policy', terms: 'Terms of use', disclaimer: 'Disclaimer', contact: 'Contact us',
+explain: `<h2>How we choose the headlines</h2>
+<p>We take headlines from public news outlets and show those that deal directly with gold, silver or currencies. A headline qualifies when it was published within the last 48 hours, its link worked when it was published, and it is in the language of the page. We show the headline, the source name and the link only, with no text copied from the article; rights stay with the publishers. If a link stops working or the story leaves the outlet's page, the item is dropped at the next update.</p>
+<h2>What the Ayar note means</h2>
+<p>Under some headlines a single short line explains what the story means for the gold price in the reader's pocket: through workmanship, local supply and demand, the exchange rate, or the buy/sell spread. The note is not a recommendation to buy or sell, does not forecast a price, and does not repeat the numbers in the story; its job is to connect the headline to the reader's question of what it changes for them.</p>
+<h2>Why some headlines look older</h2>
+<p>The date under a headline is when the outlet published it, not when the event happened and not when you opened the page. Outlets publish through the day, so a morning story can sit under one published minutes ago, because the order follows publication time rather than importance. If a headline does not open, or has nothing to do with gold and currencies, send it from the contact page and it will be reviewed.</p>`,
     updated: 'Updated'
   },
   fr: {
@@ -165,6 +171,12 @@ const T = {
     note: 'Nous affichons uniquement le titre, le nom du média et le lien vers l’article d’origine. Tous les droits appartiennent aux éditeurs.',
     home: 'Accueil', markets: 'Marchés', calc: 'Calculs', news: 'Actualités', guides: 'Guides (arabe)',
     about: 'À propos', privacy: 'Confidentialité', terms: 'Conditions', disclaimer: 'Avertissement', contact: 'Contact',
+explain: `<h2>Comment nous choisissons les titres</h2>
+<p>Nous reprenons des titres de médias publics et retenons ceux qui portent directement sur l'or, l'argent ou les devises. Un titre est retenu s'il a été publié dans les dernières 48 heures, si son lien fonctionnait au moment de la publication et s'il est dans la langue de la page. Nous affichons le titre, le nom de la source et le lien, sans texte repris de l'article ; les droits restent aux éditeurs. Si un lien cesse de fonctionner ou si l'article quitte la page du média, l'élément est retiré à la mise à jour suivante.</p>
+<h2>Ce que signifie la note d'Ayar</h2>
+<p>Sous certains titres, une seule ligne courte explique ce que l'information change pour le prix de l'or dans la poche du lecteur : par la façon, par l'offre et la demande locales, par le taux de change ou par l'écart achat-vente. Cette note n'est ni une recommandation d'achat ou de vente, ni une prévision de prix, et elle ne reprend pas les chiffres de l'article ; son rôle est de relier le titre à la question du lecteur.</p>
+<h2>Pourquoi certains titres semblent anciens</h2>
+<p>La date sous un titre est celle de sa publication par le média, pas celle de l'événement ni celle de votre visite. Les médias publient toute la journée : un article du matin peut figurer sous un autre publié quelques minutes plus tôt, car l'ordre suit l'heure de publication et non l'importance. Si un titre ne s'ouvre pas ou ne concerne pas l'or et les devises, signalez-le depuis la page contact.</p>`,
     updated: 'Mis à jour'
   }
 };
@@ -199,6 +211,7 @@ function page(lang, items, updatedAt) {
   const body = `<h1>${esc(t.h1)}</h1>
 <p class="sub">${esc(t.sub)}</p>
 ${list}
+${t.explain || ''}
 <p class="note">${esc(t.note)}${updatedAt ? ' · ' + esc(t.updated) + ': ' + esc(updatedAt) : ''}</p>
 <footer class="ay-footer">
 <nav aria-label="${esc(t.label)}"><a href="${prefix}/about.html">${esc(t.about)}</a><a href="${prefix}/privacy.html">${esc(t.privacy)}</a><a href="${prefix}/terms.html">${esc(t.terms)}</a><a href="${prefix}/disclaimer.html">${esc(t.disclaimer)}</a><a href="${prefix}/contact.html">${esc(t.contact)}</a></nav>

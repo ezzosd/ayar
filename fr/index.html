@@ -746,6 +746,60 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </article>
     </div>
   </section>
+  <section class="section" id="converter">
+    <div class="section-head"><h2>Convertisseur de devises au taux du jour</h2><span class="hint">12 devises arabes et le dollar américain</span></div>
+    <div class="grid two">
+      <article class="card">
+        <h3 class="card-title">Convertir un montant entre deux devises</h3>
+        <div class="form-row">
+          <label class="field">Montant<input type="number" id="cvAmount" value="100" min="0" step="1" inputmode="decimal"></label>
+          <label class="field">De<select id="cvFrom"></select></label>
+          <label class="field">Vers<select id="cvTo"></select></label>
+        </div>
+        <div class="calc-breakdown">
+          <div class="calc-row"><span>Résultat</span><strong id="cvResult" dir="ltr" style="unicode-bidi:isolate">—</strong></div>
+          <div class="calc-row"><span>Taux de conversion</span><strong id="cvRate" dir="ltr" style="unicode-bidi:isolate">—</strong></div>
+        </div>
+        <p class="unit" id="cvNote">Le taux de change de référence utilisé pour les prix de l’or sur cette page ; il peut différer de celui de votre banque ou du marché parallèle.</p>
+      </article>
+    </div>
+  </section>
+  <script>
+(() => {
+  const API = 'https://ayar-proxy.ezzoabdo17.workers.dev/api/metals';
+  const LOC = 'fr-FR';
+  const CUR = [['EGP','livre égyptienne',2],['SAR','riyal saoudien',2],['AED','dirham des Émirats',2],['BHD','dinar bahreïni',3],['IQD','dinar irakien',0],['KWD','dinar koweïtien',3],['QAR','riyal qatari',2],['OMR','rial omanais',3],['JOD','dinar jordanien',3],['DZD','dinar algérien',2],['MAD','dirham marocain',2],['SDG','livre soudanaise',2],['USD','dollar américain',2]];
+  const el = id => document.getElementById(id);
+  let rates = null;
+  const num = (v, d) => new Intl.NumberFormat(LOC, { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
+  function calc() {
+    if (!rates || !el('cvFrom') || !el('cvFrom').value) return;
+    const amt = parseFloat(el('cvAmount').value) || 0, f = el('cvFrom').value, t = el('cvTo').value;
+    const rf = f === 'USD' ? 1 : rates[f], rt = t === 'USD' ? 1 : rates[t];
+    if (!(rf > 0 && rt > 0)) { el('cvResult').textContent = '—'; el('cvRate').textContent = '—'; return; }
+    const rate = rt / rf, d = (CUR.find(c => c[0] === t) || [, , 2])[2];
+    el('cvResult').textContent = num(amt * rate, d) + ' ' + t;
+    el('cvRate').textContent = '1 ' + f + ' = ' + num(rate, rate < 1 ? 4 : 2) + ' ' + t;
+  }
+  function fill() {
+    if (!rates || !el('cvFrom')) return;
+    const opts = CUR.filter(c => c[0] === 'USD' || rates[c[0]] > 0).map(c => '<option value="' + c[0] + '">' + c[1] + ' (' + c[0] + ')</option>').join('');
+    el('cvFrom').innerHTML = opts; el('cvTo').innerHTML = opts;
+    el('cvFrom').value = 'USD'; el('cvTo').value = 'EGP';
+    calc();
+  }
+  ['cvAmount','cvFrom','cvTo'].forEach(id => { const n = el(id); if (n) n.addEventListener(id === 'cvAmount' ? 'input' : 'change', calc); });
+  fetch(API, { headers: { accept: 'application/json' } }).then(r => r.ok ? r.json() : null).then(d => { rates = d && d.currencies ? d.currencies : null; fill(); }).catch(() => { const n = el('cvNote'); if (n) n.textContent = 'Les taux de change n’ont pas pu être chargés. Rechargez la page.'; });
+})();
+  </script>
+  <section class="section" id="which-figure">
+    <div class="section-head"><h2>Quel chiffre vous faut-il ?</h2></div>
+    <p>La page affiche six carats, et tous les lecteurs n'ont pas besoin du même chiffre. Pour acheter un bijou, partez de la carte 21 carats, le carat le plus échangé sur le marché égyptien. Pour épargner en lingots ou en livres d'or, lisez le 24 carats, le métal brut à partir duquel tous les autres chiffres sont calculés. Pour revendre une ancienne pièce, lisez le carat poinçonné sur la pièce elle-même et non le carat le plus élevé, car le prix suit la pureté de cette pièce. Si vous ignorez son carat, les guides expliquent comment lire le poinçon.</p>
+    <p>La première carte affiche le prix du gramme 21 carats du jour sur le marché égyptien, parce que c'est le point de départ le plus courant. Juste en dessous figure l'heure de la dernière mise à jour de la source, à lire avant de comparer le chiffre à un autre prix. Les autres chiffres de la grille sont calculés à partir de ce même nombre au prorata du carat : quand le cours de l'once ou le taux de change bouge, ils bougent tous ensemble à la mise à jour suivante.</p>
+    <p>La page n'affiche pas le prix d'une boutique en particulier, ni un prix d'achat au public, ni un engagement à traiter à un niveau donné. L'écart entre notre chiffre et un prix de boutique n'est pas une erreur de calcul : la façon, le poinçonnage, la taxe et la marge du bijoutier s'ajoutent en boutique et ne font pas partie de la valeur du métal. Quand l'écart est important sur une pièce, il vient le plus souvent du travail et non du prix de l'or.</p>
+  </section>
+
+
 
  
 
