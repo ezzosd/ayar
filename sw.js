@@ -1,5 +1,5 @@
 // Bump this name whenever the service-worker caching rules change.
-const CACHE_NAME = 'ayar-static-v9';
+const CACHE_NAME = 'ayar-static-v10';
 const STATIC_ASSETS = ['/', '/index.html', '/gold-price/'];
 
 self.addEventListener('install', (event) => {
@@ -39,7 +39,7 @@ self.addEventListener('fetch', (event) => {
   // Pages: network first, with a cached offline fallback.
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request).then((response) => {
+      fetch(request, { cache: 'no-store' }).then((response) => {
         if (response && response.ok) {
           const copy = response.clone();
           event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put(request, copy)));
@@ -47,7 +47,14 @@ self.addEventListener('fetch', (event) => {
         return response;
       }).catch(async () => {
         const cache = await caches.open(CACHE_NAME);
-        return (await cache.match(request)) || (await cache.match('/index.html')) || Response.error();
+        const hit = (await cache.match(request)) || (await cache.match('/index.html'));
+        if (!hit) return Response.error();
+        // Mark the copy so a cached page can be told apart from a fresh one.
+        const body = await hit.blob();
+        return new Response(body, {
+          status: hit.status,
+          headers: { 'Content-Type': hit.headers.get('Content-Type') || 'text/html; charset=utf-8', 'X-Ayar-Cached-Page': '1' }
+        });
       })
     );
     return;
