@@ -60,6 +60,7 @@ const NAMES = {
 };
 const FR_IN = { egypt: 'en Égypte', 'saudi-arabia': 'en Arabie saoudite', uae: 'aux Émirats arabes unis', bahrain: 'à Bahreïn', iraq: 'en Irak', kuwait: 'au Koweït', qatar: 'au Qatar', oman: 'à Oman', jordan: 'en Jordanie', algeria: 'en Algérie', morocco: 'au Maroc', sudan: 'au Soudan' };
 const LOCALE = { ar: 'ar-EG-u-nu-latn', en: 'en-US', fr: 'fr-FR' };
+const numInput = (v, d) => Number(v).toFixed(d); // number inputs need a dot and no group separators
 const fmtL = (L, v, d) => new Intl.NumberFormat(L === 'ar' ? 'en-US' : LOCALE[L], { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
 const dateL = (L, iso) => new Intl.DateTimeFormat(LOCALE[L], { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' }).format(new Date(iso + 'T12:00:00Z'));
 const LOC = {
@@ -209,7 +210,7 @@ for (const L of ['ar', 'en', 'fr']) for (const [slug, c] of Object.entries(COUNT
   html = html.replace(/(id="ozLocal">)[^<]*/, (_, a) => a + fmtL(L, f.oz, c.dec));
   html = html.replace(/(id="ozCur">)[^<]*/, (_, a) => a + symL(L, c));
   html = html.replace(/(id="ozUsd">)[^<]*/, (_, a) => a + fmtL(L, xau, 2));
-  html = html.replace(/(id="manufValue"[^>]*value=")[^"]*"/, (_, a) => a + fmtL(L, manufEstimate(f.g24 * 21 / 24, c), 2) + '"');
+  html = html.replace(/(id="manufValue"[^>]*value=")[^"]*"/, (_, a) => a + numInput(manufEstimate(f.g24 * 21 / 24, c), 2) + '"');
   html = applyCompare(html, L);
   html = stampDates(html, now.toISOString());
   writeIfChanged(file, html);
@@ -243,7 +244,7 @@ function renderHomeCalculatorFallbacks(html, L, c, f) {
   const advancedSell = sellTotal;
   const advancedLoss = advancedBuy - advancedSell;
   const advancedLossPct = advancedBuy > 0 ? advancedLoss / advancedBuy * 100 : 0;
-  html = html.replace(/(id="manufValue"[^>]*value=")[^"]*"/, (_, a) => a + fmtL(L, manufEstimate(gram21, c), 2) + '"');
+  html = html.replace(/(id="manufValue"[^>]*value=")[^"]*"/, (_, a) => a + numInput(manufEstimate(gram21, c), 2) + '"');
   html = replaceIdText(html, 'manufBase', money(base));
   html = replaceIdText(html, 'manufManuf', '+' + money(advancedWorkmanship));
   html = replaceIdText(html, 'manufTax', '+' + money(advancedTax));
