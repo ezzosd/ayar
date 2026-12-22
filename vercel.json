@@ -2,14 +2,24 @@
   "redirects": [
     {
       "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.ayargo.com"
-        }
-      ],
+      "has": [{ "type": "host", "value": "www.ayargo.com" }],
       "destination": "https://ayargo.com/:path*",
       "permanent": true
+    },
+    {
+      "source": "/gold-price/:country/:date(\\d{4}-\\d{2}-\\d{2})",
+      "destination": "/gold-price/:country/",
+      "statusCode": 301
+    },
+    {
+      "source": "/gold-price/:country/:date(\\d{4}-\\d{2}-\\d{2})/",
+      "destination": "/gold-price/:country/",
+      "statusCode": 301
+    },
+    {
+      "source": "/gold-price/:country/:date(\\d{4}-\\d{2}-\\d{2})/:rest*",
+      "destination": "/gold-price/:country/",
+      "statusCode": 301
     }
   ]
 }
