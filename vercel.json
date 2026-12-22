@@ -2,7 +2,12 @@
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "www.ayargo.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.ayargo.com"
+        }
+      ],
       "destination": "https://ayargo.com/:path*",
       "permanent": true
     }
