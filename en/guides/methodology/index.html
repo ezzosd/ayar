@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Learn how Ayar estimates local gold prices from the international ounce price and exchange rates, how timestamps work, and what the calculation excludes.">
+<meta name="robots" content="index,follow">
+<title>How Ayar Calculates Gold Prices | Ayar</title>
+<link rel="canonical" href="https://ayargo.com/en/guides/methodology/">
+<link rel="alternate" hreflang="ar" href="https://ayargo.com/guides/methodology/">
+<link rel="alternate" hreflang="en" href="https://ayargo.com/en/guides/methodology/">
+<link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/guides/methodology/">
+<link rel="alternate" hreflang="x-default" href="https://ayargo.com/guides/methodology/">
+<meta property="og:type" content="article"><meta property="og:title" content="How Ayar Calculates Gold Prices | Ayar"><meta property="og:description" content="From the international gold ounce price to a local gram estimate, including exchange rates and timestamps."><meta property="og:url" content="https://ayargo.com/en/guides/methodology/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://ayargo.com/en/guides/methodology/#article","headline":"How Ayar Calculates Gold Prices","description":"How international gold prices and reference exchange rates are used to estimate local gram prices.","inLanguage":"en","url":"https://ayargo.com/en/guides/methodology/","mainEntityOfPage":{"@type":"WebPage","@id":"https://ayargo.com/en/guides/methodology/"},"isPartOf":{"@id":"https://ayargo.com/#website"},"author":{"@id":"https://ayargo.com/#org"},"publisher":{"@id":"https://ayargo.com/#org"},"datePublished":"2026-12-13","dateModified":"2026-12-21"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://ayargo.com/#org","name":"Ayar","alternateName":"عيار","url":"https://ayargo.com/","logo":"https://ayargo.com/assets/ayar-icon.svg"},{"@type":"WebSite","@id":"https://ayargo.com/#website","name":"Ayar","alternateName":"عيار","url":"https://ayargo.com/","publisher":{"@id":"https://ayargo.com/#org"},"inLanguage":["ar","en","fr"]}]}</script>
+<style>*{box-sizing:border-box}body{margin:0;background:#0a0b0f;color:#eef0f5;font:16px/1.85 system-ui,Arial,sans-serif}a{color:#f1ca66}header,footer{border-block:1px solid #2b2d38;padding:14px 16px}header nav,footer nav{max-width:820px;margin:auto;display:flex;gap:8px 16px;flex-wrap:wrap}main{max-width:820px;margin:auto;padding:30px 16px 48px}h1{color:#f1ca66;font-size:clamp(26px,5vw,38px);line-height:1.35}h2{font-size:21px;margin-top:30px}p,li{color:#d8dbe2}.lead{color:#abb2c1}.note{padding:12px 15px;background:#13151d;border:1px solid #292d39;border-radius:12px}.byline{max-width:820px;margin:20px auto;padding:0 16px 22px;color:#9aa1b2;font-size:13px}</style>
+</head>
+<body>
+<header><nav><a href="/en/">Ayar</a><a href="/en/gold-price/">Markets</a><a href="/en/guides/">Guides</a><a href="/en/#calculators">Calculators</a></nav></header>
+<main>
+<h1>How does Ayar calculate gold prices?</h1>
+<p class="lead">How an international gold-ounce quote is converted into an estimated gram price in a local currency, and how to read the timestamps.</p>
+<h2>From the ounce to the gram</h2>
+<p>We start with the international gold price per troy ounce in US dollars, then divide it by 31.1034768, the number of grams in a troy ounce. We multiply the result by the reference exchange rate (local-currency units per US dollar) to estimate the price of one gram of 24-karat gold. For 21-karat gold, multiply by 21 ÷ 24; for 18-karat gold, multiply by 18 ÷ 24. Rounding is applied for display after the calculation.</p>
+<p><strong>Illustrative example, not a live quote:</strong> If an ounce is USD 3,110.35 and the assumed exchange rate is 50 local units per dollar, one gram of pure gold is approximately USD 100, or 5,000 local units. A 21-karat gram is about 4,375 units and an 18-karat gram about 3,750 units, before any additional costs.</p>
+<h2>Source time is different from retrieval time</h2>
+<p>The source timestamp is the time attached to the gold-price data. The retrieval timestamp is when Ayar obtained that data. A page can be fetched now while the latest available quote is older, especially outside trading hours. Check both timestamps. Historical pages show recorded data points; they do not represent continuous measurement of every market movement.</p>
+<h2>Why can a shop quote be different?</h2>
+<p>This is a reference estimate for raw gold. A retail invoice may include workmanship, fees or taxes, and a buyback quote may differ from a retail selling price. In markets such as Iraq, Algeria, Sudan and Morocco, a displayed reference exchange rate does not represent the parallel-market rate. Do not treat the estimate as a jeweller's offer or as a currency-conversion quote.</p>
+<h2>Data and references</h2>
+<p>Price data delivered to Ayar is displayed through Ayar’s data interface. The provider identified when this guide was prepared is <a href="https://gold-api.com/">Gold API</a>. Exchange rates are supplied by the data source and may differ from the rate available from a bank or dealer. If you notice an implausible figure, <a href="/contact.html">send us the page URL, country, karat and timestamp</a>.</p>
+<p><a href="/en/gold-price/">Browse gold markets</a> · <a href="/guides/workmanship/">Learn about workmanship and invoices</a> · <a href="https://www.gold.org/">World Gold Council</a></p>
+<h2>What the formula does not include</h2>
+<p>The formula estimates the theoretical metal value only. It does not automatically add workmanship, taxes, trading fees or a dealer’s margin. Keep three figures separate: the international reference price, the local gram estimate and the final retail or buyback price. When comparing sources, check that the unit, karat, currency and update time match.</p>
+<h2>Independent calculation example</h2>
+<p>If the ounce price is USD 2,400 and the assumed exchange rate is 50 local units per dollar, the theoretical value of one gram of 24-karat gold is about 3,858.6 local units before costs. A 21-karat gram is about 3,376.3 and an 18-karat gram about 2,894.0. This is a mathematical example, not a current market quote. You can also read our guides to the <a href="/guides/gold-ounce-gram/">ounce and gram</a> and the <a href="/guides/gold-dollar-impact/">effect of exchange rates</a>.</p>
+<h2>What happens when the data provider is delayed?</h2>
+<p>We do not invent a number or infer a price from averages to fill a gap. If the provider’s update is delayed, the site should identify the last saved data and its timestamp, and make clear that a new update has not completed. The status should be visible rather than presenting an old number as live.</p>
+<h2>What Ayar does not do</h2>
+<p>We do not fill missing data with estimates, convert between currencies using an unverified exchange rate, or style an old quote as a live price. Each displayed figure should have a source and a time that readers can review.</p>
+<h2>How to check a figure in one minute</h2>
+<p>Take the gold-ounce price from an international source, divide it by 31.1035, multiply by the exchange rate for your currency, then multiply by the karat fraction. Compare that result with the figure shown on Ayar. If the difference is large, the two figures may use different timestamps or exchange-rate sources.</p>
+<h2>Egyptian workmanship reference — for context only</h2>
+<p>The Egyptian Tax Authority publishes an annual circular with average workmanship values used to calculate value-added tax on gold jewellery at the hallmarking stage, under the 2021 cooperation protocol with the gold and silver traders’ and manufacturers’ divisions. In its statement dated 4 June 2026, the Authority cited average workmanship values of EGP 64.41 for 21-karat gold and EGP 96.64 for 18-karat gold.</p>
+<p>These figures are <strong>not retail prices</strong> and are not amounts that jewellers must charge consumers. They are averages for tax-accounting purposes. The Authority explains that the average used for tax accounting is lower than the workmanship prices actually found in the market. Ayar does not insert these figures into its price calculations. The workmanship calculator provides an adjustable estimate, not an official price.</p>
+<p>Source: Egyptian Tax Authority statement, 4 June 2026 — <a href="https://eta.gov.eg/ar/news/la-sht-lma-tm-tdawlh-bshan-zyadt-almsnyt-ly-almsghwlat-aldhhbyt-almtdawlt-balaswaq" target="_blank" rel="noopener">official statement</a>. Reviewed 21 December 2026.</p>
+<p class="note">Ayar is an independent information service using published market data. It does not provide buy or sell recommendations. Check local sources and current data before making a financial or religious decision.</p>
+</main>
+<p class="byline">Written by the independent Ayar editorial team. <a href="/about.html">About Ayar</a>. Last editorial review: 21 December 2026.</p>
+<footer><nav><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/disclaimer.html">Disclaimer</a><a href="/contact.html">Contact</a></nav></footer>
+</body></html>
