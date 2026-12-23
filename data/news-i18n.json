@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T00:07:47.504Z",
+ "generatedAt": "2026-12-23T03:08:05.682Z",
  "items": {
   "45648007": {
    "ar": "أسعار الذهب اليوم في مصر تواصل التراجع.. عيار 21 يخسر 20 جنيها ويسجل 5640 جنيها",
@@ -1354,6 +1354,23 @@
    "sourceFr": "Youm7",
    "sourceUrl": "https://www.youm7.com/story/2026/12/22/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D9%81%D9%89-%D9%85%D8%B5%D8%B1-%D8%AE%D9%84%D8%A7%D9%84-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%A6%D9%8A%D8%A9-%D8%B9%D9%8A%D8%A7%D8%B1-21/7665026",
    "publishedAt": "2026-12-22T17:00:00.000Z"
+  },
+  "3af24f6f": {
+   "ar": "أسعار الذهب تتماسك قرب أدنى مستوياتها مع تصاعد مخاوف التضخم وأسعار الفائدة",
+   "en": "Gold prices are consolidating near their lowest levels as inflation and interest rate concerns escalate",
+   "fr": "Les prix de l’or se consolident près de leurs plus bas niveaux alors que les inquiétudes sur l’inflation et les taux d’intérêt s’intensifient.",
+   "noteAr": "تكلفة الاقتراض المرتفعة تحد من جاذبية المعدن الأصفر كأداة تحوط تقليدية ضد تراجع العملات.",
+   "noteEn": "Higher borrowing costs reduce the appeal of the precious yellow metal as a traditional hedge against currency depreciation.",
+   "noteFr": "Des coûts d'emprunt plus élevés réduisent l'attrait du métal jaune comme couverture traditionnelle contre la dépréciation monétaire.",
+   "noteSource": "ai",
+   "tagAr": "الذهب",
+   "tagEn": "Gold",
+   "tagFr": "Or",
+   "source": "Investing.com",
+   "sourceEn": "Investing.com",
+   "sourceFr": "Investing.com",
+   "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3477002",
+   "publishedAt": "2026-12-23T02:15:20.000Z"
   }
  },
  "notesV": 5
