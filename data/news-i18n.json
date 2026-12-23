@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T15:07:58.995Z",
+ "generatedAt": "2026-12-23T18:08:00.897Z",
  "items": {
   "45648007": {
    "ar": "أسعار الذهب اليوم في مصر تواصل التراجع.. عيار 21 يخسر 20 جنيها ويسجل 5640 جنيها",
@@ -1405,6 +1405,23 @@
    "sourceFr": "Sky News Arabia",
    "sourceUrl": "https://www.skynewsarabia.com/business/1913191-%D9%85%D8%A4%D8%B4%D8%B1-%D8%A7%D9%84%D8%AA%D8%B6%D8%AE%D9%85-%D8%A7%D9%84%D9%85%D9%81%D8%B6%D9%84-%D9%84%D9%84%D9%81%D9%8A%D8%AF%D8%B1%D8%A7%D9%84%D9%8A-%D9%8A%D8%B1%D8%AA%D9%81%D8%B9-3-8-%D9%86%D9%88%D9%81%D9%85%D8%A8%D8%B1",
    "publishedAt": "2026-12-23T14:13:54.000Z"
+  },
+  "3af23f2d": {
+   "ar": "عاجل: الذهب يعكس الاتجاه ويصعد فوق 3600$ رغم ضغط الدولار والفيدرالي",
+   "en": "Urgent: Gold reverses the trend and rises above $3,600 despite pressure from the dollar and the Federal Reserve",
+   "fr": "Urgent : L'or inverse la tendance et dépasse les 3 600 $ malgré la pression du dollar et de la Réserve fédérale.",
+   "noteAr": "هامش الاسترجاع النقدي وفارق سعر التثبيت يحددان ما يفقده العميل عند التنازل عن المعدن للمحل.",
+   "noteEn": "The buyback spread and cash-out margin determine what a customer loses when liquidating metal at shops.",
+   "noteFr": "La marge de rachat et l'écart de liquidité déterminent ce que perd un client en revendant.",
+   "noteSource": "ai",
+   "tagAr": "الذهب",
+   "tagEn": "Gold",
+   "tagFr": "Or",
+   "source": "Investing.com",
+   "sourceEn": "Investing.com",
+   "sourceFr": "Investing.com",
+   "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3477462",
+   "publishedAt": "2026-12-23T17:53:56.000Z"
   }
  },
  "notesV": 5
