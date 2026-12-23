@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T13:35:43.126Z",
+ "generatedAt": "2026-12-23T15:07:58.995Z",
  "items": {
   "45648007": {
    "ar": "أسعار الذهب اليوم في مصر تواصل التراجع.. عيار 21 يخسر 20 جنيها ويسجل 5640 جنيها",
@@ -1388,6 +1388,23 @@
    "sourceFr": "Investing.com",
    "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3477246",
    "publishedAt": "2026-12-23T13:01:59.000Z"
+  },
+  "24b3e228": {
+   "ar": "مؤشر التضخم المفضل للفيدرالي يرتفع 3.8% في نوفمبر",
+   "en": "The Fed's preferred inflation index rose 3.8% in November",
+   "fr": "L'indice d'inflation préféré de la Fed a augmenté de 3,8% en novembre",
+   "noteAr": "الأسواق بتقرأ قرارات البنوك المركزية قبل إعلانها، فالتوقعات بتتحرك أسرع من القرار نفسه.",
+   "noteEn": "Markets price central-bank decisions before they are announced, so expectations move faster than the decision.",
+   "noteFr": "Les marchés anticipent les décisions des banques centrales, donc les attentes bougent avant l'annonce.",
+   "noteSource": "library",
+   "tagAr": "اقتصاد",
+   "tagEn": "Economy",
+   "tagFr": "Économie",
+   "source": "سكاي نيوز عربية",
+   "sourceEn": "Sky News Arabia",
+   "sourceFr": "Sky News Arabia",
+   "sourceUrl": "https://www.skynewsarabia.com/business/1913191-%D9%85%D8%A4%D8%B4%D8%B1-%D8%A7%D9%84%D8%AA%D8%B6%D8%AE%D9%85-%D8%A7%D9%84%D9%85%D9%81%D8%B6%D9%84-%D9%84%D9%84%D9%81%D9%8A%D8%AF%D8%B1%D8%A7%D9%84%D9%8A-%D9%8A%D8%B1%D8%AA%D9%81%D8%B9-3-8-%D9%86%D9%88%D9%81%D9%85%D8%A8%D8%B1",
+   "publishedAt": "2026-12-23T14:13:54.000Z"
   }
  },
  "notesV": 5
