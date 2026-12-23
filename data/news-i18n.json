@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T18:08:00.897Z",
+ "generatedAt": "2026-12-23T20:36:12.656Z",
  "items": {
   "45648007": {
    "ar": "أسعار الذهب اليوم في مصر تواصل التراجع.. عيار 21 يخسر 20 جنيها ويسجل 5640 جنيها",
@@ -1393,10 +1393,10 @@
    "ar": "مؤشر التضخم المفضل للفيدرالي يرتفع 3.8% في نوفمبر",
    "en": "The Fed's preferred inflation index rose 3.8% in November",
    "fr": "L'indice d'inflation préféré de la Fed a augmenté de 3,8% en novembre",
-   "noteAr": "الأسواق بتقرأ قرارات البنوك المركزية قبل إعلانها، فالتوقعات بتتحرك أسرع من القرار نفسه.",
-   "noteEn": "Markets price central-bank decisions before they are announced, so expectations move faster than the decision.",
-   "noteFr": "Les marchés anticipent les décisions des banques centrales, donc les attentes bougent avant l'annonce.",
-   "noteSource": "library",
+   "noteAr": "تباين النقد المتداول وقوة الطلب الفعلي هما ما يفسران اختلاف الأسعار في الأسواق المحلية مقارنة بالبورصات.",
+   "noteEn": "Local cash circulation and actual demand levels explain why domestic market prices often diverge from global exchanges.",
+   "noteFr": "La circulation monétaire locale et la demande réelle expliquent pourquoi les prix intérieurs divergent des bourses mondiales.",
+   "noteSource": "ai",
    "tagAr": "اقتصاد",
    "tagEn": "Economy",
    "tagFr": "Économie",
@@ -1422,6 +1422,23 @@
    "sourceFr": "Investing.com",
    "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3477462",
    "publishedAt": "2026-12-23T17:53:56.000Z"
+  },
+  "3af23d05": {
+   "ar": "العقود الآجلة للذهب إرتفعت خلال دورة الولايات المتحدة",
+   "en": "Gold futures rose during the US session",
+   "fr": "Les contrats à terme sur l'or ont augmenté pendant la séance américaine",
+   "noteAr": "توقيت الجلسة الأمريكية يشهد كثافة في أوامر الشراء الكبرى التي تحرك تكلفة المعدن الفعلي.",
+   "noteEn": "The timing of the US session sees heavy major purchase orders moving the actual metal cost.",
+   "noteFr": "Le calendrier de la séance américaine connaît de lourds ordres d'achat majeurs qui font bouger le coût du métal.",
+   "noteSource": "ai",
+   "tagAr": "الذهب",
+   "tagEn": "Gold",
+   "tagFr": "Or",
+   "source": "Investing.com",
+   "sourceEn": "Investing.com",
+   "sourceFr": "Investing.com",
+   "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3477495",
+   "publishedAt": "2026-12-23T19:45:03.000Z"
   }
  },
  "notesV": 5
