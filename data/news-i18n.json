@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T12:07:47.682Z",
+ "generatedAt": "2026-12-23T13:35:43.126Z",
  "items": {
   "45648007": {
    "ar": "أسعار الذهب اليوم في مصر تواصل التراجع.. عيار 21 يخسر 20 جنيها ويسجل 5640 جنيها",
@@ -1371,6 +1371,23 @@
    "sourceFr": "Investing.com",
    "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3477002",
    "publishedAt": "2026-12-23T02:15:20.000Z"
+  },
+  "3af2576d": {
+   "ar": "عاجل: تحليل وتوقعات الذهب قبل بيانات التضخم.ما الذي يخبرنا به الشارت؟",
+   "en": "Urgent: Gold analysis and expectations before inflation data. What does the chart tell us?",
+   "fr": "Urgent : Analyse de l’or et attentes avant les données sur l’inflation. Que nous dit le graphique ?",
+   "noteAr": "حجم الإقبال المحلي وتوفر السيولة النقدية يحددان حركة الأسعار داخل الأسواق بغض النظر عن البورصات العالمية.",
+   "noteEn": "Local demand volume and liquidity availability determine price movements within markets regardless of global exchanges.",
+   "noteFr": "Le volume de la demande locale et la liquidité déterminent les mouvements de prix sur les marchés, indépendamment des bourses mondiales.",
+   "noteSource": "ai",
+   "tagAr": "الذهب",
+   "tagEn": "Gold",
+   "tagFr": "Or",
+   "source": "Investing.com",
+   "sourceEn": "Investing.com",
+   "sourceFr": "Investing.com",
+   "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3477246",
+   "publishedAt": "2026-12-23T13:01:59.000Z"
   }
  },
  "notesV": 5
