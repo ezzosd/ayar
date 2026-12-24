@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T01:22:18.880Z",
+ "generatedAt": "2026-12-24T03:08:17.656Z",
  "items": {
   "45648007": {
    "ar": "أسعار الذهب اليوم في مصر تواصل التراجع.. عيار 21 يخسر 20 جنيها ويسجل 5640 جنيها",
@@ -1439,6 +1439,57 @@
    "sourceFr": "Investing.com",
    "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3477495",
    "publishedAt": "2026-12-23T19:45:03.000Z"
+  },
+  "3af23a00": {
+   "ar": "وسط ضعف سيولة العطلات.. لماذا يعد الانتظار أفضل من بيع الذهب الآن؟",
+   "en": "Amid weak holiday liquidity... Why is waiting better than selling gold now?",
+   "fr": "Au milieu de la faiblesse des liquidités pendant les fêtes... Pourquoi vaut-il mieux attendre que vendre de l'or maintenant ?",
+   "noteAr": "ندرة السيولة في الأسواق توقف حركة التسعير الفورية وتجعل التريث وسيلة لتجنب الخسارة الناتجة عن فروق البيع.",
+   "noteEn": "Market liquidity shortages stall immediate pricing movements, making patience a practical way to avoid disposal losses.",
+   "noteFr": "La rareté des liquidités bloque les mouvements de cotation, faisant de la patience un moyen d'éviter les pertes.",
+   "noteSource": "ai",
+   "tagAr": "الذهب",
+   "tagEn": "Gold",
+   "tagFr": "Or",
+   "source": "Investing.com",
+   "sourceEn": "Investing.com",
+   "sourceFr": "Investing.com",
+   "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3477739",
+   "publishedAt": "2026-12-24T02:26:23.000Z"
+  },
+  "3af23a01": {
+   "ar": "سعر الذهب اليوم في الكويت: عيار 21 عند 31.50 دينار مع استقرار الأونصة",
+   "en": "Today's gold price in Kuwait: 21 karat at 31.50 dinars, with the ounce remaining stable",
+   "fr": "Prix ​​de l'or aujourd'hui au Koweït : 21 carats à 31,50 dinars, l'once restant stable",
+   "noteAr": "تكلفة الدمغة والمصنعية المحلية هي ما يجعل سعر جرام الذهب في السوق المحلي يختلف عن السعر العالمي للأونصة.",
+   "noteEn": "Local manufacturing and stamp fees are what make the price of a gram of gold in the domestic market differ from the global ounce price.",
+   "noteFr": "Les frais de fabrication et de poinçonnage locaux font que le prix du gramme d'or sur le marché intérieur diffère du prix mondial de l'once.",
+   "noteSource": "ai",
+   "tagAr": "الذهب",
+   "tagEn": "Gold",
+   "tagFr": "Or",
+   "source": "Investing.com",
+   "sourceEn": "Investing.com",
+   "sourceFr": "Investing.com",
+   "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3477738",
+   "publishedAt": "2026-12-24T02:22:51.000Z"
+  },
+  "3af23a0f": {
+   "ar": "سعر الذهب اليوم: ما هو سعر جرام عيار 21 في مصر والسعودية؟ هدوء بعد التضخم الأمريكي",
+   "en": "Gold price today: What is the price of a gram of 21 carat in Egypt and Saudi Arabia? Calm after US inflation",
+   "fr": "Prix ​​de l’or aujourd’hui : quel est le prix d’un gramme de 21 carats en Egypte et en Arabie Saoudite ? Calme après l’inflation américaine",
+   "noteAr": "بيانات التضخم تحدد توجهات المستثمرين نحو الأصول الآمنة، وهذا ما يؤثر مباشرة على مستويات الأسعار الحالية في الأسواق.",
+   "noteEn": "Inflation data determines investor sentiment toward safe-haven assets, directly influencing the current price levels in local markets.",
+   "noteFr": "Les données d'inflation déterminent l'orientation des investisseurs vers les valeurs refuges, influençant directement les niveaux de prix actuels.",
+   "noteSource": "ai",
+   "tagAr": "الذهب",
+   "tagEn": "Gold",
+   "tagFr": "Or",
+   "source": "Investing.com",
+   "sourceEn": "Investing.com",
+   "sourceFr": "Investing.com",
+   "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3477736",
+   "publishedAt": "2026-12-24T02:16:09.000Z"
   }
  },
  "notesV": 5
