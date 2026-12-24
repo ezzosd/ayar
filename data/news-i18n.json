@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T15:08:00.327Z",
+ "generatedAt": "2026-12-24T18:07:51.053Z",
  "items": {
   "45648007": {
    "ar": "أسعار الذهب اليوم في مصر تواصل التراجع.. عيار 21 يخسر 20 جنيها ويسجل 5640 جنيها",
@@ -1541,6 +1541,23 @@
    "sourceFr": "Sky News Arabia",
    "sourceUrl": "https://www.skynewsarabia.com/business/1913380-%D8%A8%D9%86%D9%83-%D8%A7%D9%84%D9%8A%D8%A7%D8%A8%D8%A7%D9%86-%D8%B7%D9%81%D8%B1%D8%A9-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D8%AA%D8%AF%D9%81%D8%B9-%D8%A7%D9%84%D8%AA%D8%B6%D8%AE%D9%85-%D9%84%D9%84%D8%A7%D8%B1%D8%AA%D9%81%D8%A7%D8%B9",
    "publishedAt": "2026-12-24T10:33:05.000Z"
+  },
+  "3af221e5": {
+   "ar": "توقعات الذهب 2027: بين 4,500 و5,000 دولار.. والبنوك ترجحه على الفضة",
+   "en": "Gold expectations 2027: between $4,500 and $5,000...and banks prefer it over silver",
+   "fr": "Attentes sur l'or pour 2027 : entre 4 500 et 5 000 dollars... et les banques le préfèrent à l'argent",
+   "noteAr": "تفضيل البنوك للمعدن الأصفر يؤثر بشكل مباشر على حجم السيولة الموجهة نحو أصول الاستثمار البديلة في الأسواق.",
+   "noteEn": "Bank preferences for the yellow metal directly influence the liquidity flow directed toward alternative investment market assets.",
+   "noteFr": "La préférence des banques pour le métal jaune influence directement le flux de liquidité vers les actifs d'investissement alternatifs.",
+   "noteSource": "ai",
+   "tagAr": "الذهب",
+   "tagEn": "Gold",
+   "tagFr": "Or",
+   "source": "Investing.com",
+   "sourceEn": "Investing.com",
+   "sourceFr": "Investing.com",
+   "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3477989",
+   "publishedAt": "2026-12-24T16:23:35.000Z"
   }
  },
  "notesV": 5
