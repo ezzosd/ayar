@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T03:08:17.656Z",
+ "generatedAt": "2026-12-24T06:07:59.892Z",
  "items": {
   "45648007": {
    "ar": "أسعار الذهب اليوم في مصر تواصل التراجع.. عيار 21 يخسر 20 جنيها ويسجل 5640 جنيها",
@@ -1490,6 +1490,40 @@
    "sourceFr": "Investing.com",
    "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3477736",
    "publishedAt": "2026-12-24T02:16:09.000Z"
+  },
+  "3af23acd": {
+   "ar": "هل يعود الذهب إلى 5000 دولار في 2027؟ قرارات الفيدرالي تحسم المسار",
+   "en": "Will gold return to $5,000 in 2027? The Fed's decisions decide the course",
+   "fr": "L’or reviendra-t-il à 5 ​​000 dollars en 2027 ? Les décisions de la Fed décident du cap",
+   "noteAr": "سياسات البنك المركزي تحدد تكلفة الاحتفاظ بالسيولة، وهذا العامل يوجه تفضيلات المستثمرين بين الذهب والأصول الأخرى.",
+   "noteEn": "Central bank policies determine the holding cost of liquidity, directing investor preferences between gold and other assets.",
+   "noteFr": "Les politiques des banques centrales fixent le coût de détention des liquidités, orientant les choix d'investissement vers l'or.",
+   "noteSource": "ai",
+   "tagAr": "الذهب",
+   "tagEn": "Gold",
+   "tagFr": "Or",
+   "source": "Investing.com",
+   "sourceEn": "Investing.com",
+   "sourceFr": "Investing.com",
+   "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3477752",
+   "publishedAt": "2026-12-24T03:44:44.000Z"
+  },
+  "3af23ae6": {
+   "ar": "أسعار الذهب متباينة مع ترقب بيانات الإنفاق الأمريكي ومسار الفائدة",
+   "en": "Gold prices are mixed with anticipation of US spending data and interest rates",
+   "fr": "Les prix de l’or sont mitigés avec l’anticipation des données sur les dépenses américaines et des taux d’intérêt",
+   "noteAr": "تكلفة الاقتراض تحدد عائد الأصول المنافسة، وهذا ما يوجه سيولة المستثمرين نحو المعدن الأصفر أو يبعدهم عنه.",
+   "noteEn": "Borrowing costs dictate the return on competing assets, directly steering investor liquidity toward or away from the metal.",
+   "noteFr": "Le coût des emprunts détermine le rendement des actifs concurrents, orientant ainsi la liquidité des investisseurs.",
+   "noteSource": "ai",
+   "tagAr": "الذهب",
+   "tagEn": "Gold",
+   "tagFr": "Or",
+   "source": "Investing.com",
+   "sourceEn": "Investing.com",
+   "sourceFr": "Investing.com",
+   "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3477748",
+   "publishedAt": "2026-12-24T03:38:02.000Z"
   }
  },
  "notesV": 5
