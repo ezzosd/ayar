@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T10:07:29.394Z",
+ "generatedAt": "2026-12-24T12:07:50.811Z",
  "items": {
   "45648007": {
    "ar": "أسعار الذهب اليوم في مصر تواصل التراجع.. عيار 21 يخسر 20 جنيها ويسجل 5640 جنيها",
@@ -1524,6 +1524,23 @@
    "sourceFr": "Investing.com",
    "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3477748",
    "publishedAt": "2026-12-24T03:38:02.000Z"
+  },
+  "607ad043": {
+   "ar": "بنك اليابان: طفرة الذكاء الاصطناعي تدفع التضخم للارتفاع",
+   "en": "Bank of Japan: The artificial intelligence boom is pushing inflation higher",
+   "fr": "Banque du Japon : le boom de l’intelligence artificielle fait grimper l’inflation",
+   "noteAr": "تكلفة الإنتاج المرتفعة ترفع الأسعار النهائية للمستهلكين، مما يدفع المتعاملين للتحوط بالمعدن الأصفر.",
+   "noteEn": "Rising production costs drive higher consumer prices, pushing market participants to hedge with the yellow metal.",
+   "noteFr": "La hausse des coûts de production fait monter les prix à la consommation, incitant les acteurs à se couvrir.",
+   "noteSource": "ai",
+   "tagAr": "اقتصاد",
+   "tagEn": "Economy",
+   "tagFr": "Économie",
+   "source": "سكاي نيوز عربية",
+   "sourceEn": "Sky News Arabia",
+   "sourceFr": "Sky News Arabia",
+   "sourceUrl": "https://www.skynewsarabia.com/business/1913380-%D8%A8%D9%86%D9%83-%D8%A7%D9%84%D9%8A%D8%A7%D8%A8%D8%A7%D9%86-%D8%B7%D9%81%D8%B1%D8%A9-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D8%AA%D8%AF%D9%81%D8%B9-%D8%A7%D9%84%D8%AA%D8%B6%D8%AE%D9%85-%D9%84%D9%84%D8%A7%D8%B1%D8%AA%D9%81%D8%A7%D8%B9",
+   "publishedAt": "2026-12-24T10:33:05.000Z"
   }
  },
  "notesV": 5
