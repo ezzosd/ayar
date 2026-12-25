@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T01:14:52.293Z",
+ "generatedAt": "2026-12-25T03:07:53.886Z",
  "items": {
   "45648007": {
    "ar": "أسعار الذهب اليوم في مصر تواصل التراجع.. عيار 21 يخسر 20 جنيها ويسجل 5640 جنيها",
@@ -1580,10 +1580,10 @@
    "ar": "انخفاض جديد فى أسعار الذهب بمصر.. وعيار 21 يفقد 45 جنيها",
    "en": "A new decline in gold prices in Egypt... and 21 karat loses 45 pounds",
    "fr": "Une nouvelle baisse des prix de l'or en Egypte... et le 21 carats perd 45 livres",
-   "noteAr": "السوق في مصر بيتأثر كمان بحركة العملة المحلية، فسعر الذهب مش بيتحرك لوحده.",
-   "noteEn": "The market in Egypt also moves with the local currency, so metal prices rarely move alone.",
-   "noteFr": "Le marché en Égypte dépend aussi de la monnaie locale, donc le métal ne bouge jamais seul.",
-   "noteSource": "library",
+   "noteAr": "حجم السيولة النقدية المتوافرة لدى الأفراد يوجه حركة الشراء ويحدد اتجاه التسعير داخل السوق المحلي مقارنة بالأسواق الخارجية.",
+   "noteEn": "The volume of available local liquidity directs purchasing activity and determines pricing trends domestically compared to foreign markets.",
+   "noteFr": "Le volume de liquidités disponibles oriente l'activité d'achat et détermine la tendance des prix au niveau national.",
+   "noteSource": "ai",
    "tagAr": "الذهب",
    "tagEn": "Gold",
    "tagFr": "Or",
