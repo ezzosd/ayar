@@ -114,10 +114,10 @@ function karatCards(f, c, L = 'ar') {
     return `
       <article class="card karat${k.popular ? ' is-popular' : ''}" data-k="${k.k}">
         <div class="k-top"><span class="k-label">${T.label}</span><span class="k-num">${k.k}</span>${k.popular ? `<span class="tag">${T.pop}</span>` : ''}</div>
-        <p class="price">${fmtL(L, gram, c.dec)} ${symL(L, c)}</p><p class="unit">${T.unit(k.purity)}</p>
+        <p class="price">${fmtL(L, gram, c.dec)}</p><p class="unit">${T.unit(k.purity)}</p>
         <div class="bid-ask">
-          <div class="bid-ask-row sell"><span>${T.sell}</span><strong class="v-sell">${fmtL(L, sell, c.dec)} ${symL(L, c)}</strong></div>
-          <div class="bid-ask-row buy"><span>${T.buy}</span><strong class="v-buy">${fmtL(L, buy, c.dec)} ${symL(L, c)}</strong></div>
+          <div class="bid-ask-row sell"><span>${T.sell}</span><strong class="v-sell">≈ ${fmtL(L, sell, c.dec)} ${symL(L, c)}</strong></div>
+          <div class="bid-ask-row buy"><span>${T.buy}</span><strong class="v-buy">≈ ${fmtL(L, buy, c.dec)} ${symL(L, c)}</strong></div>
         </div>
       </article>`;
   }).join('');
@@ -131,13 +131,25 @@ const EST_NOTE = {
 const FX_NOTE_SLUGS = new Set(['algeria']);
 const fxNote = L => `<p class="note" style="margin:0 0 10px;padding-inline-start:10px;border-inline-start:3px solid #e9b949;font-size:13px;line-height:1.9">${LOC[L].fx}</p>`;
 
+// The note text is written in the exact shape assets/ayar-price-status.js rewrites it
+// into, so the browser's refresh never changes its length and never shifts the cards.
+let L_ = 'ar';
+const NOTE_LABEL = {
+  ar: ['وقت السعر من المصدر: ', 'وقت جلب السعر: ', 'بتوقيت القاهرة'],
+  en: ['Source price time: ', 'Price fetched: ', 'Cairo time'],
+  fr: ['Heure du cours à la source : ', 'Cours récupéré à : ', 'heure du Caire'],
+};
+const noteStamp = ts => new Intl.DateTimeFormat(
+  { ar: 'ar-EG-u-nu-latn', en: 'en-GB', fr: 'fr-FR' }[L_] || 'en-GB',
+  { dateStyle: 'medium', timeStyle: 'medium', timeZone: 'Africa/Cairo' }).format(new Date(ts));
+
 function noteHtml(L, slug, c, f, extra) {
-  const T = LOC[L], sy = symL(L, c), n = nameL(L, slug, c);
-  const m = v => `${fmtL(L, v, c.dec)} ${sy}`;
-  const source = `<time datetime="${now.toISOString()}">${cairoTime(now)}</time>`;
-  const check = `<time datetime="${checkedAt.toISOString()}">${dateL(L, cairoDate(checkedAt))}, ${cairoTime(checkedAt)}</time>`;
-  const label = {ar:'جُلب السعر في', en:'Price fetched on', fr:'Cours récupéré le'}[L];
-  const inner = T.note(n, dateL(L, today), source, m(f.g24 * 21 / 24), m(f.g24), m(f.g24 * 18 / 24), {...extra, auto:false}) + ` <span class="ay-price-check">${label} ${check}.</span>`;
+  L_ = L;
+  const [srcLabel, chkLabel, zone] = NOTE_LABEL[L];
+  const link = extra && extra.link ? `<a href="${extra.link}">${typeof extra.linkText === 'function' ? extra.linkText(nameL(L, slug, c)) : extra.linkText}</a>` : '';
+  const inner = `${srcLabel}<time datetime="${now.toISOString()}">${noteStamp(now.getTime())}</time>`
+    + ` <span class="ay-price-check">· ${chkLabel}<time datetime="${checkedAt.toISOString()}">${noteStamp(checkedAt.getTime())}</time></span>`
+    + ` (${zone}).${link ? ' ' + link : ''}`;
   return `<p class="ay-ssr-note" data-currency="${c.cur}" data-gold-usd="${xau}" data-fx="${f.rate}" data-source-at="${now.getTime()}" data-checked-at="${checkedAt.getTime()}" style="margin:0 0 12px;font-size:13px;color:var(--muted)">${inner}</p>`;
 }
 
