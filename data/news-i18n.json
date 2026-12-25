@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T12:07:47.406Z",
+ "generatedAt": "2026-12-25T15:08:04.281Z",
  "items": {
   "45648007": {
    "ar": "أسعار الذهب اليوم في مصر تواصل التراجع.. عيار 21 يخسر 20 جنيها ويسجل 5640 جنيها",
@@ -1694,6 +1694,23 @@
    "sourceFr": "Sky News Arabia",
    "sourceUrl": "https://www.skynewsarabia.com/business/1913582-%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D8%B1%D8%A7%D9%84%D9%8A-%D8%B7%D8%B1%D9%8A%D9%82%D9%87-%D9%84%D8%B1%D9%81%D8%B9-%D8%A7%D9%84%D9%81%D8%A7%D8%A6%D8%AF%D8%A9-%D9%8A%D9%86%D8%A7%D9%8A%D8%B1-%D9%88%D9%85%D8%A7%D8%B1%D8%B3",
    "publishedAt": "2026-12-25T08:36:10.000Z"
+  },
+  "3aeb37c2": {
+   "ar": "العقود الآجلة للذهب إرتفعت خلال الدورة الأوروبيه",
+   "en": "Gold futures rose during the European session",
+   "fr": "Les contrats à terme sur l'or ont augmenté pendant la séance européenne",
+   "noteAr": "تدفق السيولة النقدية خلال التداولات الصباحية يغير الكلفة الفعلية للجرام داخل أسواق التجزئة.",
+   "noteEn": "Morning trading liquidity shifts alter the actual retail cost per gram inside local bullion markets.",
+   "noteFr": "La liquidité des transactions matinales modifie le coût réel du gramme dans les marchés locaux.",
+   "noteSource": "ai",
+   "tagAr": "الذهب",
+   "tagEn": "Gold",
+   "tagFr": "Or",
+   "source": "Investing.com",
+   "sourceEn": "Investing.com",
+   "sourceFr": "Investing.com",
+   "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3478088",
+   "publishedAt": "2026-12-25T12:30:03.000Z"
   }
  },
  "notesV": 5
