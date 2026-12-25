@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T06:07:56.828Z",
+ "generatedAt": "2026-12-25T09:08:15.189Z",
  "items": {
   "45648007": {
    "ar": "أسعار الذهب اليوم في مصر تواصل التراجع.. عيار 21 يخسر 20 جنيها ويسجل 5640 جنيها",
@@ -1677,6 +1677,23 @@
    "sourceFr": "Youm7",
    "sourceUrl": "https://www.youm7.com/story/2026/12/24/%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-%D9%83%D8%A8%D9%8A%D8%B1-%D9%81%D9%8A-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-%D8%A8%D9%83%D9%85-%D8%A7%D9%84%D8%AC%D8%B1%D8%A7%D9%85-%D8%B9%D9%8A%D8%A7%D8%B1/7667461",
    "publishedAt": "2026-12-24T16:00:00.000Z"
+  },
+  "fe7a3b4f": {
+   "ar": "الفيدرالي في طريقه لرفع الفائدة في يناير ومارس",
+   "en": "The Fed is on track to raise rates in January and March",
+   "fr": "La Fed est en passe de relever ses taux en janvier et mars",
+   "noteAr": "توفر سيولة النقد الأجنبي للاستيراد يحدد قدرة الأسواق المحلية على تلبية الطلب الفعلي بغض النظر عن الأسعار العالمية.",
+   "noteEn": "The availability of foreign currency liquidity for imports determines the local market capacity to satisfy actual demand.",
+   "noteFr": "La disponibilité de liquidités en devises étrangères pour les importations détermine la capacité du marché local.",
+   "noteSource": "ai",
+   "tagAr": "اقتصاد",
+   "tagEn": "Economy",
+   "tagFr": "Économie",
+   "source": "سكاي نيوز عربية",
+   "sourceEn": "Sky News Arabia",
+   "sourceFr": "Sky News Arabia",
+   "sourceUrl": "https://www.skynewsarabia.com/business/1913582-%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D8%B1%D8%A7%D9%84%D9%8A-%D8%B7%D8%B1%D9%8A%D9%82%D9%87-%D9%84%D8%B1%D9%81%D8%B9-%D8%A7%D9%84%D9%81%D8%A7%D8%A6%D8%AF%D8%A9-%D9%8A%D9%86%D8%A7%D9%8A%D8%B1-%D9%88%D9%85%D8%A7%D8%B1%D8%B3",
+   "publishedAt": "2026-12-25T08:36:10.000Z"
   }
  },
  "notesV": 5
