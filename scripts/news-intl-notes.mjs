@@ -48,12 +48,14 @@ Règles : aucun chiffre ni pourcentage ; aucun conseil et aucun mot comme import
 };
 
 const JUDGE_SYS = {
-  en: `You check one line of commentary against its headline. Does the line talk about the headline's own subject: the price, that market, the currency, supply and demand, pricing time, making charges, or the economic data in the headline?
-Answer false when the line is about something else (for example a headline about gold price searches answered with a line about the resale spread, or a headline about physical gold versus ETC answered with a line about wedding demand).
-Answer true when the line explains what the headline means for the gold price or for the reader in that headline's own context.`,
-  fr: `Vous vérifiez une ligne de commentaire par rapport à son titre. La ligne parle-t-elle du sujet même du titre : le prix, ce marché, la devise, l’offre et la demande, le moment du prix, la main-d’œuvre, ou les données économiques du titre ?
-Répondez false quand la ligne parle d’autre chose (par exemple un titre sur les recherches « prix de l’or » commenté par l’écart de revente, ou un titre or physique contre ETC commenté par la demande des mariages).
-Répondez true quand la ligne explique ce que le titre change pour le prix de l’or ou pour le lecteur, dans le contexte du titre.`
+  en: `You check one line of commentary against its headline. The line must speak about the thing the headline itself is about.
+Answer true only when the line names or directly addresses the headline's own subject: the forecast, the weekly move, the specific city or country, the exchange reserves, the central bank, the data release, the currency, or the market the headline names.
+Answer false when the line is generic boilerplate that could sit unchanged under a different headline on the same page (making charges, exchange rates, morning versus evening quotes, taxes, wedding demand, resale spreads), when it answers a question the headline does not raise, or when it contradicts what the headline says (a headline reporting a fall answered with a line about rising demand).
+A forecast headline needs a line about forecasts; a weekly-move headline needs a line about the week; a city headline needs that city.`,
+  fr: `Vous vérifiez une ligne de commentaire par rapport à son titre. La ligne doit parler de ce dont le titre parle.
+Répondez true seulement si la ligne nomme ou traite directement le sujet propre du titre : la prévision, la variation de la semaine, la ville ou le pays cité, les réserves de change, la banque centrale, la statistique, la devise, ou le marché nommé.
+Répondez false si la ligne est une formule passe-partout qui pourrait figurer telle quelle sous un autre titre de la même page (main-d’œuvre, taux de change, cours du matin contre celui du soir, taxes, demande des mariages, écart de revente), si elle répond à une question que le titre ne pose pas, ou si elle contredit le titre (une baisse commentée par une demande qui monte).
+Un titre de prévision demande une ligne sur la prévision ; un titre sur la semaine demande une ligne sur la semaine ; un titre sur une ville demande cette ville.`
 };
 
 const BANNED = {
