@@ -792,9 +792,9 @@ for (const [slug, { c, hist, days }] of Object.entries(built)) {
   const intro = ARCHIVE_INTROS[slug] ? `<p>${ARCHIVE_INTROS[slug]}</p>` : '';
   const abody = `<h1>سعر الذهب في ${c.name} يومًا بيوم</h1>
 <p class="sub">أرشيف يومي لسعر جرام الذهب بعملة ${c.name} (${c.cur})، يبدأ من ${arDate(days[0])}.</p>
-${intro}
 ${off ? `<p class="note" style="border-right:3px solid #e9b949;padding-right:10px"><b>تنبيه حول سعر الصرف:</b> ${OFFICIAL_NOTE}</p>` : ''}
 ${pricesTable(c, slug, hist[days[days.length - 1]], null)}
+${intro}
 ${summary}
 <ul class="days">${list}</ul>
 <a class="cta" href="/gold-price/${slug}/">سعر الذهب اليوم في ${c.name} (مباشر)</a> <a href="/news/">أخبار الذهب والعملات</a>`;
