@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import { siteSchemaBlock, FEED_LINK } from './site-schema.mjs';
 import { writeSitemap } from './sitemap.mjs';
+import { ARCHIVE_INTROS } from './archive-intros.mjs';
 import path from 'node:path';
 
 const API = 'https://ayar-proxy.ezzoabdo17.workers.dev/api/metals';
@@ -788,8 +789,10 @@ for (const [slug, { c, hist, days }] of Object.entries(built)) {
   const summary = `<h2>خلاصة الفترة</h2>
 <p>يغطي الأرشيف ${days.length} يومًا مسجلة، من ${arDate(days[0])} إلى ${arDate(days[days.length - 1])}. انتقل جرام عيار 21 من ${fmt(k21(aFirst), c.dec)} إلى ${fmt(k21(aLast), c.dec)} ${c.sym} (${sgn(aChg, 2, '%')})، بينما انتقلت الأونصة من $${fmt(aFirst.xau, 2)} إلى $${fmt(aLast.xau, 2)} (${sgn(aXchg, 2, '%')})، وسعر الدولار من ${fmt(aRate0, rateDigits(c))} إلى ${fmt(aRate, rateDigits(c))} ${c.sym} (${sgn(pctOf(aRate, aRate0), 2, '%')}). أعلى سعر مسجل ${fmt(aHi.v, c.dec)} ${c.sym} يوم ${arDate(aHi.d)}، وأدنى سعر ${fmt(aLo.v, c.dec)} ${c.sym} يوم ${arDate(aLo.d)}، والمتوسط ${fmt(aAvg, c.dec)} ${c.sym}. من ${moves.length} حركة يومية، ${upDays} يومًا صاعدًا و${downDays} هابطًا${bigMove ? `، وأكبرها يوم ${arDate(bigMove.d)} بمقدار ${fmt(Math.abs(bigMove.v), c.dec)} ${c.sym} (${fmt(Math.abs(pctOf(k21(hist[bigMove.d]), k21(hist[days[days.indexOf(bigMove.d) - 1]]))), 2)}%)` : ''}.</p>`;
   const list = days.slice().reverse().map(d => `<li><span>${arDate(d)}</span> · عيار 21: ${fmt(k21(hist[d]), c.dec)} ${c.sym} · عيار 24: ${fmt(hist[d].g24, c.dec)} ${c.sym}</li>`).join('\n');
+  const intro = ARCHIVE_INTROS[slug] ? `<p>${ARCHIVE_INTROS[slug]}</p>` : '';
   const abody = `<h1>سعر الذهب في ${c.name} يومًا بيوم</h1>
 <p class="sub">أرشيف يومي لسعر جرام الذهب بعملة ${c.name} (${c.cur})، يبدأ من ${arDate(days[0])}.</p>
+${intro}
 ${off ? `<p class="note" style="border-right:3px solid #e9b949;padding-right:10px"><b>تنبيه حول سعر الصرف:</b> ${OFFICIAL_NOTE}</p>` : ''}
 ${pricesTable(c, slug, hist[days[days.length - 1]], null)}
 ${summary}
@@ -798,7 +801,7 @@ ${summary}
   writeIfChanged(path.join(root, 'gold-price', slug, 'archive', 'index.html'), shell({
     title: `سعر الذهب في ${c.name} يومًا بيوم: أرشيف الأسعار | عيار`,
     desc: `أرشيف يومي لأسعار الذهب في ${c.name} بعملة ${c.cur}: عيار 24 و21 و18 لكل يوم، مع رابط لصفحة السعر الحي.`,
-    canonical: base + '/archive/', body: abody, robots: 'noindex,follow',
+    canonical: base + '/archive/', body: abody, robots: 'index,follow',
     ld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `سعر الذهب في ${c.name} يومًا بيوم`, url: base + '/archive/', inLanguage: 'ar' },
   }));
 }

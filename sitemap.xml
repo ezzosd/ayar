@@ -337,6 +337,54 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/uae/"/>
   </url>
   <url>
+    <loc>https://ayargo.com/gold-price/algeria/archive/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://ayargo.com/gold-price/bahrain/archive/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://ayargo.com/gold-price/egypt/archive/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://ayargo.com/gold-price/iraq/archive/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://ayargo.com/gold-price/jordan/archive/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://ayargo.com/gold-price/kuwait/archive/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://ayargo.com/gold-price/morocco/archive/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://ayargo.com/gold-price/oman/archive/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://ayargo.com/gold-price/qatar/archive/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://ayargo.com/gold-price/saudi-arabia/archive/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://ayargo.com/gold-price/sudan/archive/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://ayargo.com/gold-price/uae/archive/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
     <loc>https://ayargo.com/news/</loc>
     <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/news/"/>
