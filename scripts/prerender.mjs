@@ -11,7 +11,7 @@ const SITE = 'https://ayargo.com';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 
 const COUNTRIES = {
-  egypt: { name: 'مصر', cur: 'EGP', sym: 'ج.م', dec: 2, tax: 0.14, manuf: 0.07, bidSpread: 0.03 },
+  egypt: { name: 'مصر', cur: 'EGP', sym: 'ج.م', dec: 2, tax: 0.14, manuf: 0.07, bidSpread: 0.03, retail: 0.022 },
   'saudi-arabia': { name: 'السعودية', cur: 'SAR', sym: 'ر.س', dec: 2, tax: 0, manuf: 0.02, bidSpread: 0.02 },
   uae: { name: 'الإمارات', cur: 'AED', sym: 'د.إ', dec: 2, tax: 0.05, manuf: 0.02, bidSpread: 0.02 },
   bahrain: { name: 'البحرين', cur: 'BHD', sym: 'د.ب', dec: 3, tax: 0, manuf: 0.02, bidSpread: 0.02 },
@@ -118,7 +118,7 @@ function karatCards(f, c, L = 'ar') {
   return KARATS.map(k => {
     const gram = f.g24 * k.k / 24;
     const sell = gram * (1 - (c.bidSpread ?? 0.02));
-    const buy = gram * (1 + (c.manuf ?? 0) * (1 + (c.tax ?? 0)));
+    const buy = gram * (1 + (c.retail ?? (c.manuf ?? 0) * (1 + (c.tax ?? 0))));
     return `
       <article class="card karat${k.popular ? ' is-popular' : ''}" data-k="${k.k}">
         <div class="k-top"><span class="k-label">${T.label}</span><span class="k-num">${k.k}</span>${k.popular ? `<span class="tag">${T.pop}</span>` : ''}</div>
@@ -137,6 +137,21 @@ const EST_NOTE = {
   fr: 'Les prix d’achat et de vente sont des estimations calculées à partir du prix du métal, et non des prix affichés par des négociants.',
 };
 const FX_NOTE_SLUGS = new Set(['algeria']);
+// A methodology line under the numbers: the ounce price, the exact exchange rate used, the
+// update time, and one plain sentence on why this figure sits slightly below shop prices.
+// It is rebuilt on every render so the rate and time always match the numbers above it.
+const METHOD_TXT = {
+  ar: (usd, rate, sym, when) => `سعر الأونصة العالمي: <b>${usd} دولار</b> · سعر الدولار المستخدم: <b>${rate} ${sym} لكل دولار</b> (سعر مرجعي رسمي) · آخر تحديث: ${when}. الفرق الطفيف بين رقم عيار وأسعار المحلات يرجع إلى سعر الدولار المستخدم (رسمي مقابل السوق) وإلى المصنعية، وليس إلى خطأ في الحساب.`,
+  en: (usd, rate, sym, when) => `Spot ounce: <b>$${usd}</b> · exchange rate used: <b>1 USD = ${rate} ${sym}</b> (official reference rate) · last update: ${when}. The small gap between Ayar's figure and shop prices comes from the exchange rate used (official vs market) and from making charges, not from a calculation error.`,
+  fr: (usd, rate, sym, when) => `Once spot : <b>${usd} $</b> · taux de change utilisé : <b>1 USD = ${rate} ${sym}</b> (taux de référence officiel) · dernière mise à jour : ${when}. Le léger écart entre le chiffre d’Ayar et les prix en boutique vient du taux de change utilisé (officiel ou marché) et des frais de façon, non d’une erreur de calcul.`,
+};
+function methodLine(L, c, f) {
+  const T = METHOD_TXT[L] || METHOD_TXT.ar;
+  const when = new Intl.DateTimeFormat({ ar: 'ar-EG-u-nu-latn', en: 'en-GB', fr: 'fr-FR' }[L] || 'ar-EG-u-nu-latn',
+    { timeZone: 'Africa/Cairo', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(now);
+  return `<p class="ay-method-line">${T(fmtL(L, xau, 2), fmtL(L, f.rate, c.cur === 'IQD' || c.cur === 'SDG' ? 0 : 2), symL(L, c), when)}</p>`;
+}
+
 const fxNote = L => `<p class="note" style="margin:0 0 10px;padding-inline-start:10px;border-inline-start:3px solid #e9b949;font-size:13px;line-height:1.9">${LOC[L].fx}</p>`;
 
 // The note text is written in the exact shape assets/ayar-price-status.js rewrites it
@@ -165,7 +180,7 @@ function ssrBlock(slug, c, f, withLinks, L = 'ar') {
   const T = LOC[L];
   const extra = { auto: true, link: withLinks && L === 'ar' ? `/gold-price/${slug}/archive/` : '', linkText: T.arch };
   return `<!--ay-ssr:karats-->${FX_NOTE_SLUGS.has(slug) ? fxNote(L) : ''}${noteHtml(L, slug, c, f, extra)}<div class="grid" id="karatGrid">${karatCards(f, c, L)}
-    </div><p class="karat-est-note">${EST_NOTE[L]}</p><!--/ay-ssr:karats-->`;
+    </div><p class="karat-est-note">${EST_NOTE[L]}</p>${methodLine(L, c, f)}<!--/ay-ssr:karats-->`;
 }
 
 // The country and home pages carry a hand-written WebPage node with no date. A price page
@@ -869,6 +884,100 @@ ${headlines}
     canonical: `${SITE}/news/`, body: nbody,
     ld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'أخبار وأسعار الذهب والعملات', url: `${SITE}/news/`, inLanguage: 'ar', isPartOf: { '@type': 'WebSite', name: 'عيار', url: SITE } },
   }));
+}
+
+
+// ---- site-wide, idempotent page injections -------------------------------------------
+// Ad slots, the retail-premium field in the client price table, and the extra local
+// section on the four main country pages are applied by the build to every page, so the
+// pages stay generated output instead of 150 hand edits the next render must preserve.
+const AD_CLIENT = 'ca-pub-9728671533248107';
+const adBlock = (key) => `<!--ay-ad:${key}:start--><aside class="ay-ad" data-slot="${key}" aria-hidden="true" hidden><ins class="adsbygoogle" style="display:block" data-ad-client="${AD_CLIENT}" data-ad-format="auto" data-full-width-responsive="true"></ins></aside><!--ay-ad:${key}:end-->`;
+const AD_LOADER = '<script src="/assets/ayar-ads.js" defer></script>';
+const stripAds = (h) => h.replace(/<!--ay-ad:(top|mid|bottom):start-->[\s\S]*?<!--ay-ad:\1:end-->/g, '');
+
+function injectAds(html, rel) {
+  let h = stripAds(html);
+  if (/(^|\/)guides\/[^/]+\/index\.html$/.test(rel)) {
+    let n = 0, at = 0, m;
+    const re = /<\/h2>/gi;
+    while ((m = re.exec(h))) { if (++n === 3) { at = m.index + m[0].length; break; } }
+    if (at) h = h.slice(0, at) + adBlock('mid') + h.slice(at);
+  }
+  const karats = '<!--/ay-ssr:karats-->';
+  const k = h.indexOf(karats);
+  if (k !== -1) { const e = k + karats.length; h = h.slice(0, e) + adBlock('top') + h.slice(e); }
+  else if (h.includes('id="karatGrid"')) {
+    // the home page renders its own grid without the server-rendered marker
+    const sec = h.indexOf('</section>', h.indexOf('id="karatGrid"'));
+    if (sec !== -1) { const e = sec + '</section>'.length; h = h.slice(0, e) + adBlock('top') + h.slice(e); }
+  }
+  else if (rel.startsWith('calculator/')) {
+    const h1 = h.indexOf('</h1>');
+    if (h1 !== -1) { const e = h1 + 5; h = h.slice(0, e) + adBlock('top') + h.slice(e); }
+  }
+  const f = h.indexOf('<footer');
+  if (f !== -1) h = h.slice(0, f) + adBlock('bottom') + h.slice(f);
+  if (!h.includes('/assets/ayar-ads.js')) h = h.replace('</body>', AD_LOADER + '</body>');
+  return h;
+}
+
+// Egypt's retail estimate follows the observed market gap (~2.2%) instead of a 14% VAT
+// assumption, so the "buy from dealer" figure lands where shops actually quote.
+function injectRetail(html) {
+  const h = html.replace(/(code:'EG',[^\n]*?bidSpread:0\.03)(, taxOn:'manuf' \})/, '$1, retail:0.022$2');
+  return h.replace('gram*(1+(c.manuf||0)*(1+(c.tax||0)))', 'gram*(1+(c.retail ?? (c.manuf||0)*(1+(c.tax||0))))');
+}
+
+const COUNTRY_EXTRA = {
+  'egypt': `<h2>سبيكة أم جنيه ذهب أم مشغول: أيها أرخص للدخول؟</h2>
+<p>لو هدفك الادخار، فالمقارنة المفيدة ليست سعر الجرام وحده، بل كم تدفع فوق سعر المعدن. السبيكة الصغيرة تُباع بعلاوة على سعر الخام، والجنيه الذهب (٨ جرامات عيار ٢١) علاوته غالبًا أقل من المشغول لنفس الوزن، والمشغول يجمع مصنعية ودمغة وضريبة على المصنعية. لذلك يخرج المشغول أغلى عند الشراء وأقل عند إعادة البيع، لأن التاجر عند الشراء يسعّر المعدن لا الذوق.</p>
+<p>احسب «تكلفة الدخول» بنفسك: اقسم ما دفعته على قيمة المعدن الخام في يوم الشراء، ثم اطرح ١. إن كانت النتيجة قريبة من ٢–٤٪ فأنت تشتري معدنًا بعلاوة صغيرة، وإن كانت ١٥–٢٠٪ فأنت تدفع مقابل الصنعة. وكلما ارتفعت تكلفة الدخول احتجت ارتفاعًا أكبر في السعر حتى تصل إلى نقطة التعادل عند البيع.</p>
+<p>السيولة تختلف كذلك: الجنيه والسبيكة المختومة يُعاد بيعها بسرعة وبفارق صغير لأن وزنها ونقاءها معروفان، أما المشغول فيحتاج مشتريًا يقدّر الصنعة، وقد يخصم التاجر جزءًا من المصنعية عند إعادة الشراء. في المقابل المشغول يُلبس، والانتفاع به قيمة حقيقية إن كنت ستستخدمه فعلًا لا تخزنه فقط.</p>
+<p>وزن الدخول مهم أيضًا: ابدأ بالوزن الذي تستطيع بيعه لاحقًا في يوم واحد. سبيكة ٥ جرامات أسهل في التسييل من قطعة ٥٠ جرامًا، لكن علاوتها لكل جرام أعلى عادة، فالمقايضة بين سهولة البيع وتكلفة الجرام قرار شخصي لا قاعدة واحدة له.</p>`,
+  'saudi-arabia': `<h2>لماذا يُقرأ سعر الذهب في السعودية بعيار 22 قبل غيره؟</h2>
+<p>عيار 22 هو المسطرة الشعبية للمشغولات في السوق السعودي، ويُذكر عيار 21 أقل منه. الفرق بينهما في نفس الوزن ليس شكليًا: عيار 22 نقاوته ٩١٫٦٪ مقابل ٨٧٫٥٪ لعيار 21، أي أن الجرام نفسه يحمل ذهبًا أكثر بنحو ٤٫٧٪. لذلك مقارنة سعر جرام 21 بسعر جرام 22 دون تعديل النقاء مقارنة مضللة؛ قارن «السعر ÷ النقاء» أو اسأل البائع عن سعر القطعة نفسها بالعيارين.</p>
+<p>المصنعية في السوق المحلي تُحتسب عادة لكل جرام أو لكل قطعة، وتتفاوت بين الأسواق والمصانع المحلية والمستورد، وقد تُضاف ضريبة على المشغولات دون السبائك الاستثمارية. اطلب في الفاتورة فصل سعر المعدن عن المصنعية وعن أي ضريبة، ثم قارن عرضين بنفس الوزن والعيار وبعد احتساب كل الرسوم.</p>
+<p>عند البيع يختلف الأمر: التاجر يسعّر المعدن ثم يخصم هامشه، وقد يخصم جزءًا من المصنعية أو يرفضها كلها. لذلك القطعة التي دفعت فيها مصنعية عالية ليست أصلًا أفضل للادخار، حتى لو كانت أجمل. للادخار اختر السبائك المختومة أو القطع الخفيفة المصنعية، وللاستخدام اختر ما ستلبسه فعلًا.</p>
+<p>خطوة عملية قبل أي شراء: اكتب على ورقة الوزن والعيار وسعر الجرام والمصنعية والإجمالي، ثم أعد الحساب بهدوء. أغلب المفاجآت في فاتورة الذهب تأتي من بند لم يُذكر في العرض الشفهي.</p>`,
+  'uae': `<h2>الدرهم المثبّت: ماذا يعني لسعر الذهب في الإمارات؟</h2>
+<p>الدرهم مربوط بالدولار عند ٣٫٦٧٢٥ تقريبًا، ولذلك لا يتحرك سعر الجرام بالدرهم إلا مع سعر الأونصة العالمي. هذا يجعل رقم الإمارات مرآة نظيفة لسعر المعدن، ويجعل الفرق بين إمارة وأخرى مسألة مصنعية وتجزئة لا مسألة سعر صرف. لو قارنت سعر دبي بسعر سوق آخر، فالفرق الحقيقي الذي تبحث عنه هو العلاوة فوق المعدن، لا رقم العملة.</p>
+<p>في دبي يتركز سوق السبائك والمشغولات المستوردة، وتتنوع العلامات والشهادات. اطلب شهادة السبيكة أو رقمها التسلسلي إن وُجد، وتأكد أن الوزن والنقاء مطبوعان على القطعة نفسها لا على الغلاف فقط. الشهادة المفيدة هي التي يمكن مطابقة رقمها مع القطعة، وليست مجرد ورقة أنيقة.</p>
+<p>الضريبة على المشغولات تختلف عن معاملة السبائك الاستثمارية، فاسأل البائع صراحة: هل السعر يشمل الضريبة؟ وما مستند ذلك في الفاتورة؟ ولا تفترض أن كل ما يُعرض في السوق يعامل بالطريقة نفسها.</p>
+<p>عند إعادة البيع في الإمارات، سهولة التسييل عالية للسبائك ذات العلامات المعروفة، وأقل للمشغولات لأن قيمتها الفنية لا تُسعّر عند الشراء. احتفظ بالفاتورة والشهادة والعبوة كما هي: غياب أي منها يخفض العرض الذي تحصل عليه.</p>`,
+  'kuwait': `<h2>الدينار بثلاث خانات عشرية: كيف تحسب تكلفتك في الكويت؟</h2>
+<p>الدينار الكويتي من أعلى العملات قيمة، وسعر الجرام يُعرض بثلاث خانات عشرية (بالفلس). الفرق بين ٠٫٠١٠ و٠٫٠٥٠ دينار للجرام يبدو هامشيًا، لكنه على ١٠٠ جرام يصبح ٤ دنانير، وعلى قطعة ثقيلة يصبح رقمًا يستحق المقارنة. لذلك احسب الإجمالي لا سعر الجرام وحده، وقارن نفس الوزن بنفس العيار.</p>
+<p>عيار 22 حاضر بقوة في السوق الكويتي للمشغولات، وعيار 24 للسبائك. لا تقارن جرامًا من 22 بجرام من 24 مباشرة؛ عدّل بالنقاء أولًا، ثم أضف المصنعية. المصنعية في السوق المحلي تُحتسب لكل جرام أو لكل قطعة، وتختلف بحسب التصميم والوزن، وقد تنخفض نسبيًا على القطع الثقيلة.</p>
+<p>عند البيع، التاجر يسعّر المعدن ثم يخصم هامشه، وقد لا يعيد من المصنعية شيئًا. ولذلك فإن قطعة بتصميم معقد تُباع بسعر أقل بكثير من سعر شرائها، حتى لو كان الذهب لم يتحرك. إن كان هدفك حفظ القيمة، فالمعدن الخالص أو السبيكة المختومة أقرب لذلك من المشغول.</p>
+<p>خطوة أخيرة قبل الدفع: اطلب الفاتورة بالوزن والعيار وسعر الجرام والمصنعية، وتحقق من الوزن على ميزان أمامك. الدينار بثلاث خانات يجعل الأرقام تبدو صغيرة، والورقة المكتوبة هي التي تكشف الإجمالي الحقيقي.</p>`,
+};
+
+function injectCountryExtra(html, rel) {
+  const m = rel.match(/^gold-price\/([a-z-]+)\/index\.html$/);
+  if (!m || !COUNTRY_EXTRA[m[1]]) return html;
+  const marker = '<!--ay-market-local:end-->';
+  if (!html.includes(marker)) return html;
+  const block = '<!--ay-market-extra:start-->' + COUNTRY_EXTRA[m[1]] + '<!--ay-market-extra:end-->';
+  return html.replace(/<!--ay-market-extra:start-->[\s\S]*?<!--ay-market-extra:end-->/, '')
+             .replace(marker, block + marker);
+}
+
+{
+  let n = 0;
+  (function walk(dir) {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (e.name === '.git' || e.name === 'node_modules') continue;
+      const abs = path.join(dir, e.name);
+      if (e.isDirectory()) { walk(abs); continue; }
+      if (!e.name.endsWith('.html')) continue;
+      const rel = path.relative(root, abs).replace(/\\/g, '/');
+      if (rel === 'admin.html') continue;
+      const before = fs.readFileSync(abs, 'utf8');
+      let after = injectCountryExtra(injectRetail(injectAds(before, rel)), rel);
+      if (after !== before) { fs.writeFileSync(abs, after); n++; }
+    }
+  })(root);
+  console.log('page injections: files updated =', n);
 }
 
 // 4) sitemap: rebuilt from the pages that should be indexed.
