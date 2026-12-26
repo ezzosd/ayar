@@ -932,12 +932,27 @@ function injectRetail(html) {
 
 // Pulled headlines belong on /news/ only. Every page we ask Google to index drops the
 // news section entirely, so no borrowed title appears next to our own price content.
-const HOME_NEWS_REPLACEMENT = `<section class="section" id="marketDrivers" aria-label="ما يحرك سعر الذهب">
+const HOME_DRIVERS = {
+  ar: `<section class="section" id="marketDrivers" aria-label="ما يحرك سعر الذهب">
   <div class="section-head"><h2>ما الذي يحرّك سعر الذهب اليوم؟</h2><span class="hint">ثلاثة بنود تحدد رقم الجرام</span></div>
   <p style="max-width:70ch;line-height:2;color:#c9d1e3;margin:0 0 10px">سعر الجرام عندك يتحدد بثلاثة أشياء: سعر الأونصة العالمي بالدولار، وسعر صرف عملتك مقابل الدولار، والمصنعية التي يضيفها الصائغ. الأول يتحرك على مدار اليوم، والثاني قد يكون مثبتًا في بلدك أو يتحرك ببطء، والثالث يختلف من محل لآخر ولا تعرفه إلا من الفاتورة.</p>
   <p style="max-width:70ch;line-height:2;color:#c9d1e3;margin:0 0 10px">لذلك قد ترى هنا رقمًا لا يطابق ما سمعه جارك من الصائغ. الفرق في أغلب الحالات من المصنعية أو من سعر الصرف المستخدم، وليس من حساب المعدن. التفاصيل في <a href="/guides/methodology/">منهجية حساب السعر</a>، وأسعار الصاغة التقديرية موضحة أسفل كل بطاقة عيار.</p>
   <p style="max-width:70ch;line-height:2;color:#c9d1e3;margin:0">أخبار السوق نجمعها في <a href="/news/">صفحة الأخبار</a> مع اسم المصدر ورابط كل خبر، ولا نعيد نشر العناوين داخل صفحات الأسعار.</p>
-</section>`;
+</section>`,
+  en: `<section class="section" id="marketDrivers" aria-label="What moves the gold price">
+  <div class="section-head"><h2>What moves the gold price today</h2><span class="hint">Three inputs decide the gram price</span></div>
+  <p style="max-width:70ch;line-height:2;color:#c9d1e3;margin:0 0 10px">Your gram price comes from three things: the spot ounce price in dollars, your currency's exchange rate against the dollar, and the making charge the dealer adds. The first moves all day, the second may be pegged in your country or move slowly, and the third differs shop by shop and only shows on the invoice.</p>
+  <p style="max-width:70ch;line-height:2;color:#c9d1e3;margin:0 0 10px">That is why the figure here can differ from what your neighbour was quoted. The gap is usually the making charge or the exchange rate in use, not the metal calculation. <a href="/en/guides/methodology/">How we calculate the price</a> breaks each part down, and the estimated shop prices sit under every karat card.</p>
+  <p style="max-width:70ch;line-height:2;color:#c9d1e3;margin:0">Market headlines are collected on the <a href="/en/news/">news page</a> with the source name and a link to each story. We do not republish them inside the price pages.</p>
+</section>`,
+  fr: `<section class="section" id="marketDrivers" aria-label="Ce qui fait bouger le prix de l'or">
+  <div class="section-head"><h2>Ce qui fait bouger le prix de l'or aujourd'hui</h2><span class="hint">Trois éléments fixent le prix du gramme</span></div>
+  <p style="max-width:70ch;line-height:2;color:#c9d1e3;margin:0 0 10px">Le prix de votre gramme dépend de trois éléments : le cours de l'once en dollars, le taux de change de votre monnaie face au dollar, et les frais de façon ajoutés par le bijoutier. Le premier évolue toute la journée, le deuxième peut être fixe dans votre pays ou bouger lentement, et le troisième varie d'une boutique à l'autre et n'apparaît que sur la facture.</p>
+  <p style="max-width:70ch;line-height:2;color:#c9d1e3;margin:0 0 10px">C'est pourquoi le chiffre affiché ici peut différer de celui annoncé à votre voisin. L'écart vient le plus souvent des frais de façon ou du taux de change utilisé, pas du calcul du métal. La page <a href="/fr/guides/methodology/">notre méthode de calcul</a> détaille chaque élément, et les prix estimés en boutique figurent sous chaque carte de carat.</p>
+  <p style="max-width:70ch;line-height:2;color:#c9d1e3;margin:0">Les titres du marché sont rassemblés sur la <a href="/fr/news/">page actualités</a> avec le nom de la source et un lien vers chaque article. Nous ne les republions pas dans les pages de prix.</p>
+</section>`,
+};
+
 
 function stripNewsSection(html) {
   const at = html.indexOf('id="newsTitle"');
@@ -1001,15 +1016,19 @@ function injectCountryExtra(html, rel) {
       const before = fs.readFileSync(abs, 'utf8');
       let after = injectCountryExtra(injectRetail(injectAds(before, rel)), rel);
       if (/^(en\/|fr\/)?(index\.html|gold-price\/[a-z-]+\/index\.html)$/.test(rel)) {
-        const trimmed = stripNewsSection(after);
-        after = (rel === 'index.html' && trimmed !== after)
-          ? trimmed.replace(/<section class="section" aria-label="أسعار الذهب اليوم">/, HOME_NEWS_REPLACEMENT + '<section class="section" aria-label="أسعار الذهب اليوم">')
-          : trimmed;
-        if (rel === 'index.html' && trimmed === after) {
-          // no anchor found: append the editorial block before the footer instead
-          const f = after.indexOf('<footer');
-          if (f !== -1 && !after.includes('ما الذي يحرّك سعر الذهب اليوم؟')) after = after.slice(0, f) + HOME_NEWS_REPLACEMENT + after.slice(f);
+        const lang = rel === 'index.html' ? 'ar' : rel === 'en/index.html' ? 'en' : rel === 'fr/index.html' ? 'fr' : '';
+        let h2 = stripNewsSection(after);
+        if (lang && !h2.includes('id="marketDrivers"')) {
+          const block = HOME_DRIVERS[lang];
+          const anchorRe = lang === 'ar' ? /<section class="section" aria-label="أسعار الذهب اليوم">/ : /<section class="section"[^>]*>/;
+          const hit = h2.match(anchorRe);
+          if (hit) h2 = h2.replace(anchorRe, block + hit[0]);
+          else {
+            const f = h2.indexOf('<footer');
+            if (f !== -1) h2 = h2.slice(0, f) + block + h2.slice(f);
+          }
         }
+        after = h2;
       }
       if (after !== before) { fs.writeFileSync(abs, after); n++; }
     }
