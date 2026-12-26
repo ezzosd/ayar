@@ -29,7 +29,7 @@ const newFresh=[
 '    return Number.isFinite(value) && value <= Date.now() + 120000 && age >= -120000 && age <= maxAge;',
 '  }'
 ].join('\n');
-const oldNewsLang="    const AR = /[\\\\u0600-\\\\u06FF]/;\n    news = (news || []).filter(n => n && AR.test(n.title || ''));";
+const oldNewsLang = /const AR = \/\[\\u0600-\\u06FF\]\/;\s*news = \(news \|\| \[\]\)\.filter\(n => n && AR\.test\(n\.title \|\| ''\)\);/;
 const newNewsLang="    const lang = newsLang();\n    const TITLE_RE = lang === 'ar' ? /[\\\\u0600-\\\\u06FF]/ : /[A-Za-zÀ-ÖØ-öø-ÿ]/;\n    news = (news || []).filter(n => n && TITLE_RE.test(n.title || ''));";
 const oldSafe="    const safeLink = u => { try { const x = new URL(u); return (x.protocol === 'https:' || x.protocol === 'http:') ? x.href : ''; } catch (_) { return ''; } };\n    grid.innerHTML = news.map((n, i) => {";
 const newSafe=[
@@ -63,7 +63,7 @@ for(const file of walk(ROOT)){
   html=html.replace(chartPattern,()=>{charts++;return '';});
   html=html.replace(oldFresh,()=>{fresh++;return newFresh;});
   if(html.includes(oldFetch)){html=html.replace(oldFetch,newFetch);live++;}
-  if(html.includes(oldNewsLang)){html=html.replace(oldNewsLang,newNewsLang);news++;}
+  if(oldNewsLang.test(html)){html=html.replace(oldNewsLang,newNewsLang);news++;}
   if(html.includes(oldSafe)){html=html.replace(oldSafe,newSafe);news++;}
   if(html!==before)fs.writeFileSync(file,html);
 }
