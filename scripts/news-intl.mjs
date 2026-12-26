@@ -226,7 +226,7 @@ ${t.explain || ''}
 <meta name="theme-color" content="#0a0b0f">
 <title>${esc(t.title)}</title>
 <meta name="description" content="${esc(t.desc)}">
-<meta name="robots" content="index,follow">
+<meta name="robots" content="noindex,follow">
 <link rel="canonical" href="${canonical}">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png"><link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-180.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Ayar"><meta property="og:title" content="${esc(t.title)}"><meta property="og:description" content="${esc(t.desc)}"><meta property="og:url" content="${canonical}">

@@ -881,7 +881,7 @@ ${headlines}
   writeIfChanged(newsFile, shell({
     title: 'أخبار وأسعار الذهب والعملات اليوم | عيار',
     desc: 'سعر الذهب يومًا بيوم في مصر وبقية الأسواق العربية من بيانات عيار، مع أحدث عناوين الذهب والعملات من مصادر خارجية وروابطها.',
-    canonical: `${SITE}/news/`, body: nbody,
+    canonical: `${SITE}/news/`, robots: 'noindex,follow', body: nbody,
     ld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'أخبار وأسعار الذهب والعملات', url: `${SITE}/news/`, inLanguage: 'ar', isPartOf: { '@type': 'WebSite', name: 'عيار', url: SITE } },
   }));
 }
@@ -929,6 +929,32 @@ function injectRetail(html) {
   return h.replace('gram*(1+(c.manuf||0)*(1+(c.tax||0)))', 'gram*(1+(c.retail ?? (c.manuf||0)*(1+(c.tax||0))))');
 }
 
+
+// Pulled headlines belong on /news/ only. Every page we ask Google to index drops the
+// news section entirely, so no borrowed title appears next to our own price content.
+const HOME_NEWS_REPLACEMENT = `<section class="section" id="marketDrivers" aria-label="ما يحرك سعر الذهب">
+  <div class="section-head"><h2>ما الذي يحرّك سعر الذهب اليوم؟</h2><span class="hint">ثلاثة بنود تحدد رقم الجرام</span></div>
+  <p style="max-width:70ch;line-height:2;color:#c9d1e3;margin:0 0 10px">سعر الجرام عندك يتحدد بثلاثة أشياء: سعر الأونصة العالمي بالدولار، وسعر صرف عملتك مقابل الدولار، والمصنعية التي يضيفها الصائغ. الأول يتحرك على مدار اليوم، والثاني قد يكون مثبتًا في بلدك أو يتحرك ببطء، والثالث يختلف من محل لآخر ولا تعرفه إلا من الفاتورة.</p>
+  <p style="max-width:70ch;line-height:2;color:#c9d1e3;margin:0 0 10px">لذلك قد ترى هنا رقمًا لا يطابق ما سمعه جارك من الصائغ. الفرق في أغلب الحالات من المصنعية أو من سعر الصرف المستخدم، وليس من حساب المعدن. التفاصيل في <a href="/guides/methodology/">منهجية حساب السعر</a>، وأسعار الصاغة التقديرية موضحة أسفل كل بطاقة عيار.</p>
+  <p style="max-width:70ch;line-height:2;color:#c9d1e3;margin:0">أخبار السوق نجمعها في <a href="/news/">صفحة الأخبار</a> مع اسم المصدر ورابط كل خبر، ولا نعيد نشر العناوين داخل صفحات الأسعار.</p>
+</section>`;
+
+function stripNewsSection(html) {
+  const at = html.indexOf('id="newsTitle"');
+  if (at === -1) return html;
+  const open = html.lastIndexOf('<section', at);
+  if (open === -1) return html;
+  const re = /<\/?section\b/g;
+  re.lastIndex = open;
+  let depth = 0, m, end = -1;
+  while ((m = re.exec(html))) {
+    if (m[0] === '<section') depth++;
+    else if (--depth === 0) { const gt = html.indexOf('>', m.index); end = gt === -1 ? html.length : gt + 1; break; }
+  }
+  if (end === -1) return html;
+  return html.slice(0, open) + html.slice(end);
+}
+
 const COUNTRY_EXTRA = {
   'egypt': `<h2>سبيكة أم جنيه ذهب أم مشغول: أيها أرخص للدخول؟</h2>
 <p>لو هدفك الادخار، فالمقارنة المفيدة ليست سعر الجرام وحده، بل كم تدفع فوق سعر المعدن. السبيكة الصغيرة تُباع بعلاوة على سعر الخام، والجنيه الذهب (٨ جرامات عيار ٢١) علاوته غالبًا أقل من المشغول لنفس الوزن، والمشغول يجمع مصنعية ودمغة وضريبة على المصنعية. لذلك يخرج المشغول أغلى عند الشراء وأقل عند إعادة البيع، لأن التاجر عند الشراء يسعّر المعدن لا الذوق.</p>
@@ -974,6 +1000,17 @@ function injectCountryExtra(html, rel) {
       if (rel === 'admin.html') continue;
       const before = fs.readFileSync(abs, 'utf8');
       let after = injectCountryExtra(injectRetail(injectAds(before, rel)), rel);
+      if (/^(en\/|fr\/)?(index\.html|gold-price\/[a-z-]+\/index\.html)$/.test(rel)) {
+        const trimmed = stripNewsSection(after);
+        after = (rel === 'index.html' && trimmed !== after)
+          ? trimmed.replace(/<section class="section" aria-label="أسعار الذهب اليوم">/, HOME_NEWS_REPLACEMENT + '<section class="section" aria-label="أسعار الذهب اليوم">')
+          : trimmed;
+        if (rel === 'index.html' && trimmed === after) {
+          // no anchor found: append the editorial block before the footer instead
+          const f = after.indexOf('<footer');
+          if (f !== -1 && !after.includes('ما الذي يحرّك سعر الذهب اليوم؟')) after = after.slice(0, f) + HOME_NEWS_REPLACEMENT + after.slice(f);
+        }
+      }
       if (after !== before) { fs.writeFileSync(abs, after); n++; }
     }
   })(root);

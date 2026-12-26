@@ -17,7 +17,9 @@ const DAILY = /^gold-price\/[a-z-]+\/\d{4}-\d{2}-\d{2}\/index\.html$/;
 const ARCHIVE = /^gold-price\/[a-z-]+\/archive\/index\.html$/;
 const PRICE_DRIVEN = /^(?:index\.html|en\/index\.html|fr\/index\.html|gold-price\/(?:index\.html|[a-z-]+\/(?:index\.html|archive\/index\.html))|en\/gold-price\/(?:index\.html|[a-z-]+\/index\.html)|fr\/gold-price\/(?:index\.html|[a-z-]+\/index\.html))$/;
 // 404.html is served by the host for unknown paths and carries noindex; never submit it.
-const EXCLUDE = new Set(['admin.html', '404.html']);
+// News pages carry headlines pulled from other outlets and are noindex: keep them out of
+// the sitemap as well, so the two signals never disagree.
+const EXCLUDE = new Set(['admin.html', '404.html', 'news/index.html', 'en/news/index.html', 'fr/news/index.html']);
 
 function walk(dir, base, out) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {

@@ -128,13 +128,10 @@ function replaceGrid(html, inner) {
   return html.slice(0, start) + inner + html.slice(i);
 }
 
+// Headlines pulled from other outlets live on /news/ only, which is noindex. The pages we
+// ask Google to index (home + country pages) no longer carry them, so this pass writes
+// nothing there. Kept as a no-op so the workflow step stays valid.
 const pages = [];
-for (const dir of ['', 'en/', 'fr/']) {
-  pages.push(dir + 'index.html');
-  for (const c of ['egypt', 'saudi-arabia', 'uae', 'qatar', 'kuwait', 'bahrain', 'oman', 'jordan', 'iraq', 'morocco', 'algeria', 'sudan']) {
-    pages.push(`${dir}gold-price/${c}/index.html`);
-  }
-}
 
 let changed = 0;
 for (const rel of pages) {
@@ -148,4 +145,4 @@ for (const rel of pages) {
   const next = replaceGrid(html, cards(list, lang));
   if (next && next !== html) { fs.writeFileSync(file, next); changed += 1; }
 }
-console.log(`news-ssr: ${items.length} items, ${changed} pages updated`);
+console.log(`news-ssr: ${items.length} items fetched; ${changed} pages updated (indexable pages excluded by design)`);
