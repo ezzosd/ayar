@@ -10,6 +10,7 @@ on:
       - 'scripts/inject-page-schema.mjs'
       - 'scripts/sitemap.mjs'
       - 'scripts/news-ssr.mjs'
+      - 'scripts/site-quality.mjs'
       - '.github/workflows/update-prices.yml'
   schedule:
     - cron: '7 */3 * * *'   # every 3 hours
@@ -46,6 +47,8 @@ jobs:
         run: node scripts/inject-page-schema.mjs
       - name: Keep the site information links on every page
         run: node scripts/add-footers.mjs
+      - name: Apply site-wide price, news, ads and chart quality fixes
+        run: node scripts/site-quality.mjs
       - name: Refuse to publish a page with broken markup
         run: node scripts/check-html-integrity.mjs
       - name: Commit if changed
