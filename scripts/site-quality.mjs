@@ -40,7 +40,7 @@ const newNewsLang = [
 const oldSafe="    const safeLink = u => { try { const x = new URL(u); return (x.protocol === 'https:' || x.protocol === 'http:') ? x.href : ''; } catch (_) { return ''; } };\n    grid.innerHTML = news.map((n, i) => {";
 const newSafe=[
 "    const safeLink = u => { try { const x = new URL(u); return (x.protocol === 'https:' || x.protocol === 'http:') ? x.href : ''; } catch (_) { return ''; } };",
-"    const noteWords = value => new Set(String(value || '').toLocaleLowerCase().replace(/[^\\\\p{L}\\\\p{N}\\\\s]/gu, ' ').split(/\\\\s+/).filter(w => w.length > 2));",
+"    const noteWords = value => new Set(String(value || '').toLocaleLowerCase().replace(/[^\\p{L}\\p{N}\\s]/gu, ' ').split(/\\s+/).filter(w => w.length > 2));",
 "    const noteSimilarity = (a, b) => {",
 "      const A = noteWords(a), B = noteWords(b);",
 "      if (!A.size || !B.size) return 0;",
@@ -51,7 +51,7 @@ const newSafe=[
 "    news = (news || []).filter(n => {",
 "      const href = safeLink(n && n.sourceUrl), published = newsTime(n), title = String(n && n.title || '').trim();",
 "      if (!href || !title || !Number.isFinite(published) || published > Date.now() + 3600000 || Date.now() - published > 7 * 864e5) return false;",
-"      const key = title.toLocaleLowerCase().replace(/[^\\\\p{L}\\\\p{N}]+/gu, ' ').trim();",
+"      const key = title.toLocaleLowerCase().replace(/[^\\p{L}\\p{N}]+/gu, ' ').trim();",
 "      if (seenLinks.has(href) || seenTitles.has(key)) return false;",
 "      seenLinks.add(href); seenTitles.add(key);",
 "      if (n.note && seenNotes.some(previous => noteSimilarity(n.note, previous) > 0.45)) n.note = '';",
@@ -61,6 +61,10 @@ const newSafe=[
 "    if (!news.length) { renderNewsNote(NEWS_TXT[newsLang()].none, '', ''); return; }",
 "    grid.innerHTML = news.map((n, i) => {"
 ].join('\n');
+const badNoteWords = String.raw`const noteWords = value => new Set(String(value || '').toLocaleLowerCase().replace(/[^\\p{L}\\p{N}\\s]/gu, ' ').split(/\\s+/).filter(w => w.length > 2));`;
+const goodNoteWords = String.raw`const noteWords = value => new Set(String(value || '').toLocaleLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/).filter(w => w.length > 2));`;
+const badTitleKey = String.raw`const key = title.toLocaleLowerCase().replace(/[^\\p{L}\\p{N}]+/gu, ' ').trim();`;
+const goodTitleKey = String.raw`const key = title.toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();`;
 const oldFetch="    console.log('[ayar] 🌐 Fetching real spot prices…');\n\n    let metalsPayload = null;";
 const newFetch="    console.log('[ayar] 🌐 Fetching real spot prices…');\n    state.goldLive = false; // cached values must not trigger alerts after a failed refresh\n\n    let metalsPayload = null;";
 for(const file of walk(ROOT)){
@@ -72,6 +76,8 @@ for(const file of walk(ROOT)){
   if(oldNewsLang.test(html)){html=html.replace(oldNewsLang,newNewsLang);news++;}
   if(html.includes(badTitleFilter)){html=html.replace(badTitleFilter,goodTitleFilter);news++;}
   if(html.includes(oldSafe)){html=html.replace(oldSafe,newSafe);news++;}
+  if(html.includes(badNoteWords)){html=html.replace(badNoteWords,goodNoteWords);news++;}
+  if(html.includes(badTitleKey)){html=html.replace(badTitleKey,goodTitleKey);news++;}
   if(html!==before)fs.writeFileSync(file,html);
 }
 console.log(JSON.stringify({ads,charts,fresh,live,news}));
