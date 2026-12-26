@@ -29,9 +29,9 @@ const newFresh=[
 '    return Number.isFinite(value) && value <= Date.now() + 120000 && age >= -120000 && age <= maxAge;',
 '  }'
 ].join('\n');
-const oldNewsLang="    const AR = /[\\\\u0600-\\\\u06FF]/;\\n    news = (news || []).filter(n => n && AR.test(n.title || ''));";
-const newNewsLang="    const lang = newsLang();\\n    const TITLE_RE = lang === 'ar' ? /[\\\\u0600-\\\\u06FF]/ : /[A-Za-zÀ-ÖØ-öø-ÿ]/;\\n    news = (news || []).filter(n => n && TITLE_RE.test(n.title || ''));";
-const oldSafe="    const safeLink = u => { try { const x = new URL(u); return (x.protocol === 'https:' || x.protocol === 'http:') ? x.href : ''; } catch (_) { return ''; } };\\n    grid.innerHTML = news.map((n, i) => {";
+const oldNewsLang="    const AR = /[\\\\u0600-\\\\u06FF]/;\n    news = (news || []).filter(n => n && AR.test(n.title || ''));";
+const newNewsLang="    const lang = newsLang();\n    const TITLE_RE = lang === 'ar' ? /[\\\\u0600-\\\\u06FF]/ : /[A-Za-zÀ-ÖØ-öø-ÿ]/;\n    news = (news || []).filter(n => n && TITLE_RE.test(n.title || ''));";
+const oldSafe="    const safeLink = u => { try { const x = new URL(u); return (x.protocol === 'https:' || x.protocol === 'http:') ? x.href : ''; } catch (_) { return ''; } };\n    grid.innerHTML = news.map((n, i) => {";
 const newSafe=[
 "    const safeLink = u => { try { const x = new URL(u); return (x.protocol === 'https:' || x.protocol === 'http:') ? x.href : ''; } catch (_) { return ''; } };",
 "    const noteWords = value => new Set(String(value || '').toLocaleLowerCase().replace(/[^\\\\p{L}\\\\p{N}\\\\s]/gu, ' ').split(/\\\\s+/).filter(w => w.length > 2));",
@@ -55,8 +55,8 @@ const newSafe=[
 "    if (!news.length) { renderNewsNote(NEWS_TXT[newsLang()].none, '', ''); return; }",
 "    grid.innerHTML = news.map((n, i) => {"
 ].join('\n');
-const oldFetch="    console.log('[ayar] 🌐 Fetching real spot prices…');\\n\\n    let metalsPayload = null;";
-const newFetch="    console.log('[ayar] 🌐 Fetching real spot prices…');\\n    state.goldLive = false; // cached values must not trigger alerts after a failed refresh\\n\\n    let metalsPayload = null;";
+const oldFetch="    console.log('[ayar] 🌐 Fetching real spot prices…');\n\n    let metalsPayload = null;";
+const newFetch="    console.log('[ayar] 🌐 Fetching real spot prices…');\n    state.goldLive = false; // cached values must not trigger alerts after a failed refresh\n\n    let metalsPayload = null;";
 for(const file of walk(ROOT)){
   let html=fs.readFileSync(file,'utf8'),before=html;
   html=html.replace(adPattern,()=>{ads++;return adReplacement;});
