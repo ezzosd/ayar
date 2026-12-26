@@ -36,7 +36,7 @@ const newNewsLang = [
   "    const lang = newsLang();",
   "    " + goodTitleFilter,
   "    news = (news || []).filter(n => n && TITLE_RE.test(n.title || ''));"
-].join('\\n');
+].join('\n');
 const oldSafe="    const safeLink = u => { try { const x = new URL(u); return (x.protocol === 'https:' || x.protocol === 'http:') ? x.href : ''; } catch (_) { return ''; } };\n    grid.innerHTML = news.map((n, i) => {";
 const newSafe=[
 "    const safeLink = u => { try { const x = new URL(u); return (x.protocol === 'https:' || x.protocol === 'http:') ? x.href : ''; } catch (_) { return ''; } };",
