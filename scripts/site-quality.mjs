@@ -30,7 +30,13 @@ const newFresh=[
 '  }'
 ].join('\n');
 const oldNewsLang = /const AR = \/\[\\u0600-\\u06FF\]\/;\s*news = \(news \|\| \[\]\)\.filter\(n => n && AR\.test\(n\.title \|\| ''\)\);/;
-const newNewsLang="    const lang = newsLang();\n    const TITLE_RE = lang === 'ar' ? /[\\\\u0600-\\\\u06FF]/ : /[A-Za-zÀ-ÖØ-öø-ÿ]/;\n    news = (news || []).filter(n => n && TITLE_RE.test(n.title || ''));";
+const badTitleFilter = String.raw`const TITLE_RE = lang === 'ar' ? /[\\u0600-\\u06FF]/ : /[A-Za-zÀ-ÖØ-öø-ÿ]/;`;
+const goodTitleFilter = String.raw`const TITLE_RE = lang === 'ar' ? /[\u0600-\u06FF]/ : /[A-Za-zÀ-ÖØ-öø-ÿ]/;`;
+const newNewsLang = [
+  "    const lang = newsLang();",
+  "    " + goodTitleFilter,
+  "    news = (news || []).filter(n => n && TITLE_RE.test(n.title || ''));"
+].join('\\n');
 const oldSafe="    const safeLink = u => { try { const x = new URL(u); return (x.protocol === 'https:' || x.protocol === 'http:') ? x.href : ''; } catch (_) { return ''; } };\n    grid.innerHTML = news.map((n, i) => {";
 const newSafe=[
 "    const safeLink = u => { try { const x = new URL(u); return (x.protocol === 'https:' || x.protocol === 'http:') ? x.href : ''; } catch (_) { return ''; } };",
@@ -64,6 +70,7 @@ for(const file of walk(ROOT)){
   html=html.replace(oldFresh,()=>{fresh++;return newFresh;});
   if(html.includes(oldFetch)){html=html.replace(oldFetch,newFetch);live++;}
   if(oldNewsLang.test(html)){html=html.replace(oldNewsLang,newNewsLang);news++;}
+  if(html.includes(badTitleFilter)){html=html.replace(badTitleFilter,goodTitleFilter);news++;}
   if(html.includes(oldSafe)){html=html.replace(oldSafe,newSafe);news++;}
   if(html!==before)fs.writeFileSync(file,html);
 }
