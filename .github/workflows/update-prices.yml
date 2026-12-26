@@ -11,6 +11,12 @@ on:
       - 'scripts/sitemap.mjs'
       - 'scripts/news-ssr.mjs'
       - 'scripts/site-quality.mjs'
+      - 'scripts/add-footers.mjs'
+      - 'scripts/inject-site-schema.mjs'
+      - 'scripts/check-html-integrity.mjs'
+      - 'guides/**'
+      - 'en/guides/**'
+      - 'fr/guides/**'
       - '.github/workflows/update-prices.yml'
   schedule:
     - cron: '7 */3 * * *'   # every 3 hours
@@ -68,6 +74,7 @@ jobs:
             node scripts/inject-site-schema.mjs
             node scripts/inject-page-schema.mjs
             node scripts/add-footers.mjs
+            node scripts/site-quality.mjs
             node scripts/check-html-integrity.mjs
             sleep $((attempt * 3))
           done
