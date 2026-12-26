@@ -21,7 +21,13 @@ jobs:
       - name: continue from the branch state
         run: |
           git fetch origin content/notes-v3 || true
-          git checkout origin/content/notes-v3 -- data/news-i18n.json data/news-intl.json || true
+          # Only the Arabic notes come from the branch. The English and French
+          # headlines are refreshed below, because a note is written for a headline
+          # and a note kept under a stale list belongs to a story that is no longer shown.
+          git checkout origin/content/notes-v3 -- data/news-i18n.json || true
+      - name: refresh the English and French headlines
+        if: ${{ inputs.only == '' || inputs.only == 'intl' }}
+        run: node scripts/news-intl.mjs
       - name: regenerate the Arabic notes that read alike
         if: ${{ inputs.only != 'intl' }}
         env:

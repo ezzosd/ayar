@@ -1,0 +1,39 @@
+name: news-intl-notes
+# A note under every English and French headline. The headlines rotate through the
+# day, so the notes are written on a schedule and the page is re-rendered with them.
+on:
+  schedule:
+    - cron: '20 */3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  notes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: refresh headlines, keeping the notes already written
+        run: node scripts/news-intl.mjs
+      - name: write a line under every headline
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/news-intl-notes.mjs
+      - name: commit the notes to main
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "ayar-bot"
+          git config user.email "bot@ayargo.com"
+          git add data/news-intl.json en/news/index.html fr/news/index.html
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "content(news): Ayar lines for the English and French headlines"
+          for i in 1 2 3; do
+            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            sleep 5
+          done
+          echo "push failed after three attempts" >&2
+          exit 1
