@@ -337,14 +337,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/gold-price/uae/"/>
   </url>
   <url>
-    <loc>https://ayargo.com/news/</loc>
-    <lastmod>2026-12-26</lastmod>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/news/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/news/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/news/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/news/"/>
-  </url>
-  <url>
     <loc>https://ayargo.com/guides/14k-gold-guide/</loc>
     <lastmod>2026-12-26</lastmod>
   </url>
@@ -653,6 +645,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/about.html"/>
   </url>
   <url>
+    <loc>https://ayargo.com/calculator/gold-value/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://ayargo.com/calculator/workmanship/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://ayargo.com/calculator/zakat/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
     <loc>https://ayargo.com/contact.html</loc>
     <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/contact.html"/>
@@ -725,14 +729,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/guides/workmanship/"/>
   </url>
   <url>
-    <loc>https://ayargo.com/en/news/</loc>
-    <lastmod>2026-12-26</lastmod>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/news/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/news/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/news/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/news/"/>
-  </url>
-  <url>
     <loc>https://ayargo.com/en/privacy.html</loc>
     <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/privacy.html"/>
@@ -803,14 +799,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/guides/workmanship/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/guides/workmanship/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/guides/workmanship/"/>
-  </url>
-  <url>
-    <loc>https://ayargo.com/fr/news/</loc>
-    <lastmod>2026-12-26</lastmod>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/news/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/news/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/news/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/news/"/>
   </url>
   <url>
     <loc>https://ayargo.com/fr/privacy.html</loc>
