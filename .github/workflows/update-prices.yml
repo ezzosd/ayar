@@ -54,15 +54,18 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for attempt in 1 2 3 4 5; do
             if [ -z "$(git status --porcelain)" ]; then echo "No changes."; exit 0; fi
-            git add -A -- index.html en/index.html fr/index.html gold-price en/gold-price fr/gold-price data news sitemap.xml guides about.html privacy.html contact.html terms.html disclaimer.html en/about.html en/privacy.html en/contact.html en/terms.html en/disclaimer.html fr/about.html fr/privacy.html fr/contact.html fr/terms.html fr/disclaimer.html assets
+            git add -A
             git commit -m "chore: update prices and daily pages"
             if git push; then exit 0; fi
             echo "Push rejected (attempt $attempt). Resetting to latest main and re-rendering."
             git fetch origin main
             git reset --hard origin/main
             node scripts/prerender.mjs
+            node scripts/news-ssr.mjs
             node scripts/inject-site-schema.mjs
             node scripts/inject-page-schema.mjs
+            node scripts/add-footers.mjs
+            node scripts/check-html-integrity.mjs
             sleep $((attempt * 3))
           done
           echo "Push failed after retries."

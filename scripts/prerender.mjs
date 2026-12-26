@@ -33,10 +33,18 @@ const KARATS = [
 const res = await fetch(API, { headers: { 'user-agent': 'ayargo-prerender' } });
 if (!res.ok) throw new Error('metals API ' + res.status);
 const data = await res.json();
-const xau = data?.metals?.XAU?.price, xag = data?.metals?.XAG?.price;
-if (!(xau > 1000 && xag > 1)) throw new Error('implausible metal prices, abort');
-const updatedAt = data.metals.XAU.updatedAt;
-if (!updatedAt || !Number.isFinite(Date.parse(updatedAt))) throw new Error('gold source did not supply a valid timestamp');
+const xau = data?.metals?.XAU?.price, xag = data?.metals?.XAG?.price, xpt = data?.metals?.XPT?.price;
+if (!(xau > 1000 && xag > 1 && xpt > 0)) throw new Error('missing or implausible XAU/XAG/XPT prices; aborting without publishing');
+const updatedAt = data?.metals?.XAU?.updatedAt;
+const sourceAt = updatedAt ? Date.parse(updatedAt) : NaN;
+if (!Number.isFinite(sourceAt)) throw new Error('gold source did not supply a valid timestamp');
+if (sourceAt > Date.now() + 120000) throw new Error('gold source timestamp is in the future; aborting');
+const MAX_SOURCE_AGE_MS = 72 * 60 * 60 * 1000; // allows normal weekend closure, but blocks multi-day stale quotes
+if (Date.now() - sourceAt > MAX_SOURCE_AGE_MS) throw new Error('gold source timestamp is older than 72 hours; refusing to publish stale prices');
+const missingCurrencies = Object.entries(COUNTRIES)
+  .filter(([, country]) => !(Number.isFinite(Number(data?.currencies?.[country.cur])) && Number(data.currencies[country.cur]) > 0))
+  .map(([slug, country]) => slug + ' (' + country.cur + ')');
+if (missingCurrencies.length) throw new Error('missing valid FX rates for: ' + missingCurrencies.join(', ') + '; aborting all country updates');
 const checkedAt = new Date();
 
 const fmt = (v, d) => new Intl.NumberFormat('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
