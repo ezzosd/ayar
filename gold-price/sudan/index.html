@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="سعر الذهب اليوم في السودان بالعملة المحلية | عيار">
 <meta name="twitter:description" content="تابع سعر الذهب اليوم في السودان بالجنيه السوداني، وأسعار جرام الذهب عيار 24 و22 و21 و18، مع أسعار الفضة والبلاتين وحاسبات الذهب من عيار.">
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"سعر الذهب اليوم في السودان بالعملة المحلية | عيار","url":"https://ayargo.com/gold-price/sudan/","inLanguage":"ar","description":"تابع سعر الذهب اليوم في السودان بالجنيه السوداني، وأسعار جرام الذهب عيار 24 و22 و21 و18، مع أسعار الفضة والبلاتين وحاسبات الذهب من عيار.","isPartOf":{"@type":"WebSite","name":"عيار","url":"https://ayargo.com/"},"dateModified":"2026-12-26T14:07:44.000Z"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"سعر الذهب اليوم في السودان بالعملة المحلية | عيار","url":"https://ayargo.com/gold-price/sudan/","inLanguage":"ar","description":"تابع سعر الذهب اليوم في السودان بالجنيه السوداني، وأسعار جرام الذهب عيار 24 و22 و21 و18، مع أسعار الفضة والبلاتين وحاسبات الذهب من عيار.","isPartOf":{"@type":"WebSite","name":"عيار","url":"https://ayargo.com/"},"dateModified":"2026-12-26T14:08:44.000Z"}</script>
 
 
 
@@ -372,7 +372,7 @@
 
   <section class="section">
     <div class="section-head"><h2>الذهب — سعر الجرام</h2><span class="hint" id="priceModeHint">سعر الخام</span></div>
-    <!--ay-ssr:karats--><p class="ay-ssr-note" data-currency="SDG" data-gold-usd="3636.98999" data-fx="510.746602" data-source-at="1798294064000" data-checked-at="1798294080270" style="margin:0 0 12px;font-size:13px;color:var(--muted)">وقت السعر من المصدر: <time datetime="2026-12-26T14:07:44.000Z">26‏/12‏/2026، 4:07:44 م</time> <span class="ay-price-check">· وقت جلب السعر: <time datetime="2026-12-26T14:08:00.270Z">26‏/12‏/2026، 4:08:00 م</time></span> (بتوقيت القاهرة). <a href="/gold-price/sudan/archive/">أسعار الذهب في السودان يومًا بيوم</a></p><div class="grid" id="karatGrid">
+    <!--ay-ssr:karats--><p class="ay-ssr-note" data-currency="SDG" data-gold-usd="3636.98999" data-fx="510.746602" data-source-at="1798294124000" data-checked-at="1798294132690" style="margin:0 0 12px;font-size:13px;color:var(--muted)">وقت السعر من المصدر: <time datetime="2026-12-26T14:08:44.000Z">26‏/12‏/2026، 4:08:44 م</time> <span class="ay-price-check">· وقت جلب السعر: <time datetime="2026-12-26T14:08:52.690Z">26‏/12‏/2026، 4:08:52 م</time></span> (بتوقيت القاهرة). <a href="/gold-price/sudan/archive/">أسعار الذهب في السودان يومًا بيوم</a></p><div class="grid" id="karatGrid">
       <article class="card karat is-popular" data-k="21">
         <div class="k-top"><span class="k-label">عيار</span><span class="k-num">21</span><span class="tag">الأكثر تداولاً</span></div>
         <p class="price">52,257.27</p><p class="unit">للجرام · خام بدون مصنعية · نقاء 87.5%</p>
@@ -1071,8 +1071,9 @@
   // 🔧 إصلاح 2: تهريب كل الحقول النصية قبل الحقن
   function renderNewsCards(news, isFallback) {
     const grid = el('newsGrid'); if (!grid) return;
-    const AR = /[\u0600-\u06FF]/;
-    news = (news || []).filter(n => n && AR.test(n.title || ''));
+        const lang = newsLang();
+    const TITLE_RE = lang === 'ar' ? /[\\u0600-\\u06FF]/ : /[A-Za-zÀ-ÖØ-öø-ÿ]/;
+    news = (news || []).filter(n => n && TITLE_RE.test(n.title || ''));
     if (!news.length) { renderNewsNote(NEWS_TXT[newsLang()].none, '', ''); return; }
     const D = s => String(s || '').replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[۰-۹]/g, c => '۰۱۲۳۴۵۶۷۸۹'.indexOf(c));
     const newsTime = n => {
