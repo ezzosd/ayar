@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T19:38:07.178Z",
+ "generatedAt": "2026-12-27T19:39:59.774Z",
  "items": {
   "45648007": {
    "ar": "أسعار الذهب اليوم في مصر تواصل التراجع.. عيار 21 يخسر 20 جنيها ويسجل 5640 جنيها",
@@ -1733,10 +1733,10 @@
    "ar": "أسوأ عام للذهب منذ 13 عامًا: لماذا أخفق الجميع في توقع الذهب ومتى يصل 5000$؟",
    "en": "Gold's worst year in 13 years: Why did everyone fail to predict when gold will hit $5,000?",
    "fr": "La pire année pour l'or depuis 13 ans : pourquoi tout le monde n'a-t-il pas réussi à prédire quand l'or atteindra 5 000 $ ?",
-   "noteAr": "أي تغيير في سعر الأوقية بيوصل للأسواق المحلية بفارق وقت، فالمقارنة أهم من الرقم.",
-   "noteEn": "A change in the ounce price reaches local markets after a lag, so direction matters more than one quote.",
-   "noteFr": "Une variation de l'once arrive sur les marchés locaux avec un décalage : la direction compte plus qu'une cotation.",
-   "noteSource": "library",
+   "noteAr": "حجم الاستيراد الفعلي وقدرة السوق على توفير العملة يحددان مدى تلبية الطلب المحلي بمعزل عن التغيرات العالمية.",
+   "noteEn": "Actual import volume and local currency availability determine how domestic demand is met regardless of global changes.",
+   "noteFr": "Le volume réel des importations et la disponibilité des devises déterminent la satisfaction de la demande locale indépendamment des variations mondiales.",
+   "noteSource": "ai",
    "tagAr": "الذهب",
    "tagEn": "Gold",
    "tagFr": "Or",
