@@ -208,7 +208,7 @@ function page(lang, items, updatedAt) {
   const list = items.length
     ? '<ul class="news">' + items.map(it =>
         `<li><a href="${esc(it.url)}" target="_blank" rel="noopener nofollow external">${esc(it.title)}</a>` +
-        `<div class="m">${esc(it.source)}${it.publishedAt ? ' · ' + esc(fmtDate(it.publishedAt, lang)) : ''}</div>` +
+        `<div class="m"><bdi>${esc(it.source)}</bdi>${it.publishedAt ? ' · <bdi dir="ltr">' + esc(fmtDate(it.publishedAt, lang)) + '</bdi>' : ''}</div>` +
         `${(lang === 'en' ? it.noteEn : it.noteFr) ? `<p class="news-note"><span class="nl">${esc(lang === 'en' ? "Ayar's take" : "Le commentaire d’Ayar")}</span>${esc(lang === 'en' ? it.noteEn : it.noteFr)}</p>` : ''}</li>`).join('\n') + '</ul>'
     : `<p class="note">${esc(t.empty)}</p>`;
   const body = `<h1>${esc(t.h1)}</h1>
