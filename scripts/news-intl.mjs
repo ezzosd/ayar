@@ -159,6 +159,7 @@ explain: `<h2>How we choose the headlines</h2>
 <p>Under some headlines a single short line explains what the story means for the gold price in the reader's pocket: through workmanship, local supply and demand, the exchange rate, or the buy/sell spread. The note is not a recommendation to buy or sell, does not forecast a price, and does not repeat the numbers in the story; its job is to connect the headline to the reader's question of what it changes for them.</p>
 <h2>Why some headlines look older</h2>
 <p>The date under a headline is when the outlet published it, not when the event happened and not when you opened the page. Outlets publish through the day, so a morning story can sit under one published minutes ago, because the order follows publication time rather than importance. If a headline does not open, or has nothing to do with gold and currencies, send it from the contact page and it will be reviewed.</p>`,
+    lead: `This page collects gold, silver and currency headlines that English-language outlets published in the last 48 hours, each one linked to the article it came from. No article text is copied here: you see the headline, the outlet and the link, and under some headlines a single line on what the story changes for the price in your pocket. The list is rebuilt through the day, and an item leaves when its link stops working or the story ages out.`,
     updated: 'Updated'
   },
   fr: {
@@ -177,6 +178,7 @@ explain: `<h2>Comment nous choisissons les titres</h2>
 <p>Sous certains titres, une seule ligne courte explique ce que l'information change pour le prix de l'or dans la poche du lecteur : par la façon, par l'offre et la demande locales, par le taux de change ou par l'écart achat-vente. Cette note n'est ni une recommandation d'achat ou de vente, ni une prévision de prix, et elle ne reprend pas les chiffres de l'article ; son rôle est de relier le titre à la question du lecteur.</p>
 <h2>Pourquoi certains titres semblent anciens</h2>
 <p>La date sous un titre est celle de sa publication par le média, pas celle de l'événement ni celle de votre visite. Les médias publient toute la journée : un article du matin peut figurer sous un autre publié quelques minutes plus tôt, car l'ordre suit l'heure de publication et non l'importance. Si un titre ne s'ouvre pas ou ne concerne pas l'or et les devises, signalez-le depuis la page contact.</p>`,
+    lead: `Cette page rassemble les titres sur l’or, l’argent et les devises publiés par des médias francophones ces dernières 48 heures, chacun renvoyant à l’article d’origine. Aucun texte d’article n’est recopié ici : vous voyez le titre, le média et le lien, et sous certains titres une seule ligne sur ce que l’information change pour le prix dans votre poche. La liste est reconstruite au fil de la journée, et un élément disparaît quand son lien cesse de fonctionner ou quand l’actualité vieillit.`,
     updated: 'Mis à jour'
   }
 };
@@ -187,7 +189,8 @@ const CSS = `*{box-sizing:border-box}body{margin:0;background:#0a0b0f;color:#eef
 header{position:sticky;top:0;z-index:20;padding:14px 18px;border-bottom:1px solid #23262f;display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:rgba(10,11,15,.9);backdrop-filter:blur(12px)}
 header b{font-size:20px;color:#e9b949}
 main{max-width:820px;margin:0 auto;padding:22px 16px 48px}
-h1{font-size:26px;line-height:1.4;margin:8px 0 4px}.sub{color:#9aa1b2;font-size:14px;margin:0 0 18px}
+h1{font-size:26px;line-height:1.4;margin:8px 0 4px}.lead{color:#abb2c1;font-size:17px;line-height:1.7;margin:0 0 14px}
+.sub{color:#9aa1b2;font-size:14px;margin:0 0 18px}
 ul.news{list-style:none;padding:0;margin:0}
 ul.news li{padding:12px 0;border-bottom:1px solid #23262f}
 ul.news li a{font-weight:600}
@@ -209,6 +212,7 @@ function page(lang, items, updatedAt) {
         `${(lang === 'en' ? it.noteEn : it.noteFr) ? `<p class="news-note"><span class="nl">${esc(lang === 'en' ? "Ayar's take" : "Le commentaire d’Ayar")}</span>${esc(lang === 'en' ? it.noteEn : it.noteFr)}</p>` : ''}</li>`).join('\n') + '</ul>'
     : `<p class="note">${esc(t.empty)}</p>`;
   const body = `<h1>${esc(t.h1)}</h1>
+<p class="lead">${esc(t.lead)}</p>
 <p class="sub">${esc(t.sub)}</p>
 ${list}
 ${t.explain || ''}
