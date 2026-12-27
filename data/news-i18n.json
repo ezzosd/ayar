@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T15:08:00.348Z",
+ "generatedAt": "2026-12-27T18:07:55.920Z",
  "items": {
   "45648007": {
    "ar": "أسعار الذهب اليوم في مصر تواصل التراجع.. عيار 21 يخسر 20 جنيها ويسجل 5640 جنيها",
@@ -1728,6 +1728,23 @@
    "sourceFr": "Sky News Arabia",
    "sourceUrl": "https://www.skynewsarabia.com/business/1913690-%D8%B4%D8%B1%D9%83%D8%A9-%D9%83%D9%86%D8%AF%D9%8A%D8%A9-%D8%AA%D8%B3%D8%AA%D8%AD%D9%88%D8%B0-3-%D9%82%D8%B7%D8%A7%D8%B9%D8%A7%D8%AA-%D9%84%D9%84%D8%A8%D8%AD%D8%AB-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D9%85%D8%B5%D8%B1",
    "publishedAt": "2026-12-25T15:01:08.000Z"
+  },
+  "3aeb2e41": {
+   "ar": "أسوأ عام للذهب منذ 13 عامًا: لماذا أخفق الجميع في توقع الذهب ومتى يصل 5000$؟",
+   "en": "Gold's worst year in 13 years: Why did everyone fail to predict when gold will hit $5,000?",
+   "fr": "La pire année pour l'or depuis 13 ans : pourquoi tout le monde n'a-t-il pas réussi à prédire quand l'or atteindra 5 000 $ ?",
+   "noteAr": "أي تغيير في سعر الأوقية بيوصل للأسواق المحلية بفارق وقت، فالمقارنة أهم من الرقم.",
+   "noteEn": "A change in the ounce price reaches local markets after a lag, so direction matters more than one quote.",
+   "noteFr": "Une variation de l'once arrive sur les marchés locaux avec un décalage : la direction compte plus qu'une cotation.",
+   "noteSource": "library",
+   "tagAr": "الذهب",
+   "tagEn": "Gold",
+   "tagFr": "Or",
+   "source": "Investing.com",
+   "sourceEn": "Investing.com",
+   "sourceFr": "Investing.com",
+   "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3478201",
+   "publishedAt": "2026-12-27T15:00:54.000Z"
   }
  },
  "notesV": 5
