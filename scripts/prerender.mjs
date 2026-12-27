@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import { siteSchemaBlock, FEED_LINK } from './site-schema.mjs';
 import { writeSitemap } from './sitemap.mjs';
+import { ARCHIVE_INTROS } from './archive-intros.mjs';
 import path from 'node:path';
 
 const API = 'https://ayar-proxy.ezzoabdo17.workers.dev/api/metals';
@@ -815,13 +816,14 @@ for (const [slug, { c, hist, days }] of Object.entries(built)) {
 <p class="sub">أرشيف يومي لسعر جرام الذهب بعملة ${c.name} (${c.cur})، يبدأ من ${arDate(days[0])}.</p>
 ${off ? `<p class="note" style="border-right:3px solid #e9b949;padding-right:10px"><b>تنبيه حول سعر الصرف:</b> ${OFFICIAL_NOTE}</p>` : ''}
 ${pricesTable(c, slug, hist[days[days.length - 1]], null)}
+${ARCHIVE_INTROS[slug] ? `<p>${ARCHIVE_INTROS[slug]}</p>` : ''}
 ${summary}
 <ul class="days">${list}</ul>
 <a class="cta" href="/gold-price/${slug}/">سعر الذهب اليوم في ${c.name} (مباشر)</a> <a href="/news/">أخبار الذهب والعملات</a>`;
   writeIfChanged(path.join(root, 'gold-price', slug, 'archive', 'index.html'), shell({
     title: `سعر الذهب في ${c.name} يومًا بيوم: أرشيف الأسعار | عيار`,
     desc: `أرشيف يومي لأسعار الذهب في ${c.name} بعملة ${c.cur}: عيار 24 و21 و18 لكل يوم، مع رابط لصفحة السعر الحي.`,
-    canonical: base + '/archive/', body: abody, robots: 'noindex,follow',
+    canonical: base + '/archive/', body: abody, robots: 'index,follow',
     ld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `سعر الذهب في ${c.name} يومًا بيوم`, url: base + '/archive/', inLanguage: 'ar' },
   }));
 }

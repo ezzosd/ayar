@@ -13,7 +13,8 @@ import { execFileSync } from 'node:child_process';
 const SITE = 'https://ayargo.com';
 
 const DAILY = /^gold-price\/[a-z-]+\/\d{4}-\d{2}-\d{2}\/index\.html$/;
-// Archive pages list every dated snapshot: they are for humans browsing history, not for search.
+// Archive pages carry a country-specific introduction and the recorded series, so they are
+// submitted like any other page (owner decision, 27 Dec 2026, replacing the 21 Dec noindex rule).
 const ARCHIVE = /^gold-price\/[a-z-]+\/archive\/index\.html$/;
 const PRICE_DRIVEN = /^(?:index\.html|en\/index\.html|fr\/index\.html|gold-price\/(?:index\.html|[a-z-]+\/(?:index\.html|archive\/index\.html))|en\/gold-price\/(?:index\.html|[a-z-]+\/index\.html)|fr\/gold-price\/(?:index\.html|[a-z-]+\/index\.html))$/;
 // 404.html is served by the host for unknown paths and carries noindex; never submit it.
@@ -78,7 +79,7 @@ export function buildSitemap(root, today, previous = new Map()) {
   const all = walk(root, '', []).sort();
   const fullHistory = hasFullHistory(root);
   const files = new Set(all);
-  const pages = all.filter((rel) => !DAILY.test(rel) && !ARCHIVE.test(rel));
+  const pages = all.filter((rel) => !DAILY.test(rel));
 
   const order = (rel) => {
     if (rel === 'index.html') return '00';
