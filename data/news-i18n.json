@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T09:07:52.774Z",
+ "generatedAt": "2026-12-28T11:12:44.543Z",
  "items": {
   "45648007": {
    "ar": "أسعار الذهب اليوم في مصر تواصل التراجع.. عيار 21 يخسر 20 جنيها ويسجل 5640 جنيها",
@@ -1779,6 +1779,57 @@
    "sourceFr": "Investing.com",
    "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3478285",
    "publishedAt": "2026-12-28T08:31:20.000Z"
+  },
+  "3aeb2a80": {
+   "ar": "سعر الذهب اليوم في الكويت: عيار 21 عند 31.65 دينار مع تراجع الأونصة 1% عالمياً",
+   "en": "Today's gold price in Kuwait: 21 karat at 31.65 dinars, with an ounce declining 1% globally",
+   "fr": "Prix ​​de l'or aujourd'hui au Koweït : 21 carats à 31,65 dinars, avec une once en baisse de 1% à l'échelle mondiale",
+   "noteAr": "سعر الأونصة العالمي يحدد القيمة الأساسية للمعدن، وبناءً عليه يتغير سعر الغرام المحلي داخل السوق.",
+   "noteEn": "The global ounce price determines the base value of the metal, directly shifting local gram prices in the market.",
+   "noteFr": "Le prix mondial de l'once fixe la valeur de base du métal, modifiant directement le gramme sur le marché.",
+   "noteSource": "ai",
+   "tagAr": "الذهب",
+   "tagEn": "Gold",
+   "tagFr": "Or",
+   "source": "Investing.com",
+   "sourceEn": "Investing.com",
+   "sourceFr": "Investing.com",
+   "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3478323",
+   "publishedAt": "2026-12-28T11:05:18.000Z"
+  },
+  "1fb24a18": {
+   "ar": "بنوك كبرى تراهن على عودة سعر الذهب لـ 5 آلاف دولار في 2027",
+   "en": "Major banks are betting that the price of gold will return to $5,000 in 2027",
+   "fr": "Les grandes banques parient que le prix de l’or reviendra à 5 000 dollars en 2027",
+   "noteAr": "توقعات المؤسسات الكبرى تؤثر على قرارات الاستثمار وتدفع المستثمرين نحو إعادة تقييم محافظهم المالية بدقة.",
+   "noteEn": "Major institutional forecasts influence investment decisions and drive investors to reassess their financial portfolios carefully.",
+   "noteFr": "Les prévisions des grandes institutions influencent les décisions d'investissement et poussent les investisseurs à réévaluer leurs portefeuilles.",
+   "noteSource": "ai",
+   "tagAr": "الذهب",
+   "tagEn": "Gold",
+   "tagFr": "Or",
+   "source": "سكاي نيوز عربية",
+   "sourceEn": "Sky News Arabia",
+   "sourceFr": "Sky News Arabia",
+   "sourceUrl": "https://www.skynewsarabia.com/business/1914149-%D8%A8%D9%86%D9%88%D9%83-%D9%83%D8%A8%D8%B1%D9%89-%D8%AA%D8%B1%D8%A7%D9%87%D9%86-%D8%B9%D9%88%D8%AF%D8%A9-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D9%84-5-%D8%A2%D9%84%D8%A7%D9%81-%D8%AF%D9%88%D9%84%D8%A7%D8%B1-2027",
+   "publishedAt": "2026-12-28T10:05:46.000Z"
+  },
+  "7ac11b53": {
+   "ar": "الدولار يصعد والأسهم تهبط بعد ضربة كوبا",
+   "en": "The dollar rises and stocks fall after the Cuban strike",
+   "fr": "Le dollar monte et les actions chutent après la grève cubaine",
+   "noteAr": "قوة العملة الأمريكية ترفع تكلفة المعدن الأصفر للمشترين بالعملات الأخرى.",
+   "noteEn": "The strength of the American currency raises the cost of the yellow metal for buyers using other money.",
+   "noteFr": "La force de la devise américaine renchérit le coût du métal jaune pour les acheteurs utilisant d'autres monnaies.",
+   "noteSource": "ai",
+   "tagAr": "العملات",
+   "tagEn": "Currencies",
+   "tagFr": "Devises",
+   "source": "سكاي نيوز عربية",
+   "sourceEn": "Sky News Arabia",
+   "sourceFr": "Sky News Arabia",
+   "sourceUrl": "https://www.skynewsarabia.com/business/1914144-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A7%D8%B1-%D9%8A%D8%B5%D8%B9%D8%AF-%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D9%87%D9%85-%D8%AA%D9%87%D8%A8%D8%B7-%D8%B6%D8%B1%D8%A8%D8%A9-%D9%83%D9%88%D8%A8%D8%A7",
+   "publishedAt": "2026-12-28T09:37:09.000Z"
   }
  },
  "notesV": 5
