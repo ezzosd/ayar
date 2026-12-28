@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T06:07:56.273Z",
+ "generatedAt": "2026-12-28T09:07:52.774Z",
  "items": {
   "45648007": {
    "ar": "أسعار الذهب اليوم في مصر تواصل التراجع.. عيار 21 يخسر 20 جنيها ويسجل 5640 جنيها",
@@ -1762,6 +1762,23 @@
    "sourceFr": "Investing.com",
    "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3478230",
    "publishedAt": "2026-12-28T01:38:58.000Z"
+  },
+  "3aeb2f4d": {
+   "ar": "سعر الذهب يقترب من دعم 3,582 دولاراً، وأمامه 3 حواجز للتعافي",
+   "en": "The price of gold is approaching the support of $3,582, and it has 3 barriers to recovery",
+   "fr": "Le prix de l'or s'approche du support de 3 582 $ et se heurte à 3 obstacles à la reprise.",
+   "noteAr": "تجاوز المقاومات المتتالية يحدد قدرة المعدن الأصفر على استعادة مساره الصاعد في السوق العالمية.",
+   "noteEn": "Surpassing consecutive resistance levels determines the precious metal ability to resume its upward market trend.",
+   "noteFr": "Le franchissement des résistances successives détermine la capacité du métal précieux à reprendre sa tendance haussière.",
+   "noteSource": "ai",
+   "tagAr": "الذهب",
+   "tagEn": "Gold",
+   "tagFr": "Or",
+   "source": "Investing.com",
+   "sourceEn": "Investing.com",
+   "sourceFr": "Investing.com",
+   "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3478285",
+   "publishedAt": "2026-12-28T08:31:20.000Z"
   }
  },
  "notesV": 5
