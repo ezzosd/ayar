@@ -1,8 +1,18 @@
 {
   "redirects": [
     {
+      "source": "/morocco/",
+      "destination": "/gold-price/morocco/",
+      "statusCode": 301
+    },
+    {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "www.ayargo.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.ayargo.com"
+        }
+      ],
       "destination": "https://ayargo.com/:path*",
       "permanent": true
     },
