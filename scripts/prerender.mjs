@@ -494,6 +494,7 @@ ${body}
 </footer>
 </main>
 <script src="/assets/ayar-banner.js" defer></script>
+<script src="/assets/ayar-karat-sync.js" defer></script>
 </body>
 </html>
 `;
@@ -718,7 +719,7 @@ function countryInsights(c, slug, hist, days, L = 'ar') {
   const karatRows = [24, 22, 21, 18].map((k) => {
     const v = h.g24 * k / 24;
     const d = v - h.g24;
-    return `<tr><td>${k}</td><td class="n">${money(v)}</td><td class="n">${Math.abs(d) < 0.5 * Math.pow(10, -dec) ? '—' : sgn(d, dec)}</td><td>${Math.abs(d) < 0.5 * Math.pow(10, -dec) ? '—' : sgn(pctOf(v, h.g24), 2, '%')}</td></tr>`;
+    return `<tr data-k="${k}"><td>${k}</td><td class="n">${money(v)}</td><td class="n">${Math.abs(d) < 0.5 * Math.pow(10, -dec) ? '—' : sgn(d, dec)}</td><td>${Math.abs(d) < 0.5 * Math.pow(10, -dec) ? '—' : sgn(pctOf(v, h.g24), 2, '%')}</td></tr>`;
   }).join('');
 
   const currencyLine = {
@@ -746,9 +747,9 @@ function countryInsights(c, slug, hist, days, L = 'ar') {
   }[L];
 
   const karatPara = {
-    ar: `الفرق بين العيارات فرق نقاء فقط: عيار 21 أرخص من عيار 24 بـ ${money(h.g24 - h.g24 * 21 / 24)} للجرام، وعيار 18 أرخص من عيار 21 بـ ${money(h.g24 * 21 / 24 - h.g24 * 18 / 24)}. أي فرق إضافي في فاتورة الصاغة هو مصنعية ودمغة وضرائب، وليست قيمة ذهب.`,
-    en: `The difference between karats is a purity difference only: a 21K gram is ${money(h.g24 - h.g24 * 21 / 24)} cheaper than 24K, and an 18K gram is ${money(h.g24 * 21 / 24 - h.g24 * 18 / 24)} cheaper than 21K. Any further difference on a jeweller’s invoice is workmanship, hallmarking and tax, not gold value.`,
-    fr: `L’écart entre les carats n’est qu’une différence de pureté : le gramme 21 carats coûte ${money(h.g24 - h.g24 * 21 / 24)} de moins que le 24 carats, et le 18 carats ${money(h.g24 * 21 / 24 - h.g24 * 18 / 24)} de moins que le 21 carats. Tout écart supplémentaire sur une facture de bijoutier correspond à la façon, au poinçon et aux taxes, pas à la valeur de l’or.`,
+    ar: `الفرق بين العيارات فرق نقاء فقط: عيار 21 أرخص من عيار 24 بـ <bdi class="ay-kdiff" data-diff="24-21">${money(h.g24 - h.g24 * 21 / 24)}</bdi> للجرام، وعيار 18 أرخص من عيار 21 بـ <bdi class="ay-kdiff" data-diff="21-18">${money(h.g24 * 21 / 24 - h.g24 * 18 / 24)}</bdi>. أي فرق إضافي في فاتورة الصاغة هو مصنعية ودمغة وضرائب، وليست قيمة ذهب.`,
+    en: `The difference between karats is a purity difference only: a 21K gram is <bdi class="ay-kdiff" data-diff="24-21">${money(h.g24 - h.g24 * 21 / 24)}</bdi> cheaper than 24K, and an 18K gram is <bdi class="ay-kdiff" data-diff="21-18">${money(h.g24 * 21 / 24 - h.g24 * 18 / 24)}</bdi> cheaper than 21K. Any further difference on a jeweller’s invoice is workmanship, hallmarking and tax, not gold value.`,
+    fr: `L’écart entre les carats n’est qu’une différence de pureté : le gramme 21 carats coûte <bdi class="ay-kdiff" data-diff="24-21">${money(h.g24 - h.g24 * 21 / 24)}</bdi> de moins que le 24 carats, et le 18 carats <bdi class="ay-kdiff" data-diff="21-18">${money(h.g24 * 21 / 24 - h.g24 * 18 / 24)}</bdi> de moins que le 21 carats. Tout écart supplémentaire sur une facture de bijoutier correspond à la façon, au poinçon et aux taxes, pas à la valeur de l’or.`,
   }[L];
 
   const usdPara = {
@@ -1064,4 +1065,31 @@ try {
   await runNewsIntl();
 } catch (e) {
   console.error("news-intl skipped:", e.message);
+}
+
+// The karat difference table on country pages is server-rendered while the karat
+// cards refresh from the live API in the browser; this script keeps them in step.
+// Country pages are patched in place (not built from shell()), so the tag is ensured here.
+{
+  const roots = ['.', 'en', 'fr'];
+  const tags = [];
+  for (const L of roots) {
+    const dir = L === '.' ? path.join(root, 'gold-price') : path.join(root, L, 'gold-price');
+    if (!fs.existsSync(dir)) continue;
+    for (const slug of fs.readdirSync(dir)) {
+      const f = path.join(dir, slug, 'index.html');
+      if (!fs.existsSync(f)) continue;
+      tags.push(f);
+    }
+  }
+  let fixed = 0;
+  for (const f of tags) {
+    let h = fs.readFileSync(f, 'utf8');
+    if (h.includes('/assets/ayar-karat-sync.js')) continue;
+    if (!h.includes('</body>')) continue;
+    h = h.replace('</body>', '<script src="/assets/ayar-karat-sync.js" defer></script>\n</body>');
+    fs.writeFileSync(f, h);
+    fixed++;
+  }
+  console.log('karat-sync tag ensured on', fixed, 'country pages');
 }
