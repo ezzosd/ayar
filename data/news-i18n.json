@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T00:56:25.764Z",
+ "generatedAt": "2026-12-28T03:07:55.117Z",
  "items": {
   "45648007": {
    "ar": "أسعار الذهب اليوم في مصر تواصل التراجع.. عيار 21 يخسر 20 جنيها ويسجل 5640 جنيها",
@@ -1745,6 +1745,23 @@
    "sourceFr": "Investing.com",
    "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3478201",
    "publishedAt": "2026-12-27T15:00:54.000Z"
+  },
+  "3aeb2ee3": {
+   "ar": "أسعار الذهب تتراجع مع ترقب رفع الفائدة وتماسك الدولار",
+   "en": "Gold prices decline with anticipation of interest hikes and dollar consolidation",
+   "fr": "Les prix de l’or baissent en prévision des hausses d’intérêts et de la consolidation du dollar",
+   "noteAr": "قوة العملة الأمريكية ترفع تكلفة المعدن الأصفر على حائزي العملات الأخرى في الأسواق الدولية.",
+   "noteEn": "The strength of the American currency increases the metal cost for holders of other monies globally.",
+   "noteFr": "La force de la devise américaine renchérit le métal précieux pour les détenteurs d'autres monnaies.",
+   "noteSource": "ai",
+   "tagAr": "الذهب",
+   "tagEn": "Gold",
+   "tagFr": "Or",
+   "source": "Investing.com",
+   "sourceEn": "Investing.com",
+   "sourceFr": "Investing.com",
+   "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3478230",
+   "publishedAt": "2026-12-28T01:38:58.000Z"
   }
  },
  "notesV": 5
