@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T12:12:31.892Z",
+ "generatedAt": "2026-12-29T15:07:55.818Z",
  "items": {
   "45648007": {
    "ar": "أسعار الذهب اليوم في مصر تواصل التراجع.. عيار 21 يخسر 20 جنيها ويسجل 5640 جنيها",
@@ -1898,6 +1898,23 @@
    "sourceFr": "Investing.com",
    "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3478860",
    "publishedAt": "2026-12-29T09:01:28.000Z"
+  },
+  "3aeb554f": {
+   "ar": "توقعات بصعود الذهب إلى 5,000 والفضة إلى 80 دولاراً في 2027.. بعد هبوط جديد",
+   "en": "Expectations for gold to rise to 5,000 and silver to 80 dollars in 2027... after a new decline",
+   "fr": "Les attentes pour l'or remontent à 5.000 et l'argent à 80 dollars en 2027... après une nouvelle baisse",
+   "noteAr": "تكلفة استخراج المعدن الخام وطاقتي الإنتاج تحددان السعر الأساسي بغض النظر عن الأرقام المتداولة.",
+   "noteEn": "Extraction costs and mine production capacities dictate the baseline metal value regardless of circulated targets.",
+   "noteFr": "Les coûts d'extraction et les capacités de production déterminent la valeur de base du métal.",
+   "noteSource": "ai",
+   "tagAr": "الذهب",
+   "tagEn": "Gold",
+   "tagFr": "Or",
+   "source": "Investing.com",
+   "sourceEn": "Investing.com",
+   "sourceFr": "Investing.com",
+   "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3478940",
+   "publishedAt": "2026-12-29T12:15:01.000Z"
   }
  },
  "notesV": 5
