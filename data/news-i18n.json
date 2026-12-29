@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T15:07:55.818Z",
+ "generatedAt": "2026-12-29T17:08:27.684Z",
  "items": {
   "45648007": {
    "ar": "أسعار الذهب اليوم في مصر تواصل التراجع.. عيار 21 يخسر 20 جنيها ويسجل 5640 جنيها",
@@ -1915,6 +1915,23 @@
    "sourceFr": "Investing.com",
    "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3478940",
    "publishedAt": "2026-12-29T12:15:01.000Z"
+  },
+  "3aeb3c4b": {
+   "ar": "سعر الذهب يهبط لأدنى مستوى في شهر مع صعود الدولار قبل محضر الفيدرالي",
+   "en": "The price of gold falls to its lowest level in a month with the rise of the dollar ahead of the Federal Reserve’s minutes",
+   "fr": "Le prix de l’or tombe à son plus bas niveau depuis un mois avec la hausse du dollar avant les minutes de la Réserve fédérale",
+   "noteAr": "قوة العملة الأمريكية ترفع تكلفة المعدن الأصفر للمشترين بالعملات الأخرى وتضغط على مستويات الطلب الفعلي.",
+   "noteEn": "The strength of the American currency increases the cost of the precious metal for holders of other monies.",
+   "noteFr": "La force de la devise américaine renchérit le métal jaune pour les acheteurs utilisant d'autres monnaies.",
+   "noteSource": "ai",
+   "tagAr": "الذهب",
+   "tagEn": "Gold",
+   "tagFr": "Or",
+   "source": "Investing.com",
+   "sourceEn": "Investing.com",
+   "sourceFr": "Investing.com",
+   "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3478786",
+   "publishedAt": "2026-12-29T16:23:18.000Z"
   }
  },
  "notesV": 5
