@@ -438,7 +438,7 @@
   <div class="compare-table-wrap"><table class="compare-table"><thead><tr><th>Karat</th><th>Gram price</th><th>Difference from 24K</th><th>Difference</th></tr></thead><tbody><tr data-k="24"><td>24</td><td class="n">81.823 JOD</td><td class="n">—</td><td>—</td></tr><tr data-k="22"><td>22</td><td class="n">75.004 JOD</td><td class="n"><bdi dir="ltr">−6.819</bdi></td><td><bdi dir="ltr">−8.33%</bdi></td></tr><tr data-k="21"><td>21</td><td class="n">71.595 JOD</td><td class="n"><bdi dir="ltr">−10.228</bdi></td><td><bdi dir="ltr">−12.50%</bdi></td></tr><tr data-k="18"><td>18</td><td class="n">61.367 JOD</td><td class="n"><bdi dir="ltr">−20.456</bdi></td><td><bdi dir="ltr">−25.00%</bdi></td></tr></tbody></table></div>
   <p>The difference between karats is a purity difference only: a 21K gram is <bdi class="ay-kdiff" data-diff="24-21">10.228 JOD</bdi> cheaper than 24K, and an 18K gram is <bdi class="ay-kdiff" data-diff="21-18">10.228 JOD</bdi> cheaper than 21K. Any further difference on a jeweller’s invoice is workmanship, hallmarking and tax, not gold value.</p>
   <h2>The gram in dollars</h2>
-  <p>A 24K gram is worth 115.41 dollars: the ounce price ($3,589.52) divided by 31.1034768 grams and multiplied by the exchange rate (0.7090). Because every price here is built from the same world price, no gap appears between one Arab market and another except through the exchange rate; the difference you actually pay at a jeweller is workmanship and tax, which sit outside these figures.</p>
+  <p>A 24K gram is worth 115.41 dollars: the ounce price ($3,589.52) divided by 31.1034768 grams. Because every price here is built from the same world price, no gap appears between one Arab market and another except through the exchange rate; the difference you actually pay at a jeweller is workmanship and tax, which sit outside these figures.</p>
   <p><a href="/en/gold-price/">Gold prices in every market we track</a> · <a href="/en/gold-price/jordan/#calculators">Calculators for Jordan</a></p>
 </section>
 <!--ay-insights:end-->
@@ -1516,13 +1516,15 @@
       n.unit.textContent = (state.showManufacturing ? 'per gram · incl. making charge and tax · ' : 'per gram · raw, no making charge · ') + k.purity + '\u00A0purity';
       n.sell.textContent = '≈ ' + fmtMoney(gram*(1-(c.bidSpread||.02)), c) + ' ' + c.symbol;
       n.buy.textContent = '≈ ' + fmtMoney(gram*(1+(c.retail ?? (c.manuf||0)*(1+(c.tax||0)))), c) + ' ' + c.symbol;
+      const buyLabels = { ar:['سعر الصاغة بدون مصنعية','الشراء من التاجر'], en:['Shop price, excl. making','Buy from dealer'], fr:['Prix boutique, hors façon','Achat chez le négociant'] }[(document.documentElement.lang||'ar').slice(0,2)];
+      if (buyLabels && n.buy.previousElementSibling) n.buy.previousElementSibling.textContent = buyLabels[c.retail ? 0 : 1];
     });
 
     const silverGram = market.silverOz / GRAM_PER_OZ * rate;
-    el('silverGram').textContent = fmtMoney(silverGram, c);
+    el('silverGram').textContent = fmtMoney(silverGram*0.999, c);
     el('silverUnit').textContent = c.symbol + ' للجرام · خام بدون مصنعية · نقاء 99.9%';
     el('silverOz').textContent = fmtMoney(market.silverOz * rate, c) + ' ' + c.symbol;
-    el('silverKilo').textContent = fmtMoney(silverGram*1000, c) + ' ' + c.symbol;
+    el('silverKilo').textContent = fmtMoney(silverGram*0.999*1000, c) + ' ' + c.symbol;
 
     el('fxBig').textContent = fmtRate(rate) + ' ' + c.symbol;
     el('fx100').textContent = fmtMoney(rate*100, c) + ' ' + c.symbol;

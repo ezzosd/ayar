@@ -73,15 +73,15 @@ const numInput = (v, d) => Number(v).toFixed(d); // number inputs need a dot and
 const fmtL = (L, v, d) => new Intl.NumberFormat(L === 'ar' ? 'en-US' : LOCALE[L], { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
 const dateL = (L, iso) => new Intl.DateTimeFormat(LOCALE[L], { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' }).format(new Date(iso + 'T12:00:00Z'));
 const LOC = {
-  ar: { prefix: '', label: 'عيار', pop: 'الأكثر تداولاً', unit: p => `للجرام · خام بدون مصنعية · نقاء\u00A0${p}`, sell: 'البيع للتاجر', buy: 'الشراء من التاجر',
+  ar: { prefix: '', label: 'عيار', pop: 'الأكثر تداولاً', unit: p => `للجرام · خام بدون مصنعية · نقاء\u00A0${p}`, sell: 'البيع للتاجر', buy: 'الشراء من التاجر', buyMarket: 'سعر الصاغة بدون مصنعية',
     fx: '<b>تنبيه حول سعر الصرف:</b> الأسعار هنا محسوبة بسعر الصرف المرجعي لمصدر بيانات عيار، وليست بسعر السوق الموازية. قد يكون سعر السوق الموازية أعلى، فيختلف سعر الذهب الفعلي عن هذه الأرقام.',
     note: (n, d, t, g21, g24, g18, extra) => `أسعار ${n} بتاريخ ${d} (وقت السعر من المصدر ${t} بتوقيت القاهرة): جرام الذهب عيار 21 = ${g21}، وعيار 24 = ${g24}، وعيار 18 = ${g18}.${extra.auto ? ' تتحدث الأرقام تلقائيًا فور تحميل الصفحة.' : ''}${extra.link ? ` <a href="${extra.link}">${extra.linkText(n)}</a>` : ''}`,
     arch: n => `أسعار الذهب في ${n} يومًا بيوم`, home: 'أسعار الذهب في مصر' },
-  en: { prefix: '/en', label: 'Karat', pop: 'Most popular', unit: p => `per gram · raw, no making charge · ${p}\u00A0purity`, sell: 'Sell to dealer', buy: 'Buy from dealer',
+  en: { prefix: '/en', label: 'Karat', pop: 'Most popular', unit: p => `per gram · raw, no making charge · ${p}\u00A0purity`, sell: 'Sell to dealer', buy: 'Buy from dealer', buyMarket: 'Shop price, excl. making',
     fx: '<b>Note on the exchange rate:</b> Prices here are calculated at the reference exchange rate used by Ayar’s data source, not the parallel-market rate. The parallel-market rate may be higher, so the actual gold price can differ from these figures.',
     note: (n, d, t, g21, g24, g18, extra) => `${n} prices on ${d} (source price time ${t} Cairo time): 21K gold per gram = ${g21}, 24K = ${g24}, 18K = ${g18}.${extra.auto ? ' Figures update automatically once the page loads.' : ''}${extra.link ? ` <a href="${extra.link}">${extra.linkText(n)}</a>` : ''}`,
     arch: n => `${n} gold prices day by day`, home: 'Gold prices in Egypt' },
-  fr: { prefix: '/fr', label: 'Carat', pop: 'Le plus courant', unit: p => `par gramme · brut, sans façon · pureté\u00A0${p}`, sell: 'Vente au négociant', buy: 'Achat chez le négociant',
+  fr: { prefix: '/fr', label: 'Carat', pop: 'Le plus courant', unit: p => `par gramme · brut, sans façon · pureté\u00A0${p}`, sell: 'Vente au négociant', buy: 'Achat chez le négociant', buyMarket: 'Prix boutique, hors façon',
     fx: '<b>Remarque sur le taux de change :</b> les prix sont calculés au taux de change de référence de la source de données d’Ayar, et non au taux du marché parallèle. Ce dernier peut être plus élevé ; le prix réel de l’or peut donc différer de ces chiffres.',
     note: (n, d, t, g21, g24, g18, extra) => `Prix de l’or – ${n}, le ${d} (heure du cours à la source ${t}, heure du Caire) : gramme d’or 21 carats = ${g21}, 24 carats = ${g24}, 18 carats = ${g18}.${extra.auto ? ' Les chiffres se mettent à jour automatiquement au chargement de la page.' : ''}${extra.link ? ` <a href="${extra.link}">${extra.linkText(n)}</a>` : ''}`,
     arch: n => `Prix de l’or – ${n}, jour après jour`, home: 'Prix de l’or en Égypte' },
@@ -126,7 +126,7 @@ function karatCards(f, c, L = 'ar') {
         <p class="price">${fmtL(L, gram, c.dec)}</p><p class="unit">${T.unit(k.purity)}</p>
         <div class="bid-ask">
           <div class="bid-ask-row sell"><span>${T.sell}</span><strong class="v-sell">≈ ${fmtL(L, sell, c.dec)} ${symL(L, c)}</strong></div>
-          <div class="bid-ask-row buy"><span>${T.buy}</span><strong class="v-buy">≈ ${fmtL(L, buy, c.dec)} ${symL(L, c)}</strong></div>
+          <div class="bid-ask-row buy"><span>${c.retail ? T.buyMarket : T.buy}</span><strong class="v-buy">≈ ${fmtL(L, buy, c.dec)} ${symL(L, c)}</strong></div>
         </div>
       </article>`;
   }).join('');
@@ -365,10 +365,10 @@ function replaceIdText(html, id, value) {
       html = html.replace(emptyGrid, filledGrid);
     }
 
-    html = replaceIdText(html, 'silverGram', fmt(silverGram999, c.dec));
+    html = replaceIdText(html, 'silverGram', fmt(silverGram999 * 0.999, c.dec));
     html = replaceIdText(html, 'silverUnit', 'ج.م للجرام · نقاء 99.9%');
     html = replaceIdText(html, 'silverOz', fmt(silverOzLocal, c.dec) + ' ج.م');
-    html = replaceIdText(html, 'silverKilo', fmt(silverGram999 * 1000, c.dec) + ' ج.م');
+    html = replaceIdText(html, 'silverKilo', fmt(silverGram999 * 0.999 * 1000, c.dec) + ' ج.م');
 
     // The homepage's server-rendered default market is Egypt; live JS switches to the visitor's market.
     html = replaceIdText(html, 'fxBig', fmt(rate, 2) + ' ج.م');
@@ -753,9 +753,9 @@ function countryInsights(c, slug, hist, days, L = 'ar') {
   }[L];
 
   const usdPara = {
-    ar: `جرام عيار 24 يساوي ${fmtL(L, usdGram, 2)} دولار، وهو سعر الأونصة ($${fmtL(L, h.xau, 2)}) مقسومًا على 31.1034768 جرامًا ومضروبًا في سعر الصرف (${fmtL(L, rate, rd)}). لأن كل الأسعار هنا مبنية على السعر العالمي نفسه، لا يظهر فرق بين سوق عربي وآخر إلا من سعر الصرف؛ فرق السعر الحقيقي عند الصاغة هو المصنعية والضريبة، وهي خارج هذه الأرقام.`,
-    en: `A 24K gram is worth ${fmtL(L, usdGram, 2)} dollars: the ounce price ($${fmtL(L, h.xau, 2)}) divided by 31.1034768 grams and multiplied by the exchange rate (${fmtL(L, rate, rd)}). Because every price here is built from the same world price, no gap appears between one Arab market and another except through the exchange rate; the difference you actually pay at a jeweller is workmanship and tax, which sit outside these figures.`,
-    fr: `Un gramme 24 carats vaut ${fmtL(L, usdGram, 2)} dollars : le prix de l’once ($${fmtL(L, h.xau, 2)}) divisé par 31,1034768 grammes et multiplié par le taux de change (${fmtL(L, rate, rd)}). Tous les prix ici partant du même cours mondial, aucun écart n’apparaît entre un marché arabe et un autre sauf par le taux de change ; ce que vous payez réellement chez un bijoutier, ce sont la façon et les taxes, qui restent hors de ces chiffres.`,
+    ar: `جرام عيار 24 يساوي ${fmtL(L, usdGram, 2)} دولار، وهو سعر الأونصة ($${fmtL(L, h.xau, 2)}) مقسومًا على 31.1034768 جرامًا. لأن كل الأسعار هنا مبنية على السعر العالمي نفسه، لا يظهر فرق بين سوق عربي وآخر إلا من سعر الصرف؛ فرق السعر الحقيقي عند الصاغة هو المصنعية والضريبة، وهي خارج هذه الأرقام.`,
+    en: `A 24K gram is worth ${fmtL(L, usdGram, 2)} dollars: the ounce price ($${fmtL(L, h.xau, 2)}) divided by 31.1034768 grams. Because every price here is built from the same world price, no gap appears between one Arab market and another except through the exchange rate; the difference you actually pay at a jeweller is workmanship and tax, which sit outside these figures.`,
+    fr: `Un gramme 24 carats vaut ${fmtL(L, usdGram, 2)} dollars : le prix de l’once ($${fmtL(L, h.xau, 2)}) divisé par 31,1034768 grammes. Tous les prix ici partant du même cours mondial, aucun écart n’apparaît entre un marché arabe et un autre sauf par le taux de change ; ce que vous payez réellement chez un bijoutier, ce sont la façon et les taxes, qui restent hors de ces chiffres.`,
   }[L];
 
   return `<!--ay-insights:start-->

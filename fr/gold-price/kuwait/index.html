@@ -438,7 +438,7 @@
   <div class="compare-table-wrap"><table class="compare-table"><thead><tr><th>Carat</th><th>Prix du gramme</th><th>Écart avec 24 carats</th><th>Écart</th></tr></thead><tbody><tr data-k="24"><td>24</td><td class="n">36,036 KWD</td><td class="n">—</td><td>—</td></tr><tr data-k="22"><td>22</td><td class="n">33,033 KWD</td><td class="n"><bdi dir="ltr">−3,003</bdi></td><td><bdi dir="ltr">−8,33%</bdi></td></tr><tr data-k="21"><td>21</td><td class="n">31,531 KWD</td><td class="n"><bdi dir="ltr">−4,504</bdi></td><td><bdi dir="ltr">−12,50%</bdi></td></tr><tr data-k="18"><td>18</td><td class="n">27,027 KWD</td><td class="n"><bdi dir="ltr">−9,009</bdi></td><td><bdi dir="ltr">−25,00%</bdi></td></tr></tbody></table></div>
   <p>L’écart entre les carats n’est qu’une différence de pureté : le gramme 21 carats coûte <bdi class="ay-kdiff" data-diff="24-21">4,504 KWD</bdi> de moins que le 24 carats, et le 18 carats <bdi class="ay-kdiff" data-diff="21-18">4,504 KWD</bdi> de moins que le 21 carats. Tout écart supplémentaire sur une facture de bijoutier correspond à la façon, au poinçon et aux taxes, pas à la valeur de l’or.</p>
   <h2>Le gramme en dollars</h2>
-  <p>Un gramme 24 carats vaut 115,39 dollars : le prix de l’once ($3 589,52) divisé par 31,1034768 grammes et multiplié par le taux de change (0,3123). Tous les prix ici partant du même cours mondial, aucun écart n’apparaît entre un marché arabe et un autre sauf par le taux de change ; ce que vous payez réellement chez un bijoutier, ce sont la façon et les taxes, qui restent hors de ces chiffres.</p>
+  <p>Un gramme 24 carats vaut 115,39 dollars : le prix de l’once ($3 589,52) divisé par 31,1034768 grammes. Tous les prix ici partant du même cours mondial, aucun écart n’apparaît entre un marché arabe et un autre sauf par le taux de change ; ce que vous payez réellement chez un bijoutier, ce sont la façon et les taxes, qui restent hors de ces chiffres.</p>
   <p><a href="/fr/gold-price/">Les prix de l’or dans tous nos marchés</a> · <a href="/fr/gold-price/kuwait/#calculators">Calculateurs pour Koweït</a></p>
 </section>
 <!--ay-insights:end-->
@@ -1516,13 +1516,15 @@
       n.unit.textContent = (state.showManufacturing ? 'par gramme · façon et taxe comprises · pureté\u00A0' : 'par gramme · brut, sans façon · pureté\u00A0') + k.purity;
       n.sell.textContent = '≈ ' + fmtMoney(gram*(1-(c.bidSpread||.02)), c) + ' ' + c.symbol;
       n.buy.textContent = '≈ ' + fmtMoney(gram*(1+(c.retail ?? (c.manuf||0)*(1+(c.tax||0)))), c) + ' ' + c.symbol;
+      const buyLabels = { ar:['سعر الصاغة بدون مصنعية','الشراء من التاجر'], en:['Shop price, excl. making','Buy from dealer'], fr:['Prix boutique, hors façon','Achat chez le négociant'] }[(document.documentElement.lang||'ar').slice(0,2)];
+      if (buyLabels && n.buy.previousElementSibling) n.buy.previousElementSibling.textContent = buyLabels[c.retail ? 0 : 1];
     });
 
     const silverGram = market.silverOz / GRAM_PER_OZ * rate;
-    el('silverGram').textContent = fmtMoney(silverGram, c);
+    el('silverGram').textContent = fmtMoney(silverGram*0.999, c);
     el('silverUnit').textContent = c.symbol + ' للجرام · خام بدون مصنعية · نقاء 99.9%';
     el('silverOz').textContent = fmtMoney(market.silverOz * rate, c) + ' ' + c.symbol;
-    el('silverKilo').textContent = fmtMoney(silverGram*1000, c) + ' ' + c.symbol;
+    el('silverKilo').textContent = fmtMoney(silverGram*0.999*1000, c) + ' ' + c.symbol;
 
     el('fxBig').textContent = fmtRate(rate) + ' ' + c.symbol;
     el('fx100').textContent = fmtMoney(rate*100, c) + ' ' + c.symbol;

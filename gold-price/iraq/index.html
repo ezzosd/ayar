@@ -408,7 +408,7 @@
   <div class="compare-table-wrap"><table class="compare-table"><thead><tr><th>العيار</th><th>سعر الجرام</th><th>الفرق عن عيار 24</th><th>نسبة الفرق</th></tr></thead><tbody><tr data-k="24"><td>24</td><td class="n">174,587 د.ع</td><td class="n">—</td><td>—</td></tr><tr data-k="22"><td>22</td><td class="n">160,038 د.ع</td><td class="n"><bdi dir="ltr">−14,549</bdi></td><td><bdi dir="ltr">−8.33%</bdi></td></tr><tr data-k="21"><td>21</td><td class="n">152,764 د.ع</td><td class="n"><bdi dir="ltr">−21,823</bdi></td><td><bdi dir="ltr">−12.50%</bdi></td></tr><tr data-k="18"><td>18</td><td class="n">130,940 د.ع</td><td class="n"><bdi dir="ltr">−43,647</bdi></td><td><bdi dir="ltr">−25.00%</bdi></td></tr></tbody></table></div>
   <p>الفرق بين العيارات فرق نقاء فقط: عيار 21 أرخص من عيار 24 بـ <bdi class="ay-kdiff" data-diff="24-21">21,823 د.ع</bdi> للجرام، وعيار 18 أرخص من عيار 21 بـ <bdi class="ay-kdiff" data-diff="21-18">21,823 د.ع</bdi>. أي فرق إضافي في فاتورة الصاغة هو مصنعية ودمغة وضرائب، وليست قيمة ذهب.</p>
   <h2>الجرام بالدولار</h2>
-  <p>جرام عيار 24 يساوي 115.41 دولار، وهو سعر الأونصة ($3,589.52) مقسومًا على 31.1034768 جرامًا ومضروبًا في سعر الصرف (1,512.81). لأن كل الأسعار هنا مبنية على السعر العالمي نفسه، لا يظهر فرق بين سوق عربي وآخر إلا من سعر الصرف؛ فرق السعر الحقيقي عند الصاغة هو المصنعية والضريبة، وهي خارج هذه الأرقام.</p>
+  <p>جرام عيار 24 يساوي 115.41 دولار، وهو سعر الأونصة ($3,589.52) مقسومًا على 31.1034768 جرامًا. لأن كل الأسعار هنا مبنية على السعر العالمي نفسه، لا يظهر فرق بين سوق عربي وآخر إلا من سعر الصرف؛ فرق السعر الحقيقي عند الصاغة هو المصنعية والضريبة، وهي خارج هذه الأرقام.</p>
   <p><a href="/gold-price/iraq/archive/">أرشيف العراق يومًا بيوم</a> · <a href="/gold-price/iraq/">السعر الحي في العراق</a> · <a href="/news/">أخبار الذهب والعملات</a></p>
 </section>
 <!--ay-insights:end-->
@@ -1507,13 +1507,15 @@
       n.unit.textContent = (state.showManufacturing ? 'للجرام · شامل المصنعية والضريبة · نقاء\u00A0' : 'للجرام · خام بدون مصنعية · نقاء\u00A0') + k.purity;
       n.sell.textContent = '≈ ' + fmtMoney(gram*(1-(c.bidSpread||.02)), c) + ' ' + c.symbol;
       n.buy.textContent = '≈ ' + fmtMoney(gram*(1+(c.retail ?? (c.manuf||0)*(1+(c.tax||0)))), c) + ' ' + c.symbol;
+      const buyLabels = { ar:['سعر الصاغة بدون مصنعية','الشراء من التاجر'], en:['Shop price, excl. making','Buy from dealer'], fr:['Prix boutique, hors façon','Achat chez le négociant'] }[(document.documentElement.lang||'ar').slice(0,2)];
+      if (buyLabels && n.buy.previousElementSibling) n.buy.previousElementSibling.textContent = buyLabels[c.retail ? 0 : 1];
     });
 
     const silverGram = market.silverOz / GRAM_PER_OZ * rate;
-    el('silverGram').textContent = fmtMoney(silverGram, c);
+    el('silverGram').textContent = fmtMoney(silverGram*0.999, c);
     el('silverUnit').textContent = c.symbol + ' للجرام · خام بدون مصنعية · نقاء 99.9%';
     el('silverOz').textContent = fmtMoney(market.silverOz * rate, c) + ' ' + c.symbol;
-    el('silverKilo').textContent = fmtMoney(silverGram*1000, c) + ' ' + c.symbol;
+    el('silverKilo').textContent = fmtMoney(silverGram*0.999*1000, c) + ' ' + c.symbol;
 
     el('fxBig').textContent = fmtRate(rate) + ' ' + c.symbol;
     el('fx100').textContent = fmtMoney(rate*100, c) + ' ' + c.symbol;
