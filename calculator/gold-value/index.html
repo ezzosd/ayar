@@ -25,7 +25,7 @@
 <h2>احسب قيمة الذهب</h2>
 <div class="row"><div><label for="vWeight">الوزن بالجرام</label><input id="vWeight" type="number" inputmode="decimal" min="0" step="0.01" value="10"></div>
 <div><label for="vKarat">العيار</label><select id="vKarat"><option value="24">24</option><option value="22">22</option><option value="21" selected>21</option><option value="18">18</option><option value="14">14</option></select></div></div>
-<label for="vPrice">سعر جرام الخام بعملتك</label><input id="vPrice" type="number" inputmode="decimal" min="0" step="0.01" value="">
+<label for="vPrice">سعر جرام الخام بعملتك (يُملأ تلقائياً بالجنيه المصري وفق العيار المختار)</label><input id="vPrice" type="number" inputmode="decimal" min="0" step="0.01" value="">
 <p class="hintline" id="vHint">لو السعر فاضي، بنجيبه من نفس مصدر أسعار عيار تلقائيًا لعيار 21 في مصر — ويمكنك تعديله.</p>
 <div class="out"><span>قيمة المعدن الخام</span><strong id="vOut">—</strong><small id="vSub">—</small></div>
 </section>
@@ -45,16 +45,24 @@ if(window.__ayFill)window.__ayFill();}).catch(function(){});})();
 
 (function(){
  var w=document.getElementById('vWeight'),k=document.getElementById('vKarat'),p=document.getElementById('vPrice'),
-     o=document.getElementById('vOut'),s=document.getElementById('vSub');
+     o=document.getElementById('vOut'),s=document.getElementById('vSub'),autoPrice=true;
  function calc(){
   var g=parseFloat(w.value)||0,kk=parseFloat(k.value)||21,pp=parseFloat(p.value)||0;
   if(!(g>0&&pp>0)){o.textContent='—';s.textContent='—';return;}
   var v=g*pp;
   o.textContent=v.toLocaleString('en-US',{maximumFractionDigits:2});
-  s.textContent='الوزن '+g+' جرام × سعر الجرام · يعادل '+ (g*kk/24).toFixed(2)+' جرام ذهب خالص (24).';
+  s.textContent='الوزن '+g+' جرام × سعر جرام عيار '+kk+' · يعادل '+ (g*kk/24).toFixed(2)+' جرام ذهب خالص (24).';
  }
- window.__ayFill=function(){ if(!p.value&&window.AY_PP)p.value=window.AY_PP(21).toFixed(2); calc(); };
- [w,k,p].forEach(function(el){el.addEventListener('input',calc);el.addEventListener('change',calc);});
+ function fillPrice(){
+  if(autoPrice&&window.AY_PP)p.value=window.AY_PP(parseFloat(k.value)||21).toFixed(2);
+  calc();
+ }
+ window.__ayFill=fillPrice;
+ w.addEventListener('input',calc);
+ k.addEventListener('input',calc);
+ k.addEventListener('change',fillPrice);
+ p.addEventListener('input',function(){autoPrice=false;calc();});
+ p.addEventListener('change',function(){autoPrice=false;calc();});
  calc();
 })();
 </script>
