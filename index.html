@@ -803,7 +803,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p><strong>تنبيه مهم:</strong> الأسعار المعروضة استرشادية ومحسوبة من أسعار المعادن العالمية وسعر الصرف، ولا تشمل بالضرورة المصنعية أو الضرائب أو هامش التاجر الفعلي. قد تتأخر البيانات أو تتوقف عند تعذّر المصدر؛ راجع حالة التحديث ووقته قبل اتخاذ قرار شراء أو بيع.</p><p>مصادر الأسعار والتاريخ والأخبار قد تتغير حسب توافر الخدمات الخارجية، ولا يضمن الموقع استمرار أي مصدر دون انقطاع.</p>
     <nav class="footer-pages" aria-label="روابط معلومات الموقع"><a href="/about.html">من نحن</a> · <a href="/privacy.html">سياسة الخصوصية</a> · <a href="/disclaimer.html">إخلاء المسؤولية</a> · <a href="/terms.html">شروط الاستخدام</a> · <a href="/contact.html">اتصل بنا</a></nav>
     <p>© <span id="year"></span> عيار — جميع الحقوق محفوظة</p>
-  </footer>
+  
+<div class="ayar-fx-attribution" style="max-width:1120px;margin:18px auto 8px;padding:0 16px;text-align:center;font:11px/1.6 Arial,sans-serif;color:#8a93a9">أسعار الصرف المرجعية: <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Rates By Exchange Rate API</a></div>
+</footer>
 </main>
 <noscript><p class="noscript">يرجى تفعيل JavaScript.</p></noscript>
 <script>
@@ -1994,7 +1996,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         layout:{ background:{color:'transparent'}, textColor:'#8a93a9', fontFamily:'Cairo,sans-serif', fontSize:11 },
         grid:{ vertLines:{color:'rgba(36,42,61,.5)'}, horzLines:{color:'rgba(36,42,61,.5)'} },
         rightPriceScale:{ borderColor:'rgba(36,42,61,.8)' },
-        timeScale:{ borderColor:'rgba(36,42,61,.8)', timeVisible:true },
+        timeScale:{ borderColor:'rgba(36,42,61,.8)', timeVisible:true, fixLeftEdge:true, fixRightEdge:true },
         crosshair:{ mode: LightweightCharts.CrosshairMode.Normal }
       });
       goldChartSeries = goldChartInst.addAreaSeries({ lineColor:'#e9b949', topColor:'rgba(233,185,73,.35)', bottomColor:'rgba(233,185,73,.02)', lineWidth:2 });
@@ -2011,7 +2013,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         layout:{ background:{color:'transparent'}, textColor:'#8a93a9', fontFamily:'Cairo,sans-serif', fontSize:11 },
         grid:{ vertLines:{color:'rgba(36,42,61,.5)'}, horzLines:{color:'rgba(36,42,61,.5)'} },
         rightPriceScale:{ borderColor:'rgba(36,42,61,.8)' },
-        timeScale:{ borderColor:'rgba(36,42,61,.8)', timeVisible:true },
+        timeScale:{ borderColor:'rgba(36,42,61,.8)', timeVisible:true, fixLeftEdge:true, fixRightEdge:true },
         crosshair:{ mode: LightweightCharts.CrosshairMode.Normal }
       });
       silverChartSeries = silverChartInst.addAreaSeries({ lineColor:'#c9d1e3', topColor:'rgba(201,209,227,.30)', bottomColor:'rgba(201,209,227,.02)', lineWidth:2 });
@@ -2138,7 +2140,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       const pts = await fetchChartData(goldChartRange, false);
       const series = pts.map(p => ({ time:p.time, value:p.value*c.rate })).sort((a,b)=>a.time-b.time);
       goldChartSeries.setData(series);
-      goldChartInst.timeScale().fitContent();
+      goldChartInst.timeScale().fitContent(); requestAnimationFrame(() => goldChartInst && goldChartInst.timeScale().fitContent());
       load.classList.add('hidden');
       console.log('[ayar] ✅ Gold chart:', series.length);
     } catch (err) {
@@ -2162,7 +2164,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       const pts = await fetchChartData(silverChartRange, true);
       const series = pts.map(p => ({ time:p.time, value:p.value*c.rate })).sort((a,b)=>a.time-b.time);
       silverChartSeries.setData(series);
-      silverChartInst.timeScale().fitContent();
+      silverChartInst.timeScale().fitContent(); requestAnimationFrame(() => silverChartInst && silverChartInst.timeScale().fitContent());
       load.classList.add('hidden');
       console.log('[ayar] ✅ Silver chart:', series.length);
     } catch (err) {
@@ -2356,7 +2358,7 @@ if ('serviceWorker' in navigator) {
 
 <script src="/assets/i18n.js" defer></script>
 
-<div class="ayar-fx-attribution" style="max-width:1120px;margin:18px auto 8px;padding:0 16px;text-align:center;font:11px/1.6 Arial,sans-serif;color:#8a93a9">أسعار الصرف المرجعية: <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Rates By Exchange Rate API</a></div>
+
 
 <nav id="ayar-social-float" class="ayar-social-float" aria-label="تابع عيار">
   <a class="ayar-social-link ayar-social-telegram" href="https://t.me/AyarPricesBot" target="_blank" rel="noopener noreferrer" aria-label="افتح بوت عيار على تيليجرام">
@@ -2372,7 +2374,7 @@ if ('serviceWorker' in navigator) {
 <script id="ayar-theme-controller">(function(){var K='ayar-theme';function get(){try{return localStorage.getItem(K)==='light'?'light':'dark'}catch(e){return'dark'}}function labels(){var l=(document.documentElement.lang||'ar').slice(0,2);return l==='en'?['☀️ Day mode','🌙 Night mode']:l==='fr'?['☀️ Mode jour','🌙 Mode nuit']:['☀️ الوضع النهاري','🌙 الوضع الليلي']}function paint(t){document.documentElement.setAttribute('data-theme',t);var b=document.getElementById('themeToggle');if(b){b.textContent=labels()[t==='dark'?0:1];b.setAttribute('aria-pressed',String(t==='light'));b.type='button'}var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='light'?'#f5f7fb':'#0a0b0f'}paint(get());document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#themeToggle');if(!b)return;e.preventDefault();e.stopPropagation();var t=get()==='dark'?'light':'dark';try{localStorage.setItem(K,t)}catch(x){}paint(t)},true);window.addEventListener('pageshow',function(){paint(get())})})();</script>
 
 <script src="/assets/ayar-price-status.js" defer></script>
-<style id="ayar-float-mobile-fix">.ayar-social-float{bottom:14px;gap:8px;opacity:0;pointer-events:none;transition:opacity .25s ease}@media(min-width:481px){.ayar-social-float{flex-direction:row}}.ayar-social-float.is-visible{opacity:1;pointer-events:auto}body{padding-bottom:78px}@media(min-width:769px){.chips{flex-wrap:wrap;overflow-x:visible;padding-bottom:4px}}.footer-pages{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.footer-pages a{color:var(--gold-soft,#e9b949);text-decoration:none}.footer-pages a:hover{text-decoration:underline}</style>
+<style id="ayar-float-mobile-fix">.ayar-social-float{bottom:14px;gap:8px;opacity:0;pointer-events:none;transition:opacity .25s ease}@media(min-width:481px){.ayar-social-float{flex-direction:row}}.ayar-social-float.is-visible{opacity:1;pointer-events:auto}body{padding-bottom:78px}.footer-pages{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.footer-pages a{color:var(--gold-soft,#e9b949);text-decoration:none}.footer-pages a:hover{text-decoration:underline}</style>
 <script id="ayar-float-reveal">(function(){
   var f = document.querySelector('.ayar-social-float');
   if (!f) return;
