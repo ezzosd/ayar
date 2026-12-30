@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T06:01:32.170Z",
+ "generatedAt": "2026-12-30T09:07:56.931Z",
  "items": {
   "45648007": {
    "ar": "أسعار الذهب اليوم في مصر تواصل التراجع.. عيار 21 يخسر 20 جنيها ويسجل 5640 جنيها",
@@ -1983,6 +1983,23 @@
    "sourceFr": "Investing.com",
    "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3479335",
    "publishedAt": "2026-12-30T05:01:39.000Z"
+  },
+  "3aecbf4e": {
+   "ar": "سعر الذهب اليوم في الكويت: عيار 21 عند 31.35 دينار قبل محضر الفيدرالي",
+   "en": "Today's gold price in Kuwait: 21 karat at 31.35 dinars before the Federal Reserve minutes",
+   "fr": "Prix ​​de l'or aujourd'hui au Koweït : 21 carats à 31,35 dinars avant le procès-verbal de la Réserve fédérale",
+   "noteAr": "سيولة السيولة النقدية المتاحة وحجم الشراء اليومي يحددان تسعير الذهب المحلي بمعزل عن التغيرات الخارجية.",
+   "noteEn": "Local liquidity levels and daily purchasing volume determine the domestic gold pricing independently of external shifts.",
+   "noteFr": "Les niveaux de liquidité locale et le volume d'achat quotidien déterminent la tarification de l'or indépendamment des variations.",
+   "noteSource": "ai",
+   "tagAr": "الذهب",
+   "tagEn": "Gold",
+   "tagFr": "Or",
+   "source": "Investing.com",
+   "sourceEn": "Investing.com",
+   "sourceFr": "Investing.com",
+   "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3479379",
+   "publishedAt": "2026-12-30T08:12:08.000Z"
   }
  },
  "notesV": 5
