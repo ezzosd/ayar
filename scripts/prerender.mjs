@@ -901,6 +901,9 @@ const stripAds = (h) => h.replace(/<!--ay-ad:(top|mid|bottom):start-->[\s\S]*?<!
 
 function injectAds(html, rel) {
   let h = stripAds(html);
+  if (rel === '404.html' || rel === 'admin.html' || /<meta[^>]+name=["']robots["'][^>]+noindex/i.test(h)) {
+    return h.replace(AD_LOADER, '');
+  }
   if (/(^|\/)guides\/[^/]+\/index\.html$/.test(rel)) {
     let n = 0, at = 0, m;
     const re = /<\/h2>/gi;
