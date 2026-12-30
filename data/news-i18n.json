@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T03:07:52.624Z",
+ "generatedAt": "2026-12-30T06:01:32.170Z",
  "items": {
   "45648007": {
    "ar": "أسعار الذهب اليوم في مصر تواصل التراجع.. عيار 21 يخسر 20 جنيها ويسجل 5640 جنيها",
@@ -1949,6 +1949,40 @@
    "sourceFr": "Investing.com",
    "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3479302",
    "publishedAt": "2026-12-30T01:21:40.000Z"
+  },
+  "3aecbf24": {
+   "ar": "سعر الذهب بعد كسر 3,582 دولاراً: إليك مستويات الصعود والهبوط قبل محضر الفيدرالي",
+   "en": "Gold price after breaking $3,582: Here are the levels of ups and downs before the Fed’s minutes",
+   "fr": "Prix ​​de l’or après avoir franchi 3 582 $ : voici les niveaux de hauts et de bas avant les minutes de la Fed",
+   "noteAr": "محضر الفيدرالي يحدد توجهات السياسة النقدية، وعادة يتأثر سعر الذهب مباشرة بتوقعات أسعار الفائدة المقبلة.",
+   "noteEn": "The Fed minutes determine monetary policy directions, and gold prices typically react directly to upcoming interest rate expectations.",
+   "noteFr": "Le compte rendu de la Fed détermine les orientations de politique monétaire et influence directement les anticipations de taux.",
+   "noteSource": "ai",
+   "tagAr": "الذهب",
+   "tagEn": "Gold",
+   "tagFr": "Or",
+   "source": "Investing.com",
+   "sourceEn": "Investing.com",
+   "sourceFr": "Investing.com",
+   "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3479340",
+   "publishedAt": "2026-12-30T05:29:00.000Z"
+  },
+  "3aecbec6": {
+   "ar": "سعر الذهب اليوم: ما سعر جرام عيار 21 في مصر والسعودية؟ وتوقعات محضر الفيدرالي",
+   "en": "Gold price today: What is the price of a gram of 21 carat in Egypt and Saudi Arabia? And Fed minutes forecasts",
+   "fr": "Prix ​​de l’or aujourd’hui : quel est le prix d’un gramme de 21 carats en Egypte et en Arabie Saoudite ? Et les prévisions des minutes de la Fed",
+   "noteAr": "توجهات الفائدة تحدد تكلفة الاحتفاظ بالبدائل، وهو ما ينعكس مباشرة على حركة السيولة بين الأسواق والذهب.",
+   "noteEn": "Interest rate directions determine the holding cost of alternatives, directly reflecting on liquidity movements between markets and gold.",
+   "noteFr": "Les orientations des taux déterminent le coût de détention des alternatives, se reflétant directement sur les flux de liquidité.",
+   "noteSource": "ai",
+   "tagAr": "الذهب",
+   "tagEn": "Gold",
+   "tagFr": "Or",
+   "source": "Investing.com",
+   "sourceEn": "Investing.com",
+   "sourceFr": "Investing.com",
+   "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3479335",
+   "publishedAt": "2026-12-30T05:01:39.000Z"
   }
  },
  "notesV": 5
