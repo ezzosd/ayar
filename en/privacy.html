@@ -54,7 +54,7 @@
       <p>Ayar also measures site usage itself. Your browser may send the page path, the referrer and a random identifier kept for the browsing session, so we can understand visits to the site.</p>
 
       <h2>4a. What Your Browser Stores, in Detail</h2>
-      <p>The site creates no accounts and asks for no sign-up. Three items are stored locally in your browser: <code>ayar:cache-v5</code> for the last prices fetched, valid for two hours; <code>ayar:lastFetch-v5</code> for the time of that fetch; and <code>ayar:alerts-v1</code> for the price alerts you write yourself. All three stay in your browser, are never sent to our servers, and are removed when you clear site data in your browser settings. Alerts only run while the page is open, which is why the Telegram bot exists for anyone who wants a notice away from the site.</p>
+      <p>The site creates no accounts and asks for no sign-up. The site stores operational data and preferences locally in your browser. These include <code>ayar:cache-v5</code> for recently fetched metal prices (valid for two hours), <code>ayar:lastFetch-v5</code> for the last-fetch time, <code>ayar:alerts-v1</code> for alerts you create, and <code>ayar:country</code> and <code>ayar:language</code> for your country and language preferences, as well as temporary exchange-source data. The service worker also uses Cache Storage entries whose names begin with <code>ayar-static-</code> to keep selected files and pages available for offline fallback. This local storage does not create an account. You can clear it through your browser's site-data settings. Local page alerts run only while the page is open; Telegram alerts are provided separately by the bot service.</p>
 
       <h2>4b. Who Receives Requests From Your Browser</h2>
       <p>Opening a price page sends a request to <b>Cloudflare Workers</b> for metal and exchange-rate data, to <b>Google Fonts</b> for the Cairo typeface, to <b>unpkg</b> for the chart library when a chart is drawn, and to Ayar's own server to record an anonymous visit. Each of them receives what a browser normally sends: IP address, browser type and the page requested. None of them receives your email address or any figure you type into the calculators, because the whole calculation runs inside your browser.</p>
@@ -79,7 +79,7 @@
 
       <h2>11. Changes to This Policy</h2>
       <p>We may update this Privacy Policy from time to time to reflect changes to the website, the services we use or legal requirements. The revised version will be published on this page with an updated revision date.</p>
-      <p class="updated">Last updated: 21 December 2026.</p>
+      <p class="updated">Last updated: 30 December 2026.</p>
     </article>
   <!--ay-ad:bottom:start--><aside class="ay-ad" data-slot="bottom" aria-hidden="true" hidden><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9728671533248107" data-ad-format="auto" data-full-width-responsive="true"></ins></aside><!--ay-ad:bottom:end--><footer>
     <nav class="footer-pages" aria-label="Site information"><a href="/en/about.html">About us</a> · <a href="/en/privacy.html">Privacy policy</a> · <a href="/en/terms.html">Terms of use</a> · <a href="/en/disclaimer.html">Disclaimer</a> · <a href="/en/contact.html">Contact us</a></nav>
