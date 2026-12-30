@@ -1712,6 +1712,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     el('fxBig').textContent = fmtRate(rate) + ' ' + c.symbol;
     el('fx100').textContent = fmtMoney(rate*100, c) + ' ' + c.symbol;
     el('fxLocal').textContent = fmtRate(1/rate) + ' دولار';
+    const ml = document.querySelector('.ay-method-line');
+    if (ml) {
+      const bs = ml.querySelectorAll('b');
+      const l2 = (document.documentElement.lang || 'ar').slice(0, 2);
+      const usdWord = l2 === 'en' ? ' USD' : l2 === 'fr' ? ' USD' : ' دولار';
+      const perWord = l2 === 'en' ? ' per USD' : l2 === 'fr' ? ' par USD' : ' لكل دولار';
+      const rateDec = (c.cur === 'IQD' || c.cur === 'SDG') ? 0 : 2;
+      if (bs[0]) bs[0].textContent = nf(2, 2).format(market.goldOz) + usdWord;
+      if (bs[1]) bs[1].textContent = nf(rateDec, rateDec).format(rate) + ' ' + c.symbol + perWord;
+    }
 
     updateSilverGrid(c);
     updateSilverCalc(c);
@@ -2374,11 +2384,20 @@ if ('serviceWorker' in navigator) {
   var grid = document.getElementById('karatGrid');
   function upd(){
     var on = grid ? grid.getBoundingClientRect().bottom < 80 : window.scrollY > 620;
-    if (f) f.classList.toggle('is-visible', on);
+    var vh = window.innerHeight || 800;
+    var nearBottom = false;
+    document.querySelectorAll('footer,.ay-ad:not([hidden])').forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if (r.height > 0 && r.top < vh && r.bottom > vh - 130) nearBottom = true;
+    });
+    if (f) {
+      f.classList.toggle('is-visible', on && !nearBottom);
+      f.classList.toggle('ad-hide', nearBottom);
+    }
   }
   window.addEventListener('scroll', upd, { passive: true });
   window.addEventListener('resize', upd);
   upd();
 })();</script>
-<script src="/assets/ayar-ads.js" defer></script></body>
+<script src="/assets/ayar-ads.js" defer></script><style id="ayar-float-ad-guard">@media(max-width:1460px){.ayar-social-float a{width:40px;height:40px;padding:0;justify-content:center;border-radius:50%}.ayar-social-float a span{display:none}}.ayar-social-float.ad-hide{opacity:0!important;pointer-events:none!important;transition:opacity .2s ease}</style></body>
 </html>
