@@ -142,9 +142,9 @@ const FX_NOTE_SLUGS = new Set(['algeria']);
 // update time, and one plain sentence on why this figure sits slightly below shop prices.
 // It is rebuilt on every render so the rate and time always match the numbers above it.
 const METHOD_TXT = {
-  ar: (usd, rate, sym, when) => `سعر الأونصة العالمي: <b>${usd} دولار</b> · سعر الدولار المستخدم: <b>${rate} ${sym} لكل دولار</b> (سعر مرجعي رسمي) · آخر تحديث: ${when}. الفرق الطفيف بين رقم عيار وأسعار المحلات يرجع إلى سعر الدولار المستخدم (رسمي مقابل السوق) وإلى المصنعية، وليس إلى خطأ في الحساب.`,
-  en: (usd, rate, sym, when) => `Spot ounce: <b>$${usd}</b> · exchange rate used: <b>1 USD = ${rate} ${sym}</b> (official reference rate) · last update: ${when}. The small gap between Ayar's figure and shop prices comes from the exchange rate used (official vs market) and from making charges, not from a calculation error.`,
-  fr: (usd, rate, sym, when) => `Once spot : <b>${usd} $</b> · taux de change utilisé : <b>1 USD = ${rate} ${sym}</b> (taux de référence officiel) · dernière mise à jour : ${when}. Le léger écart entre le chiffre d’Ayar et les prix en boutique vient du taux de change utilisé (officiel ou marché) et des frais de façon, non d’une erreur de calcul.`,
+  ar: (usd, rate, sym, when) => `سعر الأونصة العالمي: <b>${usd} دولار</b> · سعر الدولار المستخدم: <b>${rate} ${sym} لكل دولار</b> (سعر مرجعي من مزود البيانات) · آخر تحديث: ${when}. قد يختلف السعر المحلي عن رقم عيار بسبب اختلاف سعر الصرف الذي يستخدمه التاجر عن السعر المرجعي، إضافة إلى المصنعية والضرائب والرسوم.`,
+  en: (usd, rate, sym, when) => `Spot ounce: <b>${usd}</b> · exchange rate used: <b>1 USD = ${rate} ${sym}</b> (data-provider reference rate) · last update: ${when}. Local shop prices may differ because a dealer may use a different exchange rate, and may add workmanship, taxes or other fees.`,
+  fr: (usd, rate, sym, when) => `Once spot : <b>${usd} $</b> · taux de change utilisé : <b>1 USD = ${rate} ${sym}</b> (taux de référence du fournisseur de données) · dernière mise à jour : ${when}. Les prix locaux peuvent différer, car un commerçant peut utiliser un autre taux de change et ajouter des frais de façon, des taxes ou d’autres frais.`,
 };
 function methodLine(L, c, f) {
   const T = METHOD_TXT[L] || METHOD_TXT.ar;
