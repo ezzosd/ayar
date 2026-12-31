@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import { siteSchemaBlock, FEED_LINK } from './site-schema.mjs';
 import { writeSitemap } from './sitemap.mjs';
 import { ARCHIVE_INTROS } from './archive-intros.mjs';
+import { readParallelRates } from './parallel-fx.mjs';
 import path from 'node:path';
 
 const API = 'https://ayar-proxy.ezzoabdo17.workers.dev/api/metals';
@@ -46,6 +47,18 @@ const missingCurrencies = Object.entries(COUNTRIES)
   .filter(([, country]) => !(Number.isFinite(Number(data?.currencies?.[country.cur])) && Number(data.currencies[country.cur]) > 0))
   .map(([slug, country]) => slug + ' (' + country.cur + ')');
 if (missingCurrencies.length) throw new Error('missing valid FX rates for: ' + missingCurrencies.join(', ') + '; aborting all country updates');
+// Sudan, Algeria and Iraq trade the dollar above the official rate. Their pages are built
+// from the parallel-market figure when the source answers and passes the sanity checks;
+// otherwise the official rate stays and the page says so out loud.
+const PARALLEL = await readParallelRates(
+  { sudan: data.currencies.SDG, algeria: data.currencies.DZD, iraq: data.currencies.IQD },
+  (msg) => console.log(msg),
+);
+const PARALLEL_CUR = { sudan: 'SDG', algeria: 'DZD', iraq: 'IQD' };
+for (const [slug, cur] of Object.entries(PARALLEL_CUR)) {
+  const p = PARALLEL[slug];
+  if (p && p.ok) { p.official = Number(data.currencies[cur]) || p.official; data.currencies[cur] = p.rate; }
+}
 const checkedAt = new Date();
 
 const fmt = (v, d) => new Intl.NumberFormat('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
@@ -142,18 +155,49 @@ const FX_NOTE_SLUGS = new Set(['algeria']);
 // update time, and one plain sentence on why this figure sits slightly below shop prices.
 // It is rebuilt on every render so the rate and time always match the numbers above it.
 const METHOD_TXT = {
-  ar: (usd, rate, sym, when) => `سعر الأونصة العالمي: <b>${usd} دولار</b> · سعر الدولار المستخدم: <b>${rate} ${sym} لكل دولار</b> (سعر مرجعي من مزود البيانات) · آخر تحديث: ${when}. قد يختلف السعر المحلي عن رقم عيار بسبب اختلاف سعر الصرف الذي يستخدمه التاجر عن السعر المرجعي، إضافة إلى المصنعية والضرائب والرسوم.`,
-  en: (usd, rate, sym, when) => `Spot ounce: <b>${usd}</b> · exchange rate used: <b>1 USD = ${rate} ${sym}</b> (data-provider reference rate) · last update: ${when}. Local shop prices may differ because a dealer may use a different exchange rate, and may add workmanship, taxes or other fees.`,
-  fr: (usd, rate, sym, when) => `Once spot : <b>${usd} $</b> · taux de change utilisé : <b>1 USD = ${rate} ${sym}</b> (taux de référence du fournisseur de données) · dernière mise à jour : ${when}. Les prix locaux peuvent différer, car un commerçant peut utiliser un autre taux de change et ajouter des frais de façon, des taxes ou d’autres frais.`,
+  ar: (usd, rate, sym, when, src) => `سعر الأونصة العالمي: <b>${usd} دولار</b> · سعر الدولار المستخدم: <b>${rate} ${sym} لكل دولار</b> (${src}) · آخر تحديث: ${when}. قد يختلف السعر المحلي عن رقم عيار بسبب اختلاف سعر الصرف الذي يستخدمه التاجر عن السعر المرجعي، إضافة إلى المصنعية والضرائب والرسوم.`,
+  en: (usd, rate, sym, when, src) => `Spot ounce: <b>${usd}</b> · exchange rate used: <b>1 USD = ${rate} ${sym}</b> (${src}) · last update: ${when}. Local shop prices may differ because a dealer may use a different exchange rate, and may add workmanship, taxes or other fees.`,
+  fr: (usd, rate, sym, when, src) => `Once spot : <b>${usd} $</b> · taux de change utilisé : <b>1 USD = ${rate} ${sym}</b> (${src}) · dernière mise à jour : ${when}. Les prix locaux peuvent différer, car un commerçant peut utiliser un autre taux de change et ajouter des frais de façon, des taxes ou d’autres frais.`,
 };
-function methodLine(L, c, f) {
+const FX_SRC = {
+  ar: { par: 'سعر السوق الموازي', off: 'سعر الصرف الرسمي', ref: 'سعر مرجعي من مزود البيانات', stale: 'تعذّر تحديث سعر السوق الموازي الآن' },
+  en: { par: 'parallel-market rate', off: 'official exchange rate', ref: 'data-provider reference rate', stale: 'the parallel rate could not be refreshed' },
+  fr: { par: 'taux du marché parallèle', off: 'taux de change officiel', ref: 'taux de référence du fournisseur', stale: 'le taux parallèle n’a pas pu être actualisé' },
+};
+function fxSourceLabel(L, slug) {
+  const p = PARALLEL[slug];
+  if (!p) return FX_SRC[L].ref;
+  if (p.ok) return `${FX_SRC[L].par} — ${p.sourceName[L]}`;
+  return `${FX_SRC[L].off} — ${FX_SRC[L].stale}`;
+}
+function methodLine(L, slug, c, f) {
   const T = METHOD_TXT[L] || METHOD_TXT.ar;
   const when = new Intl.DateTimeFormat({ ar: 'ar-EG-u-nu-latn', en: 'en-GB', fr: 'fr-FR' }[L] || 'ar-EG-u-nu-latn',
     { timeZone: 'Africa/Cairo', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(now);
-  return `<p class="ay-method-line">${T(fmtL(L, xau, 2), fmtL(L, f.rate, c.cur === 'IQD' || c.cur === 'SDG' ? 0 : 2), symL(L, c), when)}</p>`;
+  return `<p class="ay-method-line">${T(fmtL(L, xau, 2), fmtL(L, f.rate, c.cur === 'IQD' || c.cur === 'SDG' ? 0 : 2), symL(L, c), when, fxSourceLabel(L, slug))}</p>`;
 }
 
-const fxNote = L => `<p class="note" style="margin:0 0 10px;padding-inline-start:10px;border-inline-start:3px solid #e9b949;font-size:13px;line-height:1.9">${LOC[L].fx}</p>`;
+const FX_PAR_TXT = {
+  ar: (rate, sym, name, when) => `<b>سعر الصرف المستخدم سعر السوق الموازي:</b> 1 دولار = ${rate} ${sym} — المصدر: ${name}${when ? `، آخر تحديث ${when}` : ''}. الرقم استرشادي ويتحرك على مدار اليوم، وسعر المحل يضيف عليه المصنعية والدمغة.`,
+  en: (rate, sym, name, when) => `<b>These figures use the parallel-market rate:</b> 1 USD = ${rate} ${sym}, source: ${name}${when ? `, last updated ${when}` : ''}. The figure is indicative and moves through the day; a shop adds workmanship and hallmarking on top.`,
+  fr: (rate, sym, name, when) => `<b>Ces chiffres utilisent le taux du marché parallèle :</b> 1 USD = ${rate} ${sym}, source : ${name}${when ? `, dernière mise à jour ${when}` : ''}. Le chiffre est indicatif et bouge au cours de la journée ; le commerçant y ajoute la façon et le poinçonnage.`,
+};
+const FX_OFF_TXT = {
+  ar: (name) => `<b>تعذّر تحديث سعر السوق الموازي الآن</b>${name ? ` (آخر محاولة من ${name})` : ''}، والأسعار أعلاه محسوبة بسعر الصرف الرسمي، وهو أقل من السعر الذي يُتداول به الدولار في السوق.`,
+  en: (name) => `<b>The parallel-market rate could not be refreshed</b>${name ? ` (last attempt: ${name})` : ''}, so the figures above use the official exchange rate, which is below the rate the dollar actually trades at.`,
+  fr: (name) => `<b>Le taux du marché parallèle n’a pas pu être actualisé</b>${name ? ` (dernière tentative : ${name})` : ''} ; les chiffres ci-dessus utilisent le taux officiel, inférieur au taux réellement pratiqué.`,
+};
+const fxStamp = (ts, L) => ts ? new Intl.DateTimeFormat({ ar: 'ar-EG-u-nu-latn', en: 'en-GB', fr: 'fr-FR' }[L] || 'ar-EG-u-nu-latn',
+  { timeZone: 'Africa/Cairo', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(new Date(ts)) : '';
+function fxNote(L, slug, c, f) {
+  const p = PARALLEL[slug];
+  if (!p) return `<p class="note" style="margin:0 0 10px;padding-inline-start:10px;border-inline-start:3px solid #e9b949;font-size:13px;line-height:1.9">${LOC[L].fx}</p>`;
+  const body = p.ok
+    ? FX_PAR_TXT[L](fmtL(L, p.rate, c.cur === 'IQD' || c.cur === 'SDG' ? 0 : 2), symL(L, c), p.sourceName[L], fxStamp(p.asOf, L))
+    : FX_OFF_TXT[L](p.sourceName?.[L] || p.source || '');
+  const ratio = p.ok && p.official ? (p.rate / p.official) : '';
+  return `<p class="note" data-fx-mode="${p.ok ? 'parallel' : 'official'}" data-fx-official="${p.official || ''}" data-fx-parallel="${ratio}" style="margin:0 0 10px;padding-inline-start:10px;border-inline-start:3px solid #e9b949;font-size:13px;line-height:1.9">${body}</p>`;
+}
 
 // The note text is written in the exact shape assets/ayar-price-status.js rewrites it
 // into, so the browser's refresh never changes its length and never shifts the cards.
@@ -180,8 +224,8 @@ function noteHtml(L, slug, c, f, extra) {
 function ssrBlock(slug, c, f, withLinks, L = 'ar') {
   const T = LOC[L];
   const extra = { auto: true, link: withLinks && L === 'ar' ? `/gold-price/${slug}/archive/` : '', linkText: T.arch };
-  return `<!--ay-ssr:karats-->${FX_NOTE_SLUGS.has(slug) ? fxNote(L) : ''}${noteHtml(L, slug, c, f, extra)}<div class="grid" id="karatGrid">${karatCards(f, c, L)}
-    </div><p class="karat-est-note">${EST_NOTE[L]}</p>${methodLine(L, c, f)}<!--/ay-ssr:karats-->`;
+  return `<!--ay-ssr:karats-->${(FX_NOTE_SLUGS.has(slug) || PARALLEL[slug]) ? fxNote(L, slug, c, f) : ''}${noteHtml(L, slug, c, f, extra)}<div class="grid" id="karatGrid">${karatCards(f, c, L)}
+    </div><p class="karat-est-note">${EST_NOTE[L]}</p>${methodLine(L, slug, c, f)}<!--/ay-ssr:karats-->`;
 }
 
 // The country and home pages carry a hand-written WebPage node with no date. A price page
