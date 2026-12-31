@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T14:20:15.777Z",
+ "generatedAt": "2026-12-31T15:07:54.138Z",
  "items": {
   "45648007": {
    "ar": "أسعار الذهب اليوم في مصر تواصل التراجع.. عيار 21 يخسر 20 جنيها ويسجل 5640 جنيها",
@@ -2017,6 +2017,23 @@
    "sourceFr": "Investing.com",
    "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3479904",
    "publishedAt": "2026-12-31T02:05:56.000Z"
+  },
+  "710b8235": {
+   "ar": "الذهب يتجه لتسجيل أكبر خسارة سنوية منذ 2013",
+   "en": "Gold is heading to record its largest annual loss since 2013",
+   "fr": "L’or s’apprête à enregistrer sa plus forte perte annuelle depuis 2013",
+   "noteAr": "قيمة العائدات البديلة وعوة الاستثمار فيها تقلل الجاذبية التقليدية للذهب وتضغط على مستويات الطلب العام.",
+   "noteEn": "The yield of alternative investments reduces the traditional safe-haven appeal and pressures overall demand levels.",
+   "noteFr": "Le rendement des placements alternatifs réduit l'attrait traditionnel de la valeur refuge et pèse sur la demande.",
+   "noteSource": "ai",
+   "tagAr": "الذهب",
+   "tagEn": "Gold",
+   "tagFr": "Or",
+   "source": "سكاي نيوز عربية",
+   "sourceEn": "Sky News Arabia",
+   "sourceFr": "Sky News Arabia",
+   "sourceUrl": "https://www.skynewsarabia.com/business/1914917-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D9%8A%D8%AA%D8%AC%D9%87-%D9%84%D8%AA%D8%B3%D8%AC%D9%8A%D9%84-%D8%A3%D9%83%D8%A8%D8%B1-%D8%AE%D8%B3%D8%A7%D8%B1%D8%A9-%D8%B3%D9%86%D9%88%D9%8A%D8%A9-2013",
+   "publishedAt": "2026-12-31T14:50:05.000Z"
   }
  },
  "notesV": 5
