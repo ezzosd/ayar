@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T18:08:02.814Z",
+ "generatedAt": "2026-12-31T18:38:06.400Z",
  "items": {
   "45648007": {
    "ar": "أسعار الذهب اليوم في مصر تواصل التراجع.. عيار 21 يخسر 20 جنيها ويسجل 5640 جنيها",
@@ -2068,6 +2068,23 @@
    "sourceFr": "Investing.com",
    "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3480148",
    "publishedAt": "2026-12-31T16:03:34.000Z"
+  },
+  "3a7203cf": {
+   "ar": "توقعات الذهب 2027 بين 4,100 و5,000 دولار: عيار 21 حتى 527 ريالاً و7,500 جنيه",
+   "en": "Gold expectations 2027 between $4,100 and $5,000: 21 karat up to 527 riyals and 7,500 pounds",
+   "fr": "Espérances d'or 2027 entre 4 100 et 5 000 dollars : 21 carats jusqu'à 527 riyals et 7 500 livres",
+   "noteAr": "قيمة الخام وعملة الصرف تحددان السعر النهائي لكل جرام، والضرائب المحلية تضيف فارقاً بين السوق والخارج.",
+   "noteEn": "Raw material value and currency exchange rate determine the final price per gram in local markets.",
+   "noteFr": "La valeur du métal brut et le taux de change déterminent le prix final par gramme.",
+   "noteSource": "ai",
+   "tagAr": "الذهب",
+   "tagEn": "Gold",
+   "tagFr": "Or",
+   "source": "Investing.com",
+   "sourceEn": "Investing.com",
+   "sourceFr": "Investing.com",
+   "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3480183",
+   "publishedAt": "2026-12-31T18:18:47.000Z"
   }
  },
  "notesV": 5
