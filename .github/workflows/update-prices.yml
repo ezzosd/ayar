@@ -45,6 +45,8 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node scripts/prerender.mjs
+      - name: Cookie consent banner
+        run: node scripts/cookie-banner.mjs
       - name: Render the news cards into the page HTML
         run: node scripts/news-ssr.mjs
       - name: Write the site Organization/WebSite schema into every page
