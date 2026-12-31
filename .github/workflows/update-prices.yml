@@ -47,6 +47,8 @@ jobs:
         run: node scripts/prerender.mjs
       - name: Cookie consent banner
         run: node scripts/cookie-banner.mjs
+      - name: Byline and review date
+        run: node scripts/byline.mjs
       - name: hreflang alternates
         run: node scripts/hreflang.mjs
       - name: Render the news cards into the page HTML
