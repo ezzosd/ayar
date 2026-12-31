@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T18:38:06.400Z",
+ "generatedAt": "2026-12-31T20:31:54.650Z",
  "items": {
   "45648007": {
    "ar": "أسعار الذهب اليوم في مصر تواصل التراجع.. عيار 21 يخسر 20 جنيها ويسجل 5640 جنيها",
@@ -2085,6 +2085,40 @@
    "sourceFr": "Investing.com",
    "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3480183",
    "publishedAt": "2026-12-31T18:18:47.000Z"
+  },
+  "3a720745": {
+   "ar": "جي بي مورغان: تعافي الذهب مؤجل لنهاية 2027 بمتوسط 4,100 دولار والفضة إلى 56",
+   "en": "JP Morgan: Gold's recovery is postponed to the end of 2027, with an average of $4,100, and silver to 56.",
+   "fr": "JP Morgan : La reprise de l'or est reportée à fin 2027, avec une moyenne de 4 100 $, et de l'argent à 56.",
+   "noteAr": "المستثمر بيشوف الذهب مخزن قيمة على المدى الطويل، لكن حركته القصيرة حساسة للدولار.",
+   "noteEn": "Investors hold gold as a long-term store of value, but its short-term moves are sensitive to the dollar.",
+   "noteFr": "Les investisseurs voient l'or comme une réserve de valeur, mais ses mouvements courts suivent le dollar.",
+   "noteSource": "library",
+   "tagAr": "الذهب",
+   "tagEn": "Gold",
+   "tagFr": "Or",
+   "source": "Investing.com",
+   "sourceEn": "Investing.com",
+   "sourceFr": "Investing.com",
+   "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3480202",
+   "publishedAt": "2026-12-31T19:21:13.000Z"
+  },
+  "3a7203cb": {
+   "ar": "الذهب يعود فوق 3,582 دولاراً.. إليك المستويات الأهم",
+   "en": "Gold returns above $3,582. Here are the most important levels",
+   "fr": "L'or revient au-dessus de 3 582 $. Voici les niveaux les plus importants",
+   "noteAr": "تكلفة الإنتاج وتكاليف الشحن تحدد السعر الفعلي للجرام مقارنة بسعر الأوقية العالمي في السوق.",
+   "noteEn": "Production costs and shipping expenses determine the actual gram price compared to the global ounce rate.",
+   "noteFr": "Les coûts de production et les frais d'expédition déterminent le prix réel du gramme par rapport à l'once.",
+   "noteSource": "ai",
+   "tagAr": "الذهب",
+   "tagEn": "Gold",
+   "tagFr": "Or",
+   "source": "Investing.com",
+   "sourceEn": "Investing.com",
+   "sourceFr": "Investing.com",
+   "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3480187",
+   "publishedAt": "2026-12-31T18:55:02.000Z"
   }
  },
  "notesV": 5
