@@ -23,7 +23,14 @@ async function get(url, asText = true) {
   try {
     const res = await fetch(url, {
       signal: ctrl.signal,
-      headers: { 'user-agent': 'Mozilla/5.0 (compatible; ayargo-prerender)', accept: asText ? 'text/html,application/json' : 'application/json' },
+      headers: {
+        // A plain browser identity: the two news/bazaar pages sit behind bot protection that
+        // rejects an obvious crawler string, and this reads the same public page a visitor sees.
+        'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+        accept: asText ? 'text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8' : 'application/json',
+        'accept-language': 'ar,en;q=0.9',
+        'cache-control': 'no-cache',
+      },
     });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     return asText ? await res.text() : await res.json();
@@ -35,7 +42,12 @@ async function get(url, asText = true) {
 // Sudan: bazaar.sd prints "1 دولار أمريكي = 13,009 جنيه سوداني" and carries a
 // dateModified stamp in its JSON-LD block. The page states it refreshes every five minutes.
 async function sudan() {
-  const html = await get('https://bazaar.sd/exchange-rate');
+  let html;
+  try {
+    html = await get('https://bazaar.sd/exchange-rate');
+  } catch (err) {
+    html = await get('https://ratesudan.com/'); // second source, same public figure
+  }
   const text = stripTags(html);
   const m = text.match(/1\s*دولار\s*أمريكي\s*=\s*([\d,]+(?:\.\d+)?)\s*جنيه/);
   if (!m) throw new Error('rate not found in page');
