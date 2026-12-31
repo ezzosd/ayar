@@ -721,6 +721,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/disclaimer.html"/>
   </url>
   <url>
+    <loc>https://ayargo.com/editorial.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/editorial.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/editorial.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/editorial.html"/>
+  </url>
+  <url>
     <loc>https://ayargo.com/en/about.html</loc>
     <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/about.html"/>
@@ -743,6 +750,13 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/disclaimer.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/disclaimer.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/disclaimer.html"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/en/editorial.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/editorial.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/editorial.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/editorial.html"/>
   </url>
   <url>
     <loc>https://ayargo.com/en/guides/</loc>
@@ -783,6 +797,13 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/en/sources.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/sources.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/sources.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/sources.html"/>
   </url>
   <url>
     <loc>https://ayargo.com/en/terms.html</loc>
@@ -871,6 +892,13 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/sources.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/sources.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/sources.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/sources.html"/>
   </url>
   <url>
     <loc>https://ayargo.com/terms.html</loc>
