@@ -46,15 +46,22 @@ const missingCurrencies = Object.entries(COUNTRIES)
   .filter(([, country]) => !(Number.isFinite(Number(data?.currencies?.[country.cur])) && Number(data.currencies[country.cur]) > 0))
   .map(([slug, country]) => slug + ' (' + country.cur + ')');
 if (missingCurrencies.length) throw new Error('missing valid FX rates for: ' + missingCurrencies.join(', ') + '; aborting all country updates');
-// Sudan is priced from a committed snapshot, not from the metals feed: the feed's SDG rate is
-// far below both the official rate and the rate the market actually trades at.
-const SUDAN_FX = (() => {
-  try { return JSON.parse(fs.readFileSync(path.join(root, 'data/sudan-fx.json'), 'utf8')); }
-  catch { return null; }
-})();
-const SUDAN_FX_AGE_H = SUDAN_FX?.parallel?.asOf ? (Date.now() - Date.parse(SUDAN_FX.parallel.asOf)) / 36e5 : Infinity;
-const SUDAN_FX_FRESH = Number.isFinite(SUDAN_FX?.parallel?.sell) && SUDAN_FX.parallel.sell > 0 && SUDAN_FX_AGE_H < 48;
-if (SUDAN_FX_FRESH) data.currencies.SDG = SUDAN_FX.parallel.sell;
+// Sudan, Algeria and Iraq trade the dollar well above the official rate, and the metals feed
+// carries the official figure. Their pages are priced from committed snapshots instead, each
+// carrying its own source and timestamp; a snapshot older than 48 hours is flagged on the page.
+const FX_SLUGS = ['sudan', 'algeria', 'iraq'];
+const FX_SNAPSHOTS = {};
+for (const slug of FX_SLUGS) {
+  try { FX_SNAPSHOTS[slug] = JSON.parse(fs.readFileSync(path.join(root, `data/${slug}-fx.json`), 'utf8')); }
+  catch { FX_SNAPSHOTS[slug] = null; }
+}
+const fxSnapshotFresh = (snap) => {
+  const t = Date.parse(snap?.parallel?.asOf || '');
+  return Number.isFinite(Number(snap?.parallel?.use) || snap?.parallel?.sell) && (Number(snap.parallel.use) || snap.parallel.sell) > 0 && Number.isFinite(t) && (Date.now() - t) < 48 * 36e5;
+};
+for (const [slug, snap] of Object.entries(FX_SNAPSHOTS)) {
+  if (snap && fxSnapshotFresh(snap)) data.currencies[COUNTRIES[slug].cur] = Number(snap.parallel.use) || snap.parallel.sell;
+}
 const checkedAt = new Date();
 
 const fmt = (v, d) => new Intl.NumberFormat('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
@@ -146,12 +153,14 @@ const EST_NOTE = {
   en: 'Buy and sell figures are estimates calculated from the metal price, not quoted prices from dealers.',
   fr: 'Les prix d’achat et de vente sont des estimations calculées à partir du prix du métal, et non des prix affichés par des négociants.',
 };
-const FX_NOTE_SLUGS = new Set(['algeria']);
+const FX_NOTE_SLUGS = new Set();
 // A methodology line under the numbers: the ounce price, the exact exchange rate used, the
 // update time, and one plain sentence on why this figure sits slightly below shop prices.
 // It is rebuilt on every render so the rate and time always match the numbers above it.
-const FX_SRC_LABEL = { ar: { sudan: 'سعر السوق الموازي — بازار السودان', other: 'سعر مرجعي من مزود البيانات' }, en: { sudan: 'parallel-market rate — Bazaar Sudan', other: 'data-provider reference rate' }, fr: { sudan: 'taux du marché parallèle — Bazaar Soudan', other: 'taux de référence du fournisseur de données' } };
-const fxSrcLabel = (L, slug) => (FX_SRC_LABEL[L] || FX_SRC_LABEL.ar)[slug === 'sudan' ? 'sudan' : 'other'];
+const FX_SRC_LABEL = { ar: { par: 'سعر السوق الموازي', other: 'سعر مرجعي من مزود البيانات' }, en: { par: 'parallel-market rate', other: 'data-provider reference rate' }, fr: { par: 'taux du marché parallèle', other: 'taux de référence du fournisseur de données' } };
+const fxSrcLabel = (L, slug) => (FX_SNAPSHOTS[slug]?.parallel?.sourceName?.[L])
+  ? `${FX_SRC_LABEL[L].par} — ${FX_SNAPSHOTS[slug].parallel.sourceName[L]}`
+  : (FX_SRC_LABEL[L] || FX_SRC_LABEL.ar).other;
 const METHOD_TXT = {
   ar: (usd, rate, sym, when, src) => `سعر الأونصة العالمي: <b>${usd} دولار</b> · سعر الدولار المستخدم: <b>${rate} ${sym} لكل دولار</b> (${src}) · آخر تحديث: ${when}. قد يختلف السعر المحلي عن رقم عيار بسبب اختلاف سعر الصرف الذي يستخدمه التاجر عن السعر المرجعي، إضافة إلى المصنعية والضرائب والرسوم.`,
   en: (usd, rate, sym, when, src) => `Spot ounce: <b>${usd}</b> · exchange rate used: <b>1 USD = ${rate} ${sym}</b> (${src}) · last update: ${when}. Local shop prices may differ because a dealer may use a different exchange rate, and may add workmanship, taxes or other fees.`,
@@ -193,12 +202,18 @@ function noteHtml(L, slug, c, f, extra) {
 // rate the central bank publishes. Both are printed with their own source and date, and a stale
 // snapshot says so instead of passing an old figure off as today's.
 const SUDAN_FX_TXT = {
-  ar: (par, parWhen, parSrc, off, offWhen, offSrc, stale) => `<p class="ay-fx-line">سعر السوق الموازي المستخدم في الحساب: <b>${par} ج.س للدولار</b> — ${parSrc}${parWhen ? `، ${parWhen}` : ''}. والسعر الرسمي في ${offSrc}: <b>${off} ج.س</b>${offWhen ? ` (${offWhen})` : ''}. الفرق بين السعرين هو سبب اختلاف رقم الصفحة عن سعر الصاغة، وليس فرقًا في الذهب.${stale ? ' <b>تنبيه: سعر السوق الموازي في هذه الصفحة لم يُحدَّث منذ أكثر من 48 ساعة، فاعتبره استرشاديًا.</b>' : ''}</p>`,
-  en: (par, parWhen, parSrc, off, offWhen, offSrc, stale) => `<p class="ay-fx-line">Parallel-market rate used here: <b>${par} SDG per dollar</b> — ${parSrc}${parWhen ? `, ${parWhen}` : ''}. The official rate published by ${offSrc} is <b>${off} SDG</b>${offWhen ? ` (${offWhen})` : ''}. That gap, not the gold, is why a shop quote differs from this page.${stale ? ' <b>Note: the parallel rate on this page has not been refreshed for more than 48 hours; treat it as indicative.</b>' : ''}</p>`,
-  fr: (par, parWhen, parSrc, off, offWhen, offSrc, stale) => `<p class="ay-fx-line">Taux du marché parallèle utilisé ici : <b>${par} SDG pour un dollar</b> — ${parSrc}${parWhen ? `, ${parWhen}` : ''}. Le taux officiel publié par ${offSrc} est de <b>${off} SDG</b>${offWhen ? ` (${offWhen})` : ''}. C'est cet écart, et non l'or, qui explique la différence avec le prix d'un bijoutier.${stale ? ' <b>Attention : le taux parallèle de cette page n’a pas été actualisé depuis plus de 48 heures ; à prendre comme indicatif.</b>' : ''}</p>`,
+  ar: (par, parWhen, parSrc, off, offWhen, offSrc, stale, sym) => `<p class="ay-fx-line">سعر السوق الموازي المستخدم في الحساب: <b>${par} ${sym} للدولار</b> — ${parSrc}${parWhen ? `، ${parWhen}` : ''}. والسعر الرسمي في ${offSrc}: <b>${off} ${sym}</b>${offWhen ? ` (${offWhen})` : ''}. الفرق بين السعرين هو سبب اختلاف رقم الصفحة عن سعر الصاغة، وليس فرقًا في الذهب.${stale ? ' <b>تنبيه: سعر السوق الموازي في هذه الصفحة لم يُحدَّث منذ أكثر من 48 ساعة، فاعتبره استرشاديًا.</b>' : ''}</p>`,
+  en: (par, parWhen, parSrc, off, offWhen, offSrc, stale, sym) => `<p class="ay-fx-line">Parallel-market rate used here: <b>${par} ${sym} per dollar</b> — ${parSrc}${parWhen ? `, ${parWhen}` : ''}. The official rate published by ${offSrc} is <b>${off} ${sym}</b>${offWhen ? ` (${offWhen})` : ''}. That gap, not the gold, is why a shop quote differs from this page.${stale ? ' <b>Note: the parallel rate on this page has not been refreshed for more than 48 hours; treat it as indicative.</b>' : ''}</p>`,
+  fr: (par, parWhen, parSrc, off, offWhen, offSrc, stale, sym) => `<p class="ay-fx-line">Taux du marché parallèle utilisé ici : <b>${par} ${sym} pour un dollar</b> — ${parSrc}${parWhen ? `, ${parWhen}` : ''}. Le taux officiel publié par ${offSrc} est de <b>${off} ${sym}</b>${offWhen ? ` (${offWhen})` : ''}. C'est cet écart, et non l'or, qui explique la différence avec le prix d'un bijoutier.${stale ? ' <b>Attention : le taux parallèle de cette page n’a pas été actualisé depuis plus de 48 heures ; à prendre comme indicatif.</b>' : ''}</p>`,
 };
-function sudanFxLine(L) {
-  if (!SUDAN_FX?.parallel || !SUDAN_FX?.official) return '';
+const FX_STALE_TXT = {
+  ar: (src, when) => `<p class="ay-fx-line"><b>تعذّر تحديث سعر السوق الموازي</b>${src ? ` (آخر قراءة من ${src}${when ? ` بتاريخ ${when}` : ''})` : ''}، فالأرقام أعلاه محسوبة بسعر الصرف الرسمي، وهو أقل من السعر الذي يُتداول به الدولار فعليًا.</p>`,
+  en: (src, when) => `<p class="ay-fx-line"><b>The parallel-market rate could not be refreshed</b>${src ? ` (last reading from ${src}${when ? ` on ${when}` : ''})` : ''}, so the figures above use the official rate, which is below what the dollar actually trades at.</p>`,
+  fr: (src, when) => `<p class="ay-fx-line"><b>Le taux du marché parallèle n’a pas pu être actualisé</b>${src ? ` (dernière lecture : ${src}${when ? ` le ${when}` : ''})` : ''} ; les chiffres ci-dessus utilisent le taux officiel, inférieur au taux réellement pratiqué.</p>`,
+};
+function fxLine(L, slug) {
+  const SNAP = FX_SNAPSHOTS[slug];
+  if (!SNAP?.parallel || !SNAP?.official) return '';
   const T = SUDAN_FX_TXT[L] || SUDAN_FX_TXT.ar;
   const stamp = (iso) => {
     if (!iso) return '';
@@ -210,17 +225,21 @@ function sudanFxLine(L) {
         ? { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' }
         : { timeZone: 'Africa/Cairo', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(d);
   };
+  if (!fxSnapshotFresh(SNAP)) {
+    return (FX_STALE_TXT[L] || FX_STALE_TXT.ar)(
+      SNAP.parallel.sourceName?.[L] || SNAP.parallel.sourceName?.ar || '', stamp(SNAP.parallel.asOf));
+  }
   return T(
-    fmtL(L, SUDAN_FX.parallel.sell, 0), stamp(SUDAN_FX.parallel.asOf), SUDAN_FX.parallel.sourceName?.[L] || SUDAN_FX.parallel.sourceName?.ar || '',
-    fmtL(L, SUDAN_FX.official.sell, 0), stamp(SUDAN_FX.official.asOf), SUDAN_FX.official.sourceName?.[L] || SUDAN_FX.official.sourceName?.ar || '',
-    !SUDAN_FX_FRESH,
+    fmtL(L, Number(SNAP.parallel.use) || SNAP.parallel.sell, COUNTRIES[slug].dec), stamp(SNAP.parallel.asOf), SNAP.parallel.sourceName?.[L] || SNAP.parallel.sourceName?.ar || '',
+    fmtL(L, SNAP.official.sell, COUNTRIES[slug].dec), stamp(SNAP.official.asOf), SNAP.official.sourceName?.[L] || SNAP.official.sourceName?.ar || '',
+    !fxSnapshotFresh(SNAP), symL(L, COUNTRIES[slug]),
   );
 }
 
 function ssrBlock(slug, c, f, withLinks, L = 'ar') {
   const T = LOC[L];
   const extra = { auto: true, link: withLinks && L === 'ar' ? `/gold-price/${slug}/archive/` : '', linkText: T.arch };
-  return `<!--ay-ssr:karats-->${FX_NOTE_SLUGS.has(slug) ? fxNote(L) : ''}${slug === 'sudan' ? sudanFxLine(L) : ''}${noteHtml(L, slug, c, f, extra)}<div class="grid" id="karatGrid">${karatCards(f, c, L)}
+  return `<!--ay-ssr:karats-->${FX_NOTE_SLUGS.has(slug) ? fxNote(L) : ''}${FX_SNAPSHOTS[slug] ? fxLine(L, slug) : ''}${noteHtml(L, slug, c, f, extra)}<div class="grid" id="karatGrid">${karatCards(f, c, L)}
     </div><p class="karat-est-note">${EST_NOTE[L]}</p>${methodLine(L, slug, c, f)}<!--/ay-ssr:karats-->`;
 }
 

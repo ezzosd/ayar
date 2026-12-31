@@ -1,0 +1,26 @@
+{
+  "_note": "Iraq's official dinar rate is below the Kifah bourse price; the page is priced from this snapshot and prints both rates with their own source and time.",
+  "parallel": {
+    "buy": 1685,
+    "sell": 1685,
+    "asOf": "2026-12-31T15:06:00+03:00",
+    "sourceName": {
+      "ar": "بورصة الكفاح — iraqsm.com",
+      "en": "Kifah bourse via iraqsm.com",
+      "fr": "Bourse Kifah via iraqsm.com"
+    },
+    "url": "https://iraqsm.com/fx"
+  },
+  "official": {
+    "buy": 1510,
+    "sell": 1510,
+    "asOf": "2026-12-31",
+    "sourceName": {
+      "ar": "البنك المركزي العراقي",
+      "en": "Central Bank of Iraq",
+      "fr": "Banque centrale d'Irak"
+    },
+    "url": "https://cbi.iq/"
+  },
+  "checkedAt": "2026-12-31T22:00:00+02:00"
+}

@@ -1,0 +1,27 @@
+{
+  "_note": "Algeria's official dinar rate sits far below the rate traded at the Square; the page is priced from this snapshot and prints both rates with their own source and time. The figure used for pricing is the price a buyer pays for a dollar (use), not the dealer's buying price.",
+  "parallel": {
+    "buy": 258.5,
+    "sell": 255.5,
+    "asOf": "2026-12-31T22:00:29+02:00",
+    "sourceName": {
+      "ar": "سكوار الجزائر (بورت سعيد)",
+      "en": "Square Port-Saïd, Algiers",
+      "fr": "Square Port-Saïd, Alger"
+    },
+    "url": "https://squarealgerie.com/",
+    "use": 258.5
+  },
+  "official": {
+    "buy": 140.37,
+    "sell": 140.37,
+    "asOf": "2026-12-31",
+    "sourceName": {
+      "ar": "بنك الجزائر",
+      "en": "Bank of Algeria",
+      "fr": "Banque d'Algérie"
+    },
+    "url": "https://www.bank-of-algeria.dz/"
+  },
+  "checkedAt": "2026-12-31T22:00:29+02:00"
+}
