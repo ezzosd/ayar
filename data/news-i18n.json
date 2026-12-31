@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T21:56:24.229Z",
+ "generatedAt": "2026-12-31T22:01:36.589Z",
  "items": {
   "45648007": {
    "ar": "أسعار الذهب اليوم في مصر تواصل التراجع.. عيار 21 يخسر 20 جنيها ويسجل 5640 جنيها",
@@ -2090,10 +2090,10 @@
    "ar": "جي بي مورغان: تعافي الذهب مؤجل لنهاية 2027 بمتوسط 4,100 دولار والفضة إلى 56",
    "en": "JP Morgan: Gold's recovery is postponed to the end of 2027, with an average of $4,100, and silver to 56.",
    "fr": "JP Morgan : La reprise de l'or est reportée à fin 2027, avec une moyenne de 4 100 $, et de l'argent à 56.",
-   "noteAr": "المستثمر بيشوف الذهب مخزن قيمة على المدى الطويل، لكن حركته القصيرة حساسة للدولار.",
-   "noteEn": "Investors hold gold as a long-term store of value, but its short-term moves are sensitive to the dollar.",
-   "noteFr": "Les investisseurs voient l'or comme une réserve de valeur, mais ses mouvements courts suivent le dollar.",
-   "noteSource": "library",
+   "noteAr": "توفر سيولة النقد المحلي وحجم الإقبال اليومي يفرضان سعراً مختلفاً للذهب بين بلد وآخر.",
+   "noteEn": "Local liquidity availability and daily purchasing volume create distinct gold pricing across different national markets.",
+   "noteFr": "La liquidité locale disponible et le volume d'achat quotidien déterminent des prix de l'or distincts selon les marchés.",
+   "noteSource": "ai",
    "tagAr": "الذهب",
    "tagEn": "Gold",
    "tagFr": "Or",
