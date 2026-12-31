@@ -871,7 +871,20 @@ for (const [slug, { c, hist, days }] of Object.entries(built)) {
   const aChg = pctOf(k21(aLast), k21(aFirst)), aXchg = pctOf(aLast.xau, aFirst.xau);
   const aRate = rateOf(aLast), aRate0 = rateOf(aFirst);
   const summary = `<h2>خلاصة الفترة</h2>
-<p>يغطي الأرشيف ${days.length} يومًا مسجلة، من ${arDate(days[0])} إلى ${arDate(days[days.length - 1])}. انتقل جرام عيار 21 من ${fmt(k21(aFirst), c.dec)} إلى ${fmt(k21(aLast), c.dec)} ${c.sym} (${sgn(aChg, 2, '%')})، بينما انتقلت الأونصة من $${fmt(aFirst.xau, 2)} إلى $${fmt(aLast.xau, 2)} (${sgn(aXchg, 2, '%')})، وسعر الدولار من ${fmt(aRate0, rateDigits(c))} إلى ${fmt(aRate, rateDigits(c))} ${c.sym} (${sgn(pctOf(aRate, aRate0), 2, '%')}). أعلى سعر مسجل ${fmt(aHi.v, c.dec)} ${c.sym} يوم ${arDate(aHi.d)}، وأدنى سعر ${fmt(aLo.v, c.dec)} ${c.sym} يوم ${arDate(aLo.d)}، والمتوسط ${fmt(aAvg, c.dec)} ${c.sym}. من ${moves.length} حركة يومية، ${upDays} يومًا صاعدًا و${downDays} هابطًا${bigMove ? `، وأكبرها يوم ${arDate(bigMove.d)} بمقدار ${fmt(Math.abs(bigMove.v), c.dec)} ${c.sym} (${fmt(Math.abs(pctOf(k21(hist[bigMove.d]), k21(hist[days[days.indexOf(bigMove.d) - 1]]))), 2)}%)` : ''}.</p>`;
+<p>يغطي الأرشيف ${days.length} يومًا مسجلة، من ${arDate(days[0])} إلى ${arDate(days[days.length - 1])}. انتقل جرام عيار 21 من ${fmt(k21(aFirst), c.dec)} إلى ${fmt(k21(aLast), c.dec)} ${c.sym} (${sgn(aChg, 2, '%')})، بينما انتقلت الأونصة من $${fmt(aFirst.xau, 2)} إلى $${fmt(aLast.xau, 2)} (${sgn(aXchg, 2, '%')})، وسعر الدولار من ${fmt(aRate0, rateDigits(c))} إلى ${fmt(aRate, rateDigits(c))} ${c.sym} (${sgn(pctOf(aRate, aRate0), 2, '%')}). أعلى سعر مسجل ${fmt(aHi.v, c.dec)} ${c.sym} يوم ${arDate(aHi.d)}، وأدنى سعر ${fmt(aLo.v, c.dec)} ${c.sym} يوم ${arDate(aLo.d)}، والمتوسط ${fmt(aAvg, c.dec)} ${c.sym}. من ${moves.length} حركة يومية، ${upDays} يومًا صاعدًا و${downDays} هابطًا${bigMove ? `، وأكبرها يوم ${arDate(bigMove.d)} بمقدار ${fmt(Math.abs(bigMove.v), c.dec)} ${c.sym} (${fmt(Math.abs(pctOf(k21(hist[bigMove.d]), k21(hist[days[days.indexOf(bigMove.d) - 1]]))), 2)}%)` : ''}.</p>
+<p>${(() => {
+    // What moved the local price on each day: the ounce, or the dollar rate.
+    let oz = 0, fx = 0, both = 0;
+    for (let j = 1; j < days.length; j++) {
+      const a = hist[days[j - 1]], b = hist[days[j]];
+      const ozMove = Math.abs(pctOf(b.xau, a.xau)) || 0;
+      const fxMove = Math.abs(pctOf(rateOf(b), rateOf(a))) || 0;
+      if (ozMove > fxMove * 2) oz++; else if (fxMove > ozMove * 2) fx++; else both++;
+    }
+    const total = Math.max(1, oz + fx + both);
+    const pct = (n) => Math.round((n / total) * 100);
+    return `وفي هذه الفترة كان سعر الأونصة هو المحرك الأكبر لتغيّر سعر الجرام في ${oz} من ${total} حركة يومية (${pct(oz)}%)، وسعر صرف ${c.cur} مقابل الدولار في ${fx} حركة (${pct(fx)}%)، وتحرك الاثنان معًا بالوزن نفسه في ${both === 0 ? 'صفر حركة' : both === 1 ? 'حركة واحدة' : both === 2 ? 'حركتين' : both <= 10 ? `${both} حركات` : `${both} حركة`} (${pct(both)}%). ${fx === 0 ? `سعر الصرف لم يتحرك بما يكفي ليبقى أثره ظاهرًا خلال الفترة، فالمنحنى هنا منحنى الأونصة تقريبًا.` : `ولهذا لا يكفي أن تتابع سعر الأونصة وحدها لتعرف سعر الجرام في ${c.name}؛ حركة العملة المحلية تظهر في الرقم حتى لو وقف المعدن.`}`;
+  })()}</p>`;
   const list = days.slice().reverse().map(d => `<li><span>${arDate(d)}</span> · عيار 21: ${fmt(k21(hist[d]), c.dec)} ${c.sym} · عيار 24: ${fmt(hist[d].g24, c.dec)} ${c.sym}</li>`).join('\n');
   const abody = `<h1>سعر الذهب في ${c.name} يومًا بيوم</h1>
 <p class="sub">أرشيف يومي لسعر جرام الذهب بعملة ${c.name} (${c.cur})، يبدأ من ${arDate(days[0])}.</p>
