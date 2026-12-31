@@ -47,6 +47,8 @@ jobs:
         run: node scripts/prerender.mjs
       - name: Cookie consent banner
         run: node scripts/cookie-banner.mjs
+      - name: hreflang alternates
+        run: node scripts/hreflang.mjs
       - name: Render the news cards into the page HTML
         run: node scripts/news-ssr.mjs
       - name: Write the site Organization/WebSite schema into every page
