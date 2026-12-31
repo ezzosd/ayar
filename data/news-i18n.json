@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T00:07:55.049Z",
+ "generatedAt": "2026-12-31T03:07:53.510Z",
  "items": {
   "45648007": {
    "ar": "أسعار الذهب اليوم في مصر تواصل التراجع.. عيار 21 يخسر 20 جنيها ويسجل 5640 جنيها",
@@ -2000,6 +2000,23 @@
    "sourceFr": "Investing.com",
    "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3479379",
    "publishedAt": "2026-12-30T08:12:08.000Z"
+  },
+  "3aece92e": {
+   "ar": "الذهب يتجه نحو خسارته الشهرية الرابعة في ظل توقعات تشديد الفيدرالي",
+   "en": "Gold is heading towards its fourth monthly loss in light of expectations of Fed tightening",
+   "fr": "L'or se dirige vers sa quatrième perte mensuelle à la lumière des attentes de resserrement de la Fed",
+   "noteAr": "تكلفة الاقتراض المرتفعة تقلل إقبال المستثمرين على المعدن الأصفر لصالح الأصول ذات العائد المباشر.",
+   "noteEn": "Higher borrowing costs reduce investor appeal for the yellow metal in favor of yield-bearing assets.",
+   "noteFr": "Des coûts d'emprunt élevés réduisent l'attrait des investisseurs pour le métal précieux au profit d'actifs productifs.",
+   "noteSource": "ai",
+   "tagAr": "الذهب",
+   "tagEn": "Gold",
+   "tagFr": "Or",
+   "source": "Investing.com",
+   "sourceEn": "Investing.com",
+   "sourceFr": "Investing.com",
+   "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3479904",
+   "publishedAt": "2026-12-31T02:05:56.000Z"
   }
  },
  "notesV": 5
