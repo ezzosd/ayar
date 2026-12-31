@@ -1,0 +1,18 @@
+{
+  "_note": "Sudan trades the dollar far above the official rate. The site's metals feed returns a stale SDG rate, so Sudan is priced from this snapshot instead. Both figures carry their own source and timestamp on the page; a snapshot older than 48 hours is shown as stale, never as today's price.",
+  "parallel": {
+    "buy": 12717,
+    "sell": 13007,
+    "asOf": "2026-12-31T17:58:00+02:00",
+    "sourceName": { "ar": "بازار السودان", "en": "Bazaar Sudan", "fr": "Bazaar Soudan" },
+    "url": "https://bazaar.sd/exchange-rate"
+  },
+  "official": {
+    "buy": 4850,
+    "sell": 4886,
+    "asOf": "2026-12-31",
+    "sourceName": { "ar": "بنك السودان المركزي (نشرة 31 ديسمبر)", "en": "Central Bank of Sudan (31 December bulletin)", "fr": "Banque centrale du Soudan (bulletin du 31 décembre)" },
+    "url": "https://www.vetogate.com/5802750"
+  },
+  "checkedAt": "2026-12-31T17:58:00+02:00"
+}
