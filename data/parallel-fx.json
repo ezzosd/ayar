@@ -1,20 +1,20 @@
 {
   "sudan": {
-    "rate": 13012,
-    "asOf": 1798717675938,
+    "rate": 13030,
+    "asOf": 1798725505810,
     "source": "bazaar.sd",
-    "fetchedAt": 1798717867081
+    "fetchedAt": 1798725806230
   },
   "algeria": {
     "rate": 258.5,
-    "asOf": 1798716626264,
+    "asOf": 1798725630348,
     "source": "squarealgerie.com",
-    "fetchedAt": 1798717868041
+    "fetchedAt": 1798725806886
   },
   "iraq": {
     "rate": 1685,
-    "asOf": 1798717740000,
+    "asOf": 1798718760000,
     "source": "iraqsm.com",
-    "fetchedAt": 1798717868599
+    "fetchedAt": 1798725808050
   }
 }
