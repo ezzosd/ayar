@@ -14,7 +14,10 @@ function walk(dir,out=[]){
 }
 let ads=0,charts=0,fresh=0,live=0,news=0;
 const adPattern=/<script>\(function\(\)\{var l=0;function g\(\)\{if\(l\)return;l=1;var s=document\.createElement\("script"\);s\.async=1;s\.crossOrigin="anonymous";s\.src="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js\?client=ca-pub-9728671533248107";document\.head\.appendChild\(s\);\}\["pointerdown","touchstart","keydown","scroll","wheel"\]\.forEach\(function\(e\)\{window\.addEventListener\(e,g,\{once:true,passive:true\}\);\}\);window\.__ayarAdsLoad=g;\}\)\(\);<\/script>/g;
-const adReplacement='<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9728671533248107" crossorigin="anonymous"></script>';
+const asyncAdPattern=/<script async src="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js\?client=ca-pub-9728671533248107" crossorigin="anonymous"><\/script>/g;
+// AdSense loads after the page is idle (or on the first interaction), never in the head's
+// critical path. No ads are serving yet, so nothing is lost by waiting.
+const adReplacement='<script>(function(){var l=0;function g(){if(l)return;l=1;var s=document.createElement("script");s.async=1;s.crossOrigin="anonymous";s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9728671533248107";document.head.appendChild(s);}if("requestIdleCallback" in window){requestIdleCallback(g,{timeout:3000});}else{setTimeout(g,2200);}["pointerdown","touchstart","keydown","scroll","wheel"].forEach(function(e){window.addEventListener(e,g,{once:true,passive:true});});window.__ayarAdsLoad=g;})();</script>';
 const chartPattern=/<script\s+src=["']https:\/\/unpkg\.com\/lightweight-charts@4\.2\.0\/dist\/lightweight-charts\.standalone\.production\.js["']\s+defer><\/script>/g;
 const oldFresh=/function isFreshSourceTime\(value\) \{\s*return Number\.isFinite\(value\) && value <= Date\.now\(\) \+ 120000 && Date\.now\(\) - value <= FRESH_THRESHOLD;\s*\}\s*function isFreshFxTimestamp\(value\) \{ return Number\.isFinite\(value\) && value <= Date\.now\(\) \+ 120000 && Date\.now\(\) - value <= 24 \* 60 \* 60 \* 1000; \}/g;
 const newFresh=[
@@ -69,7 +72,7 @@ const oldFetch="    console.log('[ayar] 🌐 Fetching real spot prices…');\n\n
 const newFetch="    console.log('[ayar] 🌐 Fetching real spot prices…');\n    state.goldLive = false; // cached values must not trigger alerts after a failed refresh\n\n    let metalsPayload = null;";
 for(const file of walk(ROOT)){
   let html=fs.readFileSync(file,'utf8'),before=html;
-  html=html.replace(adPattern,()=>{ads++;return adReplacement;});
+  html=html.replace(adPattern,()=>{ads++;return adReplacement;}).replace(asyncAdPattern,()=>{ads++;return adReplacement;});
   html=html.replace(chartPattern,()=>{charts++;return '';});
   html=html.replace(oldFresh,()=>{fresh++;return newFresh;});
   if(html.includes(oldFetch)){html=html.replace(oldFetch,newFetch);live++;}
