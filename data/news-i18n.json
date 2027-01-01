@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T12:07:48.608Z",
+ "generatedAt": "2027-01-01T13:03:42.161Z",
  "items": {
   "45648007": {
    "ar": "أسعار الذهب اليوم في مصر تواصل التراجع.. عيار 21 يخسر 20 جنيها ويسجل 5640 جنيها",
@@ -2119,6 +2119,23 @@
    "sourceFr": "Investing.com",
    "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3480187",
    "publishedAt": "2026-12-31T18:55:02.000Z"
+  },
+  "7f2242fd": {
+   "ar": "مصر تمنح شركة باستثمارات كندية 4 قطاعات للتنقيب عن الذهب",
+   "en": "Egypt grants a company with Canadian investments 4 sectors for gold exploration",
+   "fr": "L'Égypte accorde à une entreprise avec des investissements canadiens 4 secteurs pour l'exploration de l'or",
+   "noteAr": "لو ناوي تشتري في مصر، قارن سعر الجرام مع المصنعية قبل ما تعتمد على السعر المعلن.",
+   "noteEn": "If you plan to buy in Egypt, compare the gram price with the making charge, not the headline figure.",
+   "noteFr": "Avant d'acheter en Égypte, comparez le prix du gramme avec les frais de façonnage, pas seulement l'affichage.",
+   "noteSource": "library",
+   "tagAr": "الذهب",
+   "tagEn": "Gold",
+   "tagFr": "Or",
+   "source": "سكاي نيوز عربية",
+   "sourceEn": "Sky News Arabia",
+   "sourceFr": "Sky News Arabia",
+   "sourceUrl": "https://www.skynewsarabia.com/business/1915085-%D9%85%D8%B5%D8%B1-%D8%AA%D9%85%D9%86%D8%AD-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A8%D8%A7%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D9%83%D9%86%D8%AF%D9%8A%D8%A9-4-%D9%82%D8%B7%D8%A7%D8%B9%D8%A7%D8%AA-%D9%84%D9%84%D8%AA%D9%86%D9%82%D9%8A%D8%A8-%D8%A7%D9%84%D8%B0%D9%87%D8%A8",
+   "publishedAt": "2027-01-01T12:46:58.000Z"
   }
  },
  "notesV": 5

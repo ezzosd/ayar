@@ -835,6 +835,91 @@ function countryInsights(c, slug, hist, days, L = 'ar') {
 <!--ay-insights:end-->`;
 }
 
+
+// A 200-300 word original section per price page: what moved the price today, the month in
+// one paragraph, and the gap between the raw metal and the shop estimate. Every sentence
+// carries a figure computed from the recorded series, so the text changes with the data
+// instead of repeating one template.
+const PEGGED = new Set(['saudi-arabia', 'uae', 'qatar', 'bahrain', 'oman', 'kuwait', 'jordan']);
+function priceStory(c, slug, hist, days, L = 'ar') {
+  if (!days || days.length < 3) return '';
+  const sy = symL(L, c), dec = c.dec, rd = rateDigits(c);
+  const name = nameL(L, slug, c);
+  const m = (v, d = dec) => `${fmtL(L, v, d)} ${sy}`;
+  const pc = (v) => `<bdi dir="ltr">${v > 0 ? '+' : v < 0 ? '\u2212' : ''}${fmtL(L, Math.abs(v), 2)}%</bdi>`;
+  const k21 = (h) => h.g24 * 21 / 24;
+  const last = days[days.length - 1], prev = days[days.length - 2];
+  const h = hist[last], p = hist[prev];
+  const d21 = pctOf(k21(h), k21(p)), dxau = pctOf(h.xau, p.xau), dfx = pctOf(rateOf(h), rateOf(p));
+  const peg = PEGGED.has(slug);
+  const win = days.slice(-30);
+  const w0 = hist[win[0]], w1 = hist[win[win.length - 1]];
+  const wChg = pctOf(k21(w1), k21(w0));
+  const vals = win.map((d) => ({ d, v: k21(hist[d]) }));
+  const hi = vals.reduce((a, b) => (b.v > a.v ? b : a)), lo = vals.reduce((a, b) => (b.v < a.v ? b : a));
+  const driver = (Math.abs(dxau) >= Math.abs(dfx)) ? 'oz' : 'fx';
+  const flat = Math.abs(dxau) < 0.1 && Math.abs(dfx) < 0.1;
+  const CUR = { ar: { EGP: 'الجنيه المصري', SAR: 'الريال السعودي', AED: 'الدرهم الإماراتي', KWD: 'الدينار الكويتي', QAR: 'الريال القطري', BHD: 'الدينار البحريني', OMR: 'الريال العُماني', JOD: 'الدينار الأردني', IQD: 'الدينار العراقي', MAD: 'الدرهم المغربي', DZD: 'الدينار الجزائري', SDG: 'الجنيه السوداني' }, en: {}, fr: {} }[L]?.[c.cur] || c.cur;
+  const retail = c.retail || 0;
+  const shop = k21(h) * (1 + (retail || ((c.manuf || 0) * (1 + (c.tax || 0)))));
+  const spread = shop - k21(h);
+  const dateToday = dateL(L, last), datePrev = dateL(L, prev);
+
+  const T = {
+    ar: {
+      h1: `ما حرّك سعر الذهب في ${name} اليوم`,
+      p1: flat
+        ? `سعر جرام عيار 21 في ${name} اليوم ${m(k21(h))}، ولم يتحرك تقريبًا عن ${datePrev} (${m(k21(p))}): سعر الأونصة تحرّك ${pc(dxau)} وسعر صرف ${CUR} تحرّك ${pc(dfx)}، وكلاهما داخل نطاق التذبذب اليومي العادي. في الأيام الهادية لا يعكس الرقم حدثًا بعينه، بل استقرار المعدن والعملة معًا.`
+        : driver === 'oz'
+          ? `سعر جرام عيار 21 في ${name} اليوم ${m(k21(h))} مقابل ${m(k21(p))} يوم ${datePrev}، أي ${pc(d21)}. المحرك الأكبر كان سعر الأونصة العالمي: تحرّك ${pc(dxau)}، بينما سعر صرف ${CUR} تحرّك ${pc(dfx)} فقط. ${peg ? `والعملة مربوطة بالدولار، فسعر الصرف يكاد لا يتغيّر، ويصل تغيّر الأونصة إلى الجرام المحلي شبه كاملًا.` : `ولأن العملة تتحرك أيضًا، فما يصل إلى الجرام هو حصيلة الاثنين لا الأونصة وحدها.`}`
+          : `سعر جرام عيار 21 في ${name} اليوم ${m(k21(h))} مقابل ${m(k21(p))} يوم ${datePrev}، أي ${pc(d21)}. المحرك الأكبر كان سعر الصرف: ${CUR} تحرّك ${pc(dfx)} بينما الأونصة ${Math.abs(dxau) < 0.01 ? 'لم تتحرك' : `تحرّكت ${pc(dxau)}`}. ${peg ? `وهذا تحرّك داخل نطاق الربط المعتاد، لا انحرافًا عن سعر الصرف الرسمي.` : `أي أن سعر الذهب محليًا تحرّك بسبب العملة أكثر من تحرّك المعدن نفسه، وهذا ما يفسّر انحراف السعر المحلي عن السعر العالمي في بعض الأيام.`}`,
+      h2: `الشهر في رقمين`,
+      p2: `خلال آخر ${win.length} يومًا في السجل، انتقل جرام عيار 21 من ${m(k21(w0))} يوم ${dateL(L, win[0])} إلى ${m(k21(w1))} (${pc(wChg)}). أعلى قراءة في الفترة ${m(hi.v)} يوم ${dateL(L, hi.d)}، وأدنى قراءة ${m(lo.v)} يوم ${dateL(L, lo.d)}، والفارق بينهما ${m(hi.v - lo.v)} للجرام. ومتوسط الفترة ${m(vals.reduce((a, b) => a + b.v, 0) / vals.length)}، والرقم اليوم ${k21(h) >= vals.reduce((a, b) => a + b.v, 0) / vals.length ? 'أعلى' : 'أدنى'} منه بنسبة ${fmtL(L, Math.abs(pctOf(k21(h), vals.reduce((a, b) => a + b.v, 0) / vals.length)), 1)}%. وهذا يعني أن الرقم اليوم ${Math.abs(wChg) > 3 ? 'تحرّك تحركًا ملموسًا' : 'بقي قريبًا'} عن بداية الفترة، فمن يقرأ حركة يوم واحد كاتجاه يحتاج هذه المقارنة أولًا.`,
+      h3: `الخام وتقدير الصاغة`,
+      p3: retail
+        ? `الرقم الكبير في بطاقة العيار هو تقدير سعر الصاغة، لا قيمة المعدن الخام: ${m(shop)} مقابل ${m(k21(h))} للخام، والفارق ${m(spread)} للجرام يمثل المصنعية وضريبة القيمة المضافة وهامش التاجر مجتمعة. أما «سعر الخام» في السطر الثاني فهو قيمة المعدن وحده، وهو الرقم الذي يقارن به عيار بعيار آخر ويُبنى عليه سعر إعادة البيع. الخلط بين الرقمين هو أكثر ما يجعل قارئًا يظن أن محلًا «يغلّي» عليه، والفارق في الحقيقة بنود معلومة على الفاتورة.`
+        : `الرقم في بطاقة العيار هو قيمة المعدن الخام، وليس سعرًا نهائيًا في محل: ${m(k21(h))} للجرام. ما يضيفه الصاغة فوقه يختلف بحسب البلد والقطعة: مصنعية الصياغة${c.manuf ? ` (تقديريًا ${fmtL(L, c.manuf * 100, 1)}% هنا)` : ''}${c.tax ? ` وضريبة ${fmtL(L, c.tax * 100, 1)}% على المصنعية` : ''} وهامش التاجر. ولذلك يظهر الفرق بين رقم الصفحة وسعر المحل، وليس لأنه فرق في الذهب.${c.manuf ? ` ولو أضفنا المصنعية والضريبة إلى الرقم الحالي لوصل الجرام إلى نحو ${m(k21(h) * (1 + (c.manuf || 0) * (1 + (c.tax || 0))))} قبل هامش التاجر، وهو رقم تقديري يتغيّر بتغيّر القطعة لا سعرًا معلنًا من محل.` : ` والفرق يتغيّر من قطعة لأخرى ومن محل لآخر، ولهذا لا يصح مقارنة سعر الصفحة بسعر معروض في واجهة محل دون معرفة ما يشمله الأخير.`}${peg ? ` والعملة مربوطة بالدولار، فالفارق الوحيد الذي يتحرك يوميًا في هذا الرقم هو سعر الأونصة.` : ''}`,
+    },
+    en: {
+      h1: `What moved the gold price in ${name} today`,
+      p1: flat
+        ? `A 21K gram in ${name} is ${m(k21(h))} today, essentially unchanged from ${datePrev} (${m(k21(p))}): the ounce ${Math.abs(dxau) < 0.01 ? 'did not move' : `moved ${pc(dxau)}`} and the ${c.cur} rate ${Math.abs(dfx) < 0.01 ? 'did not move' : `moved ${pc(dfx)}`}, both inside the normal daily range. On a quiet day the figure reflects a steady metal and a steady currency rather than one event.`
+        : driver === 'oz'
+          ? `A 21K gram in ${name} is ${m(k21(h))} today against ${m(k21(p))} on ${datePrev}, ${pc(d21)}. The larger driver was the world ounce price, up or down ${pc(dxau)}, while the ${c.cur} rate moved ${pc(dfx)}. ${peg ? `The currency is pegged to the dollar, so the rate barely moves and the ounce change reaches the local gram almost in full.` : `Because the currency moves too, the gram carries the result of both, not the ounce alone.`}`
+          : `A 21K gram in ${name} is ${m(k21(h))} today against ${m(k21(p))} on ${datePrev}, ${pc(d21)}. The larger driver was the exchange rate: the ${c.cur} moved ${pc(dfx)} while the ounce moved ${pc(dxau)}. ${peg ? `That is movement inside the usual peg band, not a departure from the official rate.` : `The local price therefore moved because of the currency more than the metal, which is why a local price can drift away from the world price on a given day.`}`,
+      h2: `The month in two numbers`,
+      p2: `Across the last ${win.length} recorded days the 21K gram went from ${m(k21(w0))} on ${dateL(L, win[0])} to ${m(k21(w1))} (${pc(wChg)}). The high was ${m(hi.v)} on ${dateL(L, hi.d)} and the low ${m(lo.v)} on ${dateL(L, lo.d)}, a range of ${m(hi.v - lo.v)} per gram. The average over the period is ${m(vals.reduce((a, b) => a + b.v, 0) / vals.length)}, which puts today ${k21(h) >= vals.reduce((a, b) => a + b.v, 0) / vals.length ? 'above' : 'below'} it by ${fmtL(L, Math.abs(pctOf(k21(h), vals.reduce((a, b) => a + b.v, 0) / vals.length)), 1)}%. Today's figure sits ${Math.abs(wChg) > 3 ? 'well away from' : 'close to'} the start of the month, which is worth knowing before reading one day's move as a trend.`,
+      h3: `Raw metal and the shop estimate`,
+      p3: retail
+        ? `The headline on the karat card is the shop estimate, not the raw metal: ${m(shop)} against ${m(k21(h))} raw, and the ${m(spread)} per gram between them is workmanship, VAT and the dealer's margin together. The "raw metal price" line under it is the metal alone, the figure you compare across karats and the base a buyback is built on. Mixing the two is the usual reason a buyer thinks a shop is overcharging, when the gap is a set of named lines on the invoice.`
+        : `The figure on the karat card is the raw metal value, not a final price in a shop: ${m(k21(h))} per gram. What a jeweller adds on top depends on the country and the piece: workmanship${c.manuf ? ` (roughly ${fmtL(L, c.manuf * 100, 1)}% here)` : ''}${c.tax ? ` and ${fmtL(L, c.tax * 100, 1)}% tax on the workmanship` : ''}, plus the dealer's margin. That is the gap between the page and the shop counter, and it is not a difference in the gold.${c.manuf ? ` Adding workmanship and tax to today's figure puts the gram near ${m(k21(h) * (1 + (c.manuf || 0) * (1 + (c.tax || 0))))} before the dealer's margin: an estimate that moves with the piece, not a shop's quoted price.` : ` The gap varies by piece and by shop, so comparing this page with a window price only works when you know what the window price includes.`}${peg ? ` With the currency pegged to the dollar, the ounce is the only part of this figure that moves day to day.` : ''}`,
+    },
+    fr: {
+      h1: `Ce qui a fait bouger le prix de l’or en ${name} aujourd’hui`,
+      p1: flat
+        ? `Le gramme 21 carats vaut ${m(k21(h))} en ${name} aujourd’hui, pratiquement inchangé depuis le ${datePrev} (${m(k21(p))}) : l’once ${Math.abs(dxau) < 0.01 ? 'n’a pas bougé' : `a bougé de ${pc(dxau)}`} et le taux ${c.cur} ${Math.abs(dfx) < 0.01 ? 'non plus' : `de ${pc(dfx)}`}, tous deux dans la plage quotidienne habituelle. Un jour calme reflète un métal et une monnaie stables plutôt qu’un événement précis.`
+        : driver === 'oz'
+          ? `Le gramme 21 carats vaut ${m(k21(h))} en ${name} aujourd’hui contre ${m(k21(p))} le ${datePrev}, soit ${pc(d21)}. Le moteur principal était le cours de l’once, ${pc(dxau)}, tandis que le taux ${c.cur} n’a bougé que de ${pc(dfx)}. ${peg ? `La monnaie est arrimée au dollar : le taux ne bouge presque pas et la variation de l’once passe presque entièrement dans le gramme local.` : `Comme la monnaie bouge aussi, le gramme porte le résultat des deux, et non de l’once seule.`}`
+          : `Le gramme 21 carats vaut ${m(k21(h))} en ${name} aujourd’hui contre ${m(k21(p))} le ${datePrev}, soit ${pc(d21)}. Le moteur principal était le taux de change : le ${c.cur} a bougé de ${pc(dfx)} alors que l’once bougeait de ${pc(dxau)}. ${peg ? `Il s’agit d’un mouvement dans la bande d’arrimage habituelle, pas d’un écart au taux officiel.` : `Le prix local a donc bougé à cause de la monnaie plus que du métal, ce qui explique qu’un prix local puisse s’écarter du prix mondial certains jours.`}`,
+      h2: `Le mois en deux chiffres`,
+      p2: `Sur les ${win.length} derniers jours du relevé, le gramme 21 carats est passé de ${m(k21(w0))} le ${dateL(L, win[0])} à ${m(k21(w1))} (${pc(wChg)}). Le plus haut a été ${m(hi.v)} le ${dateL(L, hi.d)} et le plus bas ${m(lo.v)} le ${dateL(L, lo.d)}, soit un écart de ${m(hi.v - lo.v)} par gramme. La moyenne de la période est de ${m(vals.reduce((a, b) => a + b.v, 0) / vals.length)}, ce qui place le chiffre du jour ${k21(h) >= vals.reduce((a, b) => a + b.v, 0) / vals.length ? 'au-dessus' : 'en dessous'} de ${fmtL(L, Math.abs(pctOf(k21(h), vals.reduce((a, b) => a + b.v, 0) / vals.length)), 1)} %. Le chiffre du jour est ${Math.abs(wChg) > 3 ? 'loin de' : 'proche de'} celui du début du mois : à savoir avant de lire une séance comme une tendance.`,
+      h3: `Métal brut et estimation boutique`,
+      p3: retail
+        ? `Le grand chiffre de la carte est l’estimation boutique, pas la valeur du métal brut : ${m(shop)} contre ${m(k21(h))} brut, et les ${m(spread)} par gramme entre les deux représentent la façon, la TVA et la marge du négociant réunies. La ligne « prix du métal brut » en dessous est le métal seul, la base de comparaison entre carats et celle du rachat. Confondre les deux est la raison habituelle pour laquelle un acheteur croit que la boutique exagère, alors que l’écart est un ensemble de lignes nommées sur la facture.`
+        : `Le chiffre de la carte est la valeur du métal brut, pas un prix final en boutique : ${m(k21(h))} le gramme. Ce que le bijoutier ajoute dépend du pays et de la pièce : la façon${c.manuf ? ` (environ ${fmtL(L, c.manuf * 100, 1)} % ici)` : ''}${c.tax ? ` et ${fmtL(L, c.tax * 100, 1)} % de taxe sur la façon` : ''}, plus la marge du négociant. C’est l’écart entre la page et le comptoir, et ce n’est pas une différence d’or.${c.manuf ? ` En ajoutant la façon et la taxe au chiffre du jour, le gramme approche ${m(k21(h) * (1 + (c.manuf || 0) * (1 + (c.tax || 0))))} avant la marge du négociant : une estimation qui varie avec la pièce, pas un prix affiché.` : ` L’écart varie selon la pièce et la boutique : comparer cette page à un prix de vitrine n’a de sens qu’en sachant ce que ce prix inclut.`}${peg ? ` La monnaie étant arrimée au dollar, l’once est la seule part de ce chiffre qui bouge au jour le jour.` : ''}`,
+    },
+  }[L];
+
+  return `<!--ay-story:start--><section class="seo-country-intro" id="ay-price-story" aria-label="${T.h1}">
+<h2>${T.h1}</h2>
+<p>${T.p1}</p>
+<h2>${T.h2}</h2>
+<p>${T.p2}</p>
+<h2>${T.h3}</h2>
+<p>${T.p3}</p>
+</section><!--ay-story:end-->`;
+}
+
 for (const [slug, { c, hist, days }] of Object.entries(built)) {
   const k21 = (h) => h.g24 * 21 / 24;
   const off = OFFICIAL.has(slug);
@@ -850,12 +935,24 @@ for (const [slug, { c, hist, days }] of Object.entries(built)) {
     let hub = fs.readFileSync(hubFile, 'utf8');
     const block = countryInsights(c, slug, hist, days, L);
     const marked = /<!--ay-insights:start-->[\s\S]*?<!--ay-insights:end-->/;
-    if (marked.test(hub)) hub = hub.replace(marked, () => block);
-    else {
+    const story = priceStory(c, slug, hist, days, L);
+    // Self-healing placement: drop every previous insights/story block, then write one of
+    // each right before the country introduction. Nothing can nest or duplicate.
+    hub = hub.replace(/<!--ay-story:start-->[\s\S]*?<!--ay-story:end-->/g, '');
+    hub = hub.replace(/<!--ay-insights:start-->[\s\S]*?<!--ay-insights:end-->/g, '');
+    {
       const anchor = '<section class="seo-country-intro"';
       const at = hub.indexOf(anchor);
-      if (at === -1) { console.log('no insights anchor in', L, slug); continue; }
-      hub = hub.slice(0, at) + block + '\n' + hub.slice(at);
+      if (at === -1) console.log('no insights anchor in', L, slug);
+      else hub = hub.slice(0, at) + block + story + '\n' + hub.slice(at);
+    }
+    // the home page carries the Egypt story too, so home and the Egypt page agree
+    if (slug === 'egypt' && story) {
+      const homeFile = path.join(root, LOC[L].prefix.slice(1), 'index.html');
+      if (fs.existsSync(homeFile)) {
+        let home = fs.readFileSync(homeFile, 'utf8').replace(/<!--ay-story:start-->[\s\S]*?<!--ay-story:end-->/g, '');
+        if (home.includes('<!--/ay-ssr:home-->')) writeIfChanged(homeFile, home.replace('<!--/ay-ssr:home-->', '<!--/ay-ssr:home-->' + story));
+      }
     }
     writeIfChanged(hubFile, hub);
   }
