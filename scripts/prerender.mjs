@@ -1031,6 +1031,17 @@ for (const [slug, { c, hist, days }] of Object.entries(built)) {
       : `والأرقام في ${c.name} هنا للمعدن وحده، وما يضيفه البائع من مصنعية ورسوم يبقى خارجها.`;
     return `<p>الفائدة العملية من هذا السجل أنك تستطيع مقارنة يوم بيوم بدل الاعتماد على رقم واحد متغير: سعر ${arDate(days[0])} مقابل سعر ${arDate(days[days.length - 1])}، وأي يوم في المنتصف بينهما. ${chargeLine} ومن يريد سعر الصاغة اليوم يجد تقديره في صفحة السعر الحية، ومن يريد سعر المعدن الخام يجده في هذا السجل وفي صفحة ${c.name} نفسها. ويغطي السجل ${days.length} يومًا من أصل ${Math.round((Date.parse(days[days.length - 1]) - Date.parse(days[0])) / 86400000) + 1} يومًا تقويميًا بين أول وآخر تاريخ، فاليوم غير المسجل ليس يومًا بلا سعر بالضرورة، بل قد يكون يومًا لم يُضف بعد.</p>`;
   })();
+  // Cross-links between the twelve archives, written into the generator so a rebuild keeps them.
+  const crossPara = (() => {
+    const SIB = { egypt: ['saudi-arabia', 'uae'], 'saudi-arabia': ['uae', 'egypt'], uae: ['saudi-arabia', 'qatar'],
+      kuwait: ['qatar', 'bahrain'], qatar: ['bahrain', 'kuwait'], bahrain: ['qatar', 'kuwait'],
+      oman: ['uae', 'bahrain'], jordan: ['egypt', 'saudi-arabia'], iraq: ['kuwait', 'jordan'],
+      morocco: ['algeria', 'egypt'], algeria: ['morocco', 'egypt'], sudan: ['egypt', 'algeria'] };
+    const sibs = SIB[slug];
+    if (!sibs) return '';
+    const links = sibs.map((x) => `<a href="/gold-price/${x}/archive/">أرشيف ${COUNTRIES[x].name}</a>`).join(' و');
+    return `<p id="ay-crosslinks">ولمن يقارن بين الأسواق، سجل ${c.name} يُقرأ مع ${links}، ومع <a href="/gold-price/${slug}/">${c.name} اليوم</a> حيث السعر الحي والتحديث الأخير.</p>`;
+  })();
   const list = days.slice().reverse().map(d => `<li><span>${arDate(d)}</span> · عيار 21: ${fmt(k21(hist[d]), c.dec)} ${c.sym} · عيار 24: ${fmt(hist[d].g24, c.dec)} ${c.sym}</li>`).join('\n');
   const abody = `<h1>سعر الذهب في ${c.name} يومًا بيوم</h1>
 <p class="sub">أرشيف يومي لسعر جرام الذهب بعملة ${c.name} (${c.cur})، يبدأ من ${arDate(days[0])}.</p>
@@ -1041,6 +1052,7 @@ ${summary}
 ${streakPara}
 ${shapePara}
 ${usePara}
+${crossPara}
 <ul class="days">${list}</ul>
 <a class="cta" href="/gold-price/${slug}/">سعر الذهب اليوم في ${c.name} (مباشر)</a> <a href="/news/">أخبار الذهب والعملات</a>`;
   writeIfChanged(path.join(root, 'gold-price', slug, 'archive', 'index.html'), shell({
