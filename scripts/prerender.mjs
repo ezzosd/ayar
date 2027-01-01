@@ -870,6 +870,10 @@ function priceStory(c, slug, hist, days, L = 'ar') {
       h1: `ما حرّك سعر الذهب في ${name} اليوم`,
       p1: flat
         ? `سعر جرام عيار 21 في ${name} اليوم ${m(k21(h))}، ولم يتحرك تقريبًا عن ${datePrev} (${m(k21(p))}): سعر الأونصة تحرّك ${pc(dxau)} وسعر صرف ${CUR} تحرّك ${pc(dfx)}، وكلاهما داخل نطاق التذبذب اليومي العادي. في الأيام الهادية لا يعكس الرقم حدثًا بعينه، بل استقرار المعدن والعملة معًا.`
+        : (!flat && Math.abs(dxau) >= 0.1 && Math.abs(dfx) >= 0.1 && Math.sign(dxau) === Math.sign(dfx))
+          ? `سعر جرام عيار 21 في ${name} اليوم ${m(k21(h))} مقابل ${m(k21(p))} يوم ${datePrev}، أي ${pc(d21)}. هنا تحرّك الاثنان في الاتجاه نفسه: الأونصة ${pc(dxau)} وسعر صرف ${CUR} ${pc(dfx)}، فتراكم الأثران في الجرام بدل أن يلغي أحدهما الآخر. ${peg ? `والعملة مربوطة بالدولار، فهذا التحرك يبقى داخل نطاق الربط ولا يعني انحرافًا في سعر الصرف الرسمي.` : `ولذلك يتحرك الجرام بقدر ما يجمعه الاثنان، وهو ما لا يظهر لمن ينظر إلى سعر الأونصة وحده.`}`
+          : (!flat && Math.abs(dxau) >= 0.1 && Math.abs(dfx) >= 0.1)
+            ? `سعر جرام عيار 21 في ${name} اليوم ${m(k21(h))} مقابل ${m(k21(p))} يوم ${datePrev}، أي ${pc(d21)}. تحرّك الاثنان في اتجاهين متعاكسين: الأونصة ${pc(dxau)} وسعر صرف ${CUR} ${pc(dfx)}، فذهب جزء من الحركة إلى إلغاء جزء آخر، ووصل إلى الجرام صافي الفرق بينهما لا مجموعهما. ${peg ? `والعملة مربوطة بالدولار، فالحركة هنا تبقى محدودة داخل نطاق الربط.` : `وهذا الفرق العملي بين قراءة الأونصة وقراءة السعر المحلي: الأول قد يقول صعودًا والثاني يقول هبوطًا في اليوم نفسه.`}`
         : driver === 'oz'
           ? `سعر جرام عيار 21 في ${name} اليوم ${m(k21(h))} مقابل ${m(k21(p))} يوم ${datePrev}، أي ${pc(d21)}. المحرك الأكبر كان سعر الأونصة العالمي: تحرّك ${pc(dxau)}، بينما سعر صرف ${CUR} تحرّك ${pc(dfx)} فقط. ${peg ? `والعملة مربوطة بالدولار، فسعر الصرف يكاد لا يتغيّر، ويصل تغيّر الأونصة إلى الجرام المحلي شبه كاملًا.` : `ولأن العملة تتحرك أيضًا، فما يصل إلى الجرام هو حصيلة الاثنين لا الأونصة وحدها.`}`
           : `سعر جرام عيار 21 في ${name} اليوم ${m(k21(h))} مقابل ${m(k21(p))} يوم ${datePrev}، أي ${pc(d21)}. المحرك الأكبر كان سعر الصرف: ${CUR} تحرّك ${pc(dfx)} بينما الأونصة ${Math.abs(dxau) < 0.01 ? 'لم تتحرك' : `تحرّكت ${pc(dxau)}`}. ${peg ? `وهذا تحرّك داخل نطاق الربط المعتاد، لا انحرافًا عن سعر الصرف الرسمي.` : `أي أن سعر الذهب محليًا تحرّك بسبب العملة أكثر من تحرّك المعدن نفسه، وهذا ما يفسّر انحراف السعر المحلي عن السعر العالمي في بعض الأيام.`}`,
@@ -884,6 +888,10 @@ function priceStory(c, slug, hist, days, L = 'ar') {
       h1: `What moved the gold price in ${name} today`,
       p1: flat
         ? `A 21K gram in ${name} is ${m(k21(h))} today, essentially unchanged from ${datePrev} (${m(k21(p))}): the ounce ${Math.abs(dxau) < 0.01 ? 'did not move' : `moved ${pc(dxau)}`} and the ${c.cur} rate ${Math.abs(dfx) < 0.01 ? 'did not move' : `moved ${pc(dfx)}`}, both inside the normal daily range. On a quiet day the figure reflects a steady metal and a steady currency rather than one event.`
+        : (!flat && Math.abs(dxau) >= 0.1 && Math.abs(dfx) >= 0.1 && Math.sign(dxau) === Math.sign(dfx))
+          ? `A 21K gram in ${name} is ${m(k21(h))} today against ${m(k21(p))} on ${datePrev}, ${pc(d21)}. Both moved the same way: the ounce ${pc(dxau)} and the ${c.cur} ${pc(dfx)}, so the two moves added up in the local gram instead of cancelling out. ${peg ? `With the currency pegged to the dollar, that movement stays inside the peg band and does not signal a change in the official rate.` : `That is why the gram can move by what the two add up to, which the ounce price alone does not show.`}`
+          : (!flat && Math.abs(dxau) >= 0.1 && Math.abs(dfx) >= 0.1)
+            ? `A 21K gram in ${name} is ${m(k21(h))} today against ${m(k21(p))} on ${datePrev}, ${pc(d21)}. The two moved in opposite directions: the ounce ${pc(dxau)} and the ${c.cur} ${pc(dfx)}, so part of the move cancelled the other out and the gram carries the net difference, not the sum. ${peg ? `With the currency pegged to the dollar, the movement stays inside the usual band.` : `That is the practical gap between reading the ounce and reading the local price: one can point up and the other down on the same day.`}`
         : driver === 'oz'
           ? `A 21K gram in ${name} is ${m(k21(h))} today against ${m(k21(p))} on ${datePrev}, ${pc(d21)}. The larger driver was the world ounce price, up or down ${pc(dxau)}, while the ${c.cur} rate moved ${pc(dfx)}. ${peg ? `The currency is pegged to the dollar, so the rate barely moves and the ounce change reaches the local gram almost in full.` : `Because the currency moves too, the gram carries the result of both, not the ounce alone.`}`
           : `A 21K gram in ${name} is ${m(k21(h))} today against ${m(k21(p))} on ${datePrev}, ${pc(d21)}. The larger driver was the exchange rate: the ${c.cur} moved ${pc(dfx)} while the ounce moved ${pc(dxau)}. ${peg ? `That is movement inside the usual peg band, not a departure from the official rate.` : `The local price therefore moved because of the currency more than the metal, which is why a local price can drift away from the world price on a given day.`}`,
@@ -898,6 +906,10 @@ function priceStory(c, slug, hist, days, L = 'ar') {
       h1: `Ce qui a fait bouger le prix de l’or en ${name} aujourd’hui`,
       p1: flat
         ? `Le gramme 21 carats vaut ${m(k21(h))} en ${name} aujourd’hui, pratiquement inchangé depuis le ${datePrev} (${m(k21(p))}) : l’once ${Math.abs(dxau) < 0.01 ? 'n’a pas bougé' : `a bougé de ${pc(dxau)}`} et le taux ${c.cur} ${Math.abs(dfx) < 0.01 ? 'non plus' : `de ${pc(dfx)}`}, tous deux dans la plage quotidienne habituelle. Un jour calme reflète un métal et une monnaie stables plutôt qu’un événement précis.`
+        : (!flat && Math.abs(dxau) >= 0.1 && Math.abs(dfx) >= 0.1 && Math.sign(dxau) === Math.sign(dfx))
+          ? `Le gramme 21 carats vaut ${m(k21(h))} en ${name} aujourd’hui contre ${m(k21(p))} le ${datePrev}, soit ${pc(d21)}. Les deux ont bougé dans le même sens : l’once ${pc(dxau)} et le ${c.cur} ${pc(dfx)}, si bien que les deux mouvements se sont additionnés dans le gramme local au lieu de s’annuler. ${peg ? `La monnaie étant arrimée au dollar, ce mouvement reste dans la bande d’arrimage et ne traduit pas un changement du taux officiel.` : `C’est pourquoi le gramme peut bouger de la somme des deux, ce que le cours de l’once ne montre pas.`}`
+          : (!flat && Math.abs(dxau) >= 0.1 && Math.abs(dfx) >= 0.1)
+            ? `Le gramme 21 carats vaut ${m(k21(h))} en ${name} aujourd’hui contre ${m(k21(p))} le ${datePrev}, soit ${pc(d21)}. Les deux ont bougé en sens opposé : l’once ${pc(dxau)} et le ${c.cur} ${pc(dfx)}, une partie du mouvement a donc annulé l’autre et le gramme porte la différence nette, pas la somme. ${peg ? `La monnaie étant arrimée au dollar, le mouvement reste dans la bande habituelle.` : `C’est l’écart pratique entre la lecture de l’once et celle du prix local : l’une peut monter et l’autre baisser le même jour.`}`
         : driver === 'oz'
           ? `Le gramme 21 carats vaut ${m(k21(h))} en ${name} aujourd’hui contre ${m(k21(p))} le ${datePrev}, soit ${pc(d21)}. Le moteur principal était le cours de l’once, ${pc(dxau)}, tandis que le taux ${c.cur} n’a bougé que de ${pc(dfx)}. ${peg ? `La monnaie est arrimée au dollar : le taux ne bouge presque pas et la variation de l’once passe presque entièrement dans le gramme local.` : `Comme la monnaie bouge aussi, le gramme porte le résultat des deux, et non de l’once seule.`}`
           : `Le gramme 21 carats vaut ${m(k21(h))} en ${name} aujourd’hui contre ${m(k21(p))} le ${datePrev}, soit ${pc(d21)}. Le moteur principal était le taux de change : le ${c.cur} a bougé de ${pc(dfx)} alors que l’once bougeait de ${pc(dxau)}. ${peg ? `Il s’agit d’un mouvement dans la bande d’arrimage habituelle, pas d’un écart au taux officiel.` : `Le prix local a donc bougé à cause de la monnaie plus que du métal, ce qui explique qu’un prix local puisse s’écarter du prix mondial certains jours.`}`,
@@ -910,13 +922,17 @@ function priceStory(c, slug, hist, days, L = 'ar') {
     },
   }[L];
 
+  // Three reading orders, fixed per country, so the twelve pages do not share one layout.
+  const blocks = [{ h: T.h1, p: T.p1 }, { h: T.h2, p: T.p2 }, { h: T.h3, p: T.p3 }];
+  const ORDERS = {
+    'egypt': [0, 1, 2], 'saudi-arabia': [1, 0, 2], 'uae': [0, 2, 1], 'kuwait': [1, 2, 0],
+    'qatar': [2, 0, 1], 'bahrain': [1, 0, 2], 'oman': [0, 2, 1], 'jordan': [2, 1, 0],
+    'iraq': [0, 1, 2], 'morocco': [1, 2, 0], 'algeria': [2, 0, 1], 'sudan': [0, 1, 2],
+  };
+  const order = ORDERS[slug] || [0, 1, 2];
+  const body = order.map((i) => `<h2>${blocks[i].h}</h2>\n<p>${blocks[i].p}</p>`).join('\n');
   return `<!--ay-story:start--><section class="seo-country-intro" id="ay-price-story" aria-label="${T.h1}">
-<h2>${T.h1}</h2>
-<p>${T.p1}</p>
-<h2>${T.h2}</h2>
-<p>${T.p2}</p>
-<h2>${T.h3}</h2>
-<p>${T.p3}</p>
+${body}
 </section><!--ay-story:end-->`;
 }
 
@@ -1031,6 +1047,17 @@ for (const [slug, { c, hist, days }] of Object.entries(built)) {
       : `والأرقام في ${c.name} هنا للمعدن وحده، وما يضيفه البائع من مصنعية ورسوم يبقى خارجها.`;
     return `<p>الفائدة العملية من هذا السجل أنك تستطيع مقارنة يوم بيوم بدل الاعتماد على رقم واحد متغير: سعر ${arDate(days[0])} مقابل سعر ${arDate(days[days.length - 1])}، وأي يوم في المنتصف بينهما. ${chargeLine} ومن يريد سعر الصاغة اليوم يجد تقديره في صفحة السعر الحية، ومن يريد سعر المعدن الخام يجده في هذا السجل وفي صفحة ${c.name} نفسها. ويغطي السجل ${days.length} يومًا من أصل ${Math.round((Date.parse(days[days.length - 1]) - Date.parse(days[0])) / 86400000) + 1} يومًا تقويميًا بين أول وآخر تاريخ، فاليوم غير المسجل ليس يومًا بلا سعر بالضرورة، بل قد يكون يومًا لم يُضف بعد.</p>`;
   })();
+  // Cross-links between the twelve archives, written into the generator so a rebuild keeps them.
+  const crossPara = (() => {
+    const SIB = { egypt: ['saudi-arabia', 'uae'], 'saudi-arabia': ['uae', 'egypt'], uae: ['saudi-arabia', 'qatar'],
+      kuwait: ['qatar', 'bahrain'], qatar: ['bahrain', 'kuwait'], bahrain: ['qatar', 'kuwait'],
+      oman: ['uae', 'bahrain'], jordan: ['egypt', 'saudi-arabia'], iraq: ['kuwait', 'jordan'],
+      morocco: ['algeria', 'egypt'], algeria: ['morocco', 'egypt'], sudan: ['egypt', 'algeria'] };
+    const sibs = SIB[slug];
+    if (!sibs) return '';
+    const links = sibs.map((x) => `<a href="/gold-price/${x}/archive/">أرشيف ${COUNTRIES[x].name}</a>`).join(' و');
+    return `<p id="ay-crosslinks">ولمن يقارن بين الأسواق، سجل ${c.name} يُقرأ مع ${links}، ومع <a href="/gold-price/${slug}/">${c.name} اليوم</a> حيث السعر الحي والتحديث الأخير.</p>`;
+  })();
   const list = days.slice().reverse().map(d => `<li><span>${arDate(d)}</span> · عيار 21: ${fmt(k21(hist[d]), c.dec)} ${c.sym} · عيار 24: ${fmt(hist[d].g24, c.dec)} ${c.sym}</li>`).join('\n');
   const abody = `<h1>سعر الذهب في ${c.name} يومًا بيوم</h1>
 <p class="sub">أرشيف يومي لسعر جرام الذهب بعملة ${c.name} (${c.cur})، يبدأ من ${arDate(days[0])}.</p>
@@ -1041,6 +1068,7 @@ ${summary}
 ${streakPara}
 ${shapePara}
 ${usePara}
+${crossPara}
 <ul class="days">${list}</ul>
 <a class="cta" href="/gold-price/${slug}/">سعر الذهب اليوم في ${c.name} (مباشر)</a> <a href="/news/">أخبار الذهب والعملات</a>`;
   writeIfChanged(path.join(root, 'gold-price', slug, 'archive', 'index.html'), shell({
