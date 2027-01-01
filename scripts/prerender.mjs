@@ -956,6 +956,7 @@ for (const [slug, { c, hist, days }] of Object.entries(built)) {
     }
     writeIfChanged(hubFile, hub);
   }
+  const CURNAME = { EGP: 'الجنيه المصري', SAR: 'الريال السعودي', AED: 'الدرهم الإماراتي', KWD: 'الدينار الكويتي', QAR: 'الريال القطري', BHD: 'الدينار البحريني', OMR: 'الريال العُماني', JOD: 'الدينار الأردني', IQD: 'الدينار العراقي', MAD: 'الدرهم المغربي', DZD: 'الدينار الجزائري', SDG: 'الجنيه السوداني' };
   const av = days.map((d) => k21(hist[d]));
   const aHi = days.map((d) => ({ d, v: k21(hist[d]) })).reduce((a, b) => (b.v > a.v ? b : a));
   const aLo = days.map((d) => ({ d, v: k21(hist[d]) })).reduce((a, b) => (b.v < a.v ? b : a));
@@ -980,8 +981,56 @@ for (const [slug, { c, hist, days }] of Object.entries(built)) {
     }
     const total = Math.max(1, oz + fx + both);
     const pct = (n) => Math.round((n / total) * 100);
-    return `وفي هذه الفترة كان سعر الأونصة هو المحرك الأكبر لتغيّر سعر الجرام في ${oz} من ${total} حركة يومية (${pct(oz)}%)، وسعر صرف ${c.cur} مقابل الدولار في ${fx} حركة (${pct(fx)}%)، وتحرك الاثنان معًا بالوزن نفسه في ${both === 0 ? 'صفر حركة' : both === 1 ? 'حركة واحدة' : both === 2 ? 'حركتين' : both <= 10 ? `${both} حركات` : `${both} حركة`} (${pct(both)}%). ${fx === 0 ? `سعر الصرف لم يتحرك بما يكفي ليبقى أثره ظاهرًا خلال الفترة، فالمنحنى هنا منحنى الأونصة تقريبًا.` : `ولهذا لا يكفي أن تتابع سعر الأونصة وحدها لتعرف سعر الجرام في ${c.name}؛ حركة العملة المحلية تظهر في الرقم حتى لو وقف المعدن.`}`;
+    return `وفي هذه الفترة كان سعر الأونصة هو المحرك الأكبر لتغيّر سعر الجرام في ${oz} من ${total} حركة يومية (${pct(oz)}%)، وسعر صرف ${CURNAME[c.cur] || c.cur} مقابل الدولار في ${fx} حركة (${pct(fx)}%)، وتحرك الاثنان معًا بالوزن نفسه في ${both === 0 ? 'صفر حركة' : both === 1 ? 'حركة واحدة' : both === 2 ? 'حركتين' : both <= 10 ? `${both} حركات` : `${both} حركة`} (${pct(both)}%). ${fx === 0 ? `سعر الصرف لم يتحرك بما يكفي ليبقى أثره ظاهرًا خلال الفترة، فالمنحنى هنا منحنى الأونصة تقريبًا.` : `ولهذا لا يكفي أن تتابع سعر الأونصة وحدها لتعرف سعر الجرام في ${c.name}؛ حركة العملة المحلية تظهر في الرقم حتى لو وقف المعدن.`}`;
   })()}</p>`;
+  // Streaks and the shape of the month: computed from the recorded series, so every
+  // country's archive says something different about its own thirty days.
+  const streakPara = (() => {
+    const moves2 = [];
+    for (let j = 1; j < days.length; j++) moves2.push({ d: days[j], v: k21(hist[days[j]]) - k21(hist[days[j - 1]]) });
+    if (!moves2.length) return '';
+    let up = 0, down = 0, upBest = 0, downBest = 0, upAt = null, downAt = null;
+    for (const m of moves2) {
+      if (m.v > 0) { up++; down = 0; if (up > upBest) { upBest = up; upAt = m.d; } }
+      else if (m.v < 0) { down++; up = 0; if (down > downBest) { downBest = down; downAt = m.d; } }
+      else { up = 0; down = 0; }
+    }
+    const ups = moves2.filter((m) => m.v > 0).length, downs = moves2.filter((m) => m.v < 0).length, flat = moves2.length - ups - downs;
+    const pctUp = Math.round((ups / moves2.length) * 100);
+    const spread = ((aHi.v - aLo.v) / aAvg) * 100;
+    const band = moves2.filter((m) => Math.abs(m.v) <= aAvg * 0.01).length;
+    return `<p>ومن شكل الحركة داخل الفترة: ${pctUp}% من الحركات اليومية كانت صعودًا${flat ? `، و${flat} منها بلا تغيير` : ''}. أطول سلسلة صاعدة ${upBest === 0 ? 'لم تتجاوز يومًا واحدًا' : `${upBest === 1 ? 'يوم واحد' : upBest === 2 ? 'يومين' : `${upBest} أيام متتالية`}`}${upAt ? ` وانتهت يوم ${arDate(upAt)}` : ''}، وأطول سلسلة هابطة ${downBest === 0 ? 'لم تتجاوز يومًا واحدًا' : `${downBest === 1 ? 'يوم واحد' : downBest === 2 ? 'يومين' : `${downBest} أيام متتالية`}`}${downAt ? ` وانتهت يوم ${arDate(downAt)}` : ''}. و${band} من الحركات كانت أصغر من 1% من المتوسط، أي تذبذبًا هادئًا لا اتجاهًا، والفرق بين أعلى وأدنى يوم في الفترة يعادل ${fmt(spread, 1)}% من متوسط السعر.</p>`;
+  })();
+  // A second reading of the same series: the size of an ordinary day, the two extremes,
+  // and where today sits inside the month's range. Different numbers on every page.
+  const shapePara = (() => {
+    const mv = [];
+    for (let j = 1; j < days.length; j++) mv.push({ d: days[j], v: k21(hist[days[j]]) - k21(hist[days[j - 1]]), p: pctOf(k21(hist[days[j]]), k21(hist[days[j - 1]])) });
+    if (mv.length < 3) return '';
+    const avgAbs = mv.reduce((a, b) => a + Math.abs(b.v), 0) / mv.length;
+    const avgPct = mv.reduce((a, b) => a + Math.abs(b.p), 0) / mv.length;
+    const best = mv.reduce((a, b) => (b.v > a.v ? b : a)), worst = mv.reduce((a, b) => (b.v < a.v ? b : a));
+    const above = av.filter((x) => x > aAvg).length;
+    const posInRange = aHi.v > aLo.v ? ((k21(aLast) - aLo.v) / (aHi.v - aLo.v)) * 100 : 50;
+    const regime = PEGGED.has(slug)
+      ? `والعملة مربوطة بالدولار، فمعظم هذه الحركة جاءت من الأونصة وحدها، وهو ما يجعل قراءة الأرشيف في ${c.name} أقرب إلى قراءة سعر المعدن العالمي.`
+      : OFFICIAL.has(slug)
+        ? `وسعر الصرف هنا ليس رقمًا واحدًا: الصفحة تحسب على السعر المعلن في مصدرها، وقد يختلف سعر السوق الموازي، فقارن دائمًا أساس الحساب قبل أن تقرأ الفرق بين يومين.`
+        : `والعملة تتحرك أمام الدولار، فجزء من هذه الحركة ليس ذهبًا في الأصل، بل تغيّر في سعر الصرف، وهو ما يفسر أيامًا يتحرك فيها الجرام المحلي عكس الأونصة.`;
+    return `<p>وفي يوم عادي داخل هذه الفترة كان الجرام يتحرك نحو ${fmt(avgAbs, c.dec)} ${c.sym} (${fmt(avgPct, 2)}%)، وهو حجم الحركة الذي يستحق ألا يُقرأ كخبر. أكبر قفزة صعودية كانت ${fmt(best.v, c.dec)} ${c.sym} يوم ${arDate(best.d)}، وأكبر هبوط ${fmt(Math.abs(worst.v), c.dec)} ${c.sym} يوم ${arDate(worst.d)}. وقضى السعر ${above} يومًا فوق متوسط الفترة و${days.length - above} يومًا تحته أو عنده، وهو الآن عند ${fmt(posInRange, 0)}% من المدى بين أدنى وأعلى قراءة مسجلة. ${regime}</p>`;
+  })();
+  // What the archive is for, with this market's own charges in the sentence.
+  const usePara = (() => {
+    const charges = [
+      c.tax ? `ضريبة ${fmt(c.tax * 100, 0)}% على المصنعية` : null,
+      c.manuf ? `مصنعية تقديرية ${fmt(c.manuf * 100, 1)}% من قيمة المعدن` : null,
+      c.retail ? `هامش تجزئة ${fmt(c.retail * 100, 1)}%` : null,
+    ].filter(Boolean);
+    const chargeLine = charges.length
+      ? `وفي ${c.name} يضاف إلى سعر المعدن ${charges.join(' و')}، وهي بنود لا يظهر أثرها في هذا الأرشيف لأن الأرقام هنا للمعدن وحده.`
+      : `والأرقام في ${c.name} هنا للمعدن وحده، وما يضيفه البائع من مصنعية ورسوم يبقى خارجها.`;
+    return `<p>الفائدة العملية من هذا السجل أنك تستطيع مقارنة يوم بيوم بدل الاعتماد على رقم واحد متغير: سعر ${arDate(days[0])} مقابل سعر ${arDate(days[days.length - 1])}، وأي يوم في المنتصف بينهما. ${chargeLine} ومن يريد سعر الصاغة اليوم يجد تقديره في صفحة السعر الحية، ومن يريد سعر المعدن الخام يجده في هذا السجل وفي صفحة ${c.name} نفسها. ويغطي السجل ${days.length} يومًا من أصل ${Math.round((Date.parse(days[days.length - 1]) - Date.parse(days[0])) / 86400000) + 1} يومًا تقويميًا بين أول وآخر تاريخ، فاليوم غير المسجل ليس يومًا بلا سعر بالضرورة، بل قد يكون يومًا لم يُضف بعد.</p>`;
+  })();
   const list = days.slice().reverse().map(d => `<li><span>${arDate(d)}</span> · عيار 21: ${fmt(k21(hist[d]), c.dec)} ${c.sym} · عيار 24: ${fmt(hist[d].g24, c.dec)} ${c.sym}</li>`).join('\n');
   const abody = `<h1>سعر الذهب في ${c.name} يومًا بيوم</h1>
 <p class="sub">أرشيف يومي لسعر جرام الذهب بعملة ${c.name} (${c.cur})، يبدأ من ${arDate(days[0])}.</p>
@@ -989,6 +1038,9 @@ ${off ? `<p class="note" style="border-right:3px solid #e9b949;padding-right:10p
 ${pricesTable(c, slug, hist[days[days.length - 1]], null)}
 ${ARCHIVE_INTROS[slug] ? `<p>${ARCHIVE_INTROS[slug]}</p>` : ''}
 ${summary}
+${streakPara}
+${shapePara}
+${usePara}
 <ul class="days">${list}</ul>
 <a class="cta" href="/gold-price/${slug}/">سعر الذهب اليوم في ${c.name} (مباشر)</a> <a href="/news/">أخبار الذهب والعملات</a>`;
   writeIfChanged(path.join(root, 'gold-price', slug, 'archive', 'index.html'), shell({
