@@ -26,7 +26,7 @@ export const siteGraph = {
       contactPoint: [
         {
           '@type': 'ContactPoint',
-          telephone: '+201125638514',
+          telephone: '+201123990309',
           contactType: 'customer support',
           areaServed: ['EG', 'AE', 'SA', 'QA', 'KW', 'OM', 'BH', 'JO', 'IQ', 'MA', 'DZ', 'SD'],
           availableLanguage: ['ar', 'en', 'fr'],
