@@ -765,6 +765,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/about.html"/>
   </url>
   <url>
+    <loc>https://ayargo.com/advertise/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/advertise/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/advertise/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/advertise/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/advertise/"/>
+  </url>
+  <url>
     <loc>https://ayargo.com/calculator/gold-value/</loc>
     <lastmod>2027-01-01</lastmod>
   </url>
@@ -806,6 +814,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/about.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/about.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/about.html"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/en/advertise/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/advertise/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/advertise/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/advertise/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/advertise/"/>
   </url>
   <url>
     <loc>https://ayargo.com/en/contact.html</loc>
@@ -892,6 +908,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/about.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/about.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/about.html"/>
+  </url>
+  <url>
+    <loc>https://ayargo.com/fr/advertise/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ayargo.com/advertise/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayargo.com/en/advertise/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayargo.com/fr/advertise/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayargo.com/advertise/"/>
   </url>
   <url>
     <loc>https://ayargo.com/fr/contact.html</loc>

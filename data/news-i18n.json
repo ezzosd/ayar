@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-02T05:50:42.443Z",
+ "generatedAt": "2027-01-02T06:15:38.738Z",
  "items": {
   "45648007": {
    "ar": "أسعار الذهب اليوم في مصر تواصل التراجع.. عيار 21 يخسر 20 جنيها ويسجل 5640 جنيها",
@@ -2153,6 +2153,23 @@
    "sourceFr": "Investing.com",
    "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3480421",
    "publishedAt": "2027-01-02T05:05:25.000Z"
+  },
+  "3a71ee01": {
+   "ar": "ما ينتظر الذهب الاثنين بعد ضربات إيران: دروس 4 تصعيدات سابقة",
+   "en": "What awaits gold on Monday after Iran’s strikes: lessons from 4 previous escalations",
+   "fr": "Ce qui attend l’or lundi après les frappes iraniennes : les leçons des 4 escalades précédentes",
+   "noteAr": "أي تغيير في سعر الأوقية بيوصل للأسواق المحلية بفارق وقت، فالمقارنة أهم من الرقم.",
+   "noteEn": "A change in the ounce price reaches local markets after a lag, so direction matters more than one quote.",
+   "noteFr": "Une variation de l'once arrive sur les marchés locaux avec un décalage : la direction compte plus qu'une cotation.",
+   "noteSource": "library",
+   "tagAr": "الذهب",
+   "tagEn": "Gold",
+   "tagFr": "Or",
+   "source": "Investing.com",
+   "sourceEn": "Investing.com",
+   "sourceFr": "Investing.com",
+   "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3480422",
+   "publishedAt": "2027-01-02T05:46:52.000Z"
   }
  },
  "notesV": 5
