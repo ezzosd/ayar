@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T21:53:10.191Z",
+ "generatedAt": "2027-01-02T05:47:44.142Z",
  "items": {
   "45648007": {
    "ar": "أسعار الذهب اليوم في مصر تواصل التراجع.. عيار 21 يخسر 20 جنيها ويسجل 5640 جنيها",
@@ -2136,6 +2136,23 @@
    "sourceFr": "Sky News Arabia",
    "sourceUrl": "https://www.skynewsarabia.com/business/1915085-%D9%85%D8%B5%D8%B1-%D8%AA%D9%85%D9%86%D8%AD-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A8%D8%A7%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D9%83%D9%86%D8%AF%D9%8A%D8%A9-4-%D9%82%D8%B7%D8%A7%D8%B9%D8%A7%D8%AA-%D9%84%D9%84%D8%AA%D9%86%D9%82%D9%8A%D8%A8-%D8%A7%D9%84%D8%B0%D9%87%D8%A8",
    "publishedAt": "2027-01-01T12:46:58.000Z"
+  },
+  "3a71ee02": {
+   "ar": "مدير صناديق: عودة الذهب إلى 5,595 دولاراً في 2027 ممكنة بشرط واحد من الفيدرالي",
+   "en": "Fund manager: Gold's return to $5,595 in 2027 is possible under one condition from the Federal Reserve",
+   "fr": "Gestionnaire de fonds : le retour de l'or à 5 595 $ en 2027 est possible à une condition de la Réserve fédérale",
+   "noteAr": "أي تغيير في سعر الأوقية بيوصل للأسواق المحلية بفارق وقت، فالمقارنة أهم من الرقم.",
+   "noteEn": "A change in the ounce price reaches local markets after a lag, so direction matters more than one quote.",
+   "noteFr": "Une variation de l'once arrive sur les marchés locaux avec un décalage : la direction compte plus qu'une cotation.",
+   "noteSource": "library",
+   "tagAr": "الذهب",
+   "tagEn": "Gold",
+   "tagFr": "Or",
+   "source": "Investing.com",
+   "sourceEn": "Investing.com",
+   "sourceFr": "Investing.com",
+   "sourceUrl": "https://sa.investing.com/news/commodities-news/article-3480421",
+   "publishedAt": "2027-01-02T05:05:25.000Z"
   }
  },
  "notesV": 5

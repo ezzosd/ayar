@@ -112,17 +112,23 @@ const manufEstimate = (gramPrice, c) => gramPrice * (c.manuf ?? 0);
 // both see the same rows. The browser script replaces them with the same figures on load.
 const FLAGS = { egypt: 'EG', 'saudi-arabia': 'SA', uae: 'AE', bahrain: 'BH', iraq: 'IQ', kuwait: 'KW', qatar: 'QA', oman: 'OM', jordan: 'JO', algeria: 'DZ', morocco: 'MA', sudan: 'SD' };
 const COMPARE_TXT = {
-  ar: (usd) => `نستخدم سعرًا مرجعيًا واحدًا لجرام الذهب الخام بالدولار (<b>${usd} $</b> لعيار 21)، ثم نحوّله إلى العملة المحلية لكل دولة. الفروق في العمود الثاني مصدرها سعر الصرف فقط، والجدول مرجعي وليس ترتيب أسعار محلات.`,
-  en: (usd) => `We use one reference price for a gram of raw gold in US dollars (<b>${usd} $</b> for 21K), then convert it into each country’s local currency. Differences in the second column come from the exchange rate alone; the table is a reference, not a ranking of shop prices.`,
-  fr: (usd) => `Nous utilisons un prix de référence unique du gramme d’or brut en dollars (<b>${usd} $</b> pour 21 carats), puis nous le convertissons dans la monnaie locale de chaque pays. Les écarts de la deuxième colonne proviennent uniquement du taux de change ; le tableau est une référence, pas un classement des prix en boutique.`,
+  ar: (usd) => `نستخدم سعرًا مرجعيًا واحدًا لجرام الذهب الخام بالدولار (<b>${usd} $</b> لعيار 21)، ثم نحوّله إلى العملة المحلية لكل دولة. الفروق في العمود الثاني مصدرها سعر الصرف فقط. ولكل دولة هنا نفس سعر الصرف المستخدم في صفحتها: سعر السوق الموازي حيث تُحسب الصفحة به، والسعر المرجعي حيث لا. والجدول مرجعي وليس ترتيب أسعار محلات.`,
+  en: (usd) => `We use one reference price for a gram of raw gold in US dollars (<b>${usd} $</b> for 21K), then convert it into each country’s local currency. Differences in the second column come from the exchange rate alone. Each country here uses the same rate as its own page: the parallel-market rate where that page is calculated on it, the reference rate where it is not; the table is a reference, not a ranking of shop prices.`,
+  fr: (usd) => `Nous utilisons un prix de référence unique du gramme d’or brut en dollars (<b>${usd} $</b> pour 21 carats), puis nous le convertissons dans la monnaie locale de chaque pays. Les écarts de la deuxième colonne proviennent du taux de change seul. Chaque pays utilise ici le même taux que sa propre page : le taux du marché parallèle quand elle est calculée sur lui, le taux de référence sinon ; le tableau et uniquement du taux de change ; le tableau est une référence, pas un classement des prix en boutique.`,
 };
 function applyCompare(html, L) {
   if (!html.includes('id="compareBody"')) return html;
   const usdGram21 = xau / GRAM_PER_OZ * 21 / 24;
+  // Each row uses the same exchange rate that country's own page uses: the parallel-market
+  // snapshot where the page is calculated on it, the reference rate otherwise. Mixing the two
+  // bases made Iraq and Algeria read lower here than on their own pages.
   const rows = Object.entries(COUNTRIES).map(([slug, c]) => {
     const g = figures(c.cur);
     if (!g) return '';
-    return `<tr><td class="country"><span class="flag">${FLAGS[slug]}</span>${nameL(L, slug, c)}</td><td>${fmtL(L, g.g24 * 21 / 24, c.dec)} ${symL(L, c)}</td></tr>`;
+    const snap = FX_SNAPSHOTS[slug];
+    const par = snap && fxSnapshotFresh(snap) ? (Number(snap.parallel.use) || Number(snap.parallel.sell)) : 0;
+    const g24 = par > 0 ? xau / GRAM_PER_OZ * par : g.g24;
+    return `<tr><td class="country"><span class="flag">${FLAGS[slug]}</span>${nameL(L, slug, c)}</td><td>${fmtL(L, g24 * 21 / 24, c.dec)} ${symL(L, c)}</td></tr>`;
   }).join('');
   const summary = `<p style="margin:2px 0 0;font-size:12px;line-height:1.9;color:var(--muted)">${COMPARE_TXT[L](fmtL(L, usdGram21, 2))}</p>`;
   html = html.replace(/(<tbody id="compareBody">)[\s\S]*?(<\/tbody>)/, (_, a, b) => a + '<!--ay-compare:start-->' + rows + '<!--ay-compare:end-->' + b);
